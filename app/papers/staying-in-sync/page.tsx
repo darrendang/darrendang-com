@@ -174,6 +174,7 @@ export default function StayingInSync() {
         <div className={styles.links}>
           <Link href="/papers/">All Papers &amp; Talks</Link>
           <Link href="/papers/building-agency-before-agents/">Read Building Agency Before Agents</Link>
+          <Link href="/papers/building-human-capacity/">Read Building Human Capacity in the Age of AI</Link>
         </div>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
