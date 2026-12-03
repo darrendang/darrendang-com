@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 325" role="img" aria-labelledby="title desc">
+<title id="title">Critical Thinking Is King: human-directed AI interaction</title><desc id="desc">Instruct: frame the problem. Assess: evaluate the answer. Redirect: refine the direction. Repeat as needed, with human critical thinking at the center. Iterate, learn, and exercise judgment. Human beings retain responsibility for decisions.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#705A3D"/></marker></defs>
+<rect x="1" y="1" width="1048" height="323" rx="17" fill="#FBF8F2" stroke="#E6DDCF" stroke-width="2"/>
+<g font-family="Source Sans 3, Carlito, Arial, sans-serif" text-anchor="middle" fill="#0D1F31">
+<text x="525" y="35" font-size="24" font-weight="700">Critical Thinking Is King</text>
+<text x="525" y="59" font-size="17" fill="#4F5963">Human-directed AI interaction</text>
+<g fill="none" stroke="#705A3D" stroke-width="3" marker-end="url(#arr)"><path d="M335 131H387"/><path d="M665 131H717"/><path d="M860 174V211Q860 226 845 226H200Q185 226 185 211V183"/></g>
+<g><rect x="45" y="88" width="290" height="86" rx="12" fill="#14283B"/><text x="190" y="122" font-size="25" font-weight="700" fill="#F5EFE4">INSTRUCT</text><text x="190" y="149" font-size="18" fill="#F5EFE4">Frame the problem</text></g>
+<g><rect x="387" y="88" width="278" height="86" rx="12" fill="#F5EFE4" stroke="#705A3D" stroke-width="2"/><text x="526" y="122" font-size="25" font-weight="700">ASSESS</text><text x="526" y="149" font-size="18">Evaluate the answer</text></g>
+<g><rect x="717" y="88" width="288" height="86" rx="12" fill="#14283B"/><text x="861" y="122" font-size="25" font-weight="700" fill="#F5EFE4">REDIRECT</text><text x="861" y="149" font-size="18" fill="#F5EFE4">Refine the direction</text></g>
+<rect x="374" y="191" width="304" height="30" rx="15" fill="#FBF8F2"/>
+<text x="526" y="212" font-size="19" font-weight="700">Human critical thinking</text>
+<text x="525" y="258" font-size="18" fill="#4F5963">Iterate, learn, and exercise judgment.</text>
+<text x="525" y="292" font-size="20" font-weight="700">AI amplifies our capabilities. Critical thinking directs them.</text>
+</g></svg>
