@@ -1,0 +1,3 @@
+# Critical Thinking Is King v1.2
+
+Author-approved editorial revision, December 3, 2026. The Way Papers / Foundation. Stable article and PDF URLs preserved. Text matches the revised authoritative manuscript (blob d8491f5be10e9e443134a418fb6e4abc3e4e7160). Revised illustration blob 8c876c11d4e1767742f7003fdaf3f2f3c096a00b. Two-page public PDF blob d22d6bed681220a9b1e48f789813055a95949a2f, SHA-256 f130450f04a60875616a377c12b0c1bb01949040ab170556557fb599174747f7. The three-stage cycle, decision boundary, hypothetical staffing case, and three further-reading references are included. Prior source and PDF remain in earlier history; no private Word documents or submission materials in the public repository. Deployment verified separately.
