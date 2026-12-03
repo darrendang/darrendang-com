@@ -17,6 +17,13 @@ export default function Papers() {
       <p className="lead">The Way Papers give consequential ideas room for disciplined examination: observation, tension, proposition, mechanism, testing, challenge, and open questions.</p>
       <p>Each Paper is released only after its own publication review. No unpublished draft is promoted merely as a teaser.</p>
       <div className="paper-index-card">
+        <div className="book-status">The Way Papers · Foundation · December 2026</div>
+        <h3 className="type-editorial">Critical Thinking Is King</h3>
+        <p className="paper-subtitle">Preserving Human Judgment in the Age of Artificial Intelligence</p>
+        <p>AI should not be a substitute for critical thinking. A short essay on using AI to challenge assumptions and strengthen independent human judgment.</p>
+        <div className="actions"><Link className="button button-dark" href="/papers/critical-thinking-is-king/">Read the paper</Link></div>
+      </div>
+      <div className="paper-index-card">
         <div className="book-status">The Way Papers · Framework · December 2026</div>
         <h3 className="type-editorial">Building Human Capacity in the Age of AI</h3>
         <p className="paper-subtitle">Developing People, Strengthening Institutions, and Creating Lasting Value Through Technology</p>

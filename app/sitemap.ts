@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/genome/',
     '/dots/',
     '/papers/',
+    '/papers/critical-thinking-is-king/',
     '/papers/building-human-capacity/',
     '/papers/staying-in-sync/',
     '/papers/building-agency-before-agents/',

@@ -26,7 +26,7 @@ export default function BuildingHumanCapacity(){
   </header>
   <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}</ul></nav>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
-  <footer className={styles.footer}><div className={styles.links}><Link href="/papers/building-agency-before-agents/">Building Agency Before Agents</Link><Link href="/papers/staying-in-sync/">Staying in Sync</Link><Link href="/papers/">All Papers &amp; Talks</Link></div></footer>
+  <footer className={styles.footer}><div className={styles.links}><Link href="/papers/critical-thinking-is-king/">Critical Thinking Is King</Link><Link href="/papers/building-agency-before-agents/">Building Agency Before Agents</Link><Link href="/papers/staying-in-sync/">Staying in Sync</Link><Link href="/papers/">All Papers &amp; Talks</Link></div></footer>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  </InteriorPage>;
 }
