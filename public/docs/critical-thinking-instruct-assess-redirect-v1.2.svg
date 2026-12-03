@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 365" role="img" aria-labelledby="title desc">
+<title id="title">Instruct, assess and redirect: human-directed AI interaction</title><desc id="desc">Instruct frames the problem, assess evaluates evidence, and redirect refines the inquiry. Repeat as needed. At the assessment stage, human judgment determines whether to proceed, seek evidence or expertise, reject, defer or stop.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#705A3D"/></marker></defs>
+<rect x="1" y="1" width="1048" height="363" rx="17" fill="#FBF8F2" stroke="#E6DDCF" stroke-width="2"/>
+<g font-family="Source Sans 3, Carlito, Arial, sans-serif" text-anchor="middle" fill="#0D1F31">
+<text x="525" y="27" font-size="24" font-weight="700">Human-directed AI interaction</text>
+<text x="525" y="50" font-size="18" fill="#4F5963">Critical thinking at every stage</text>
+<g fill="none" stroke="#705A3D" stroke-width="3" marker-end="url(#arrow)"><path d="M322 119H378"/><path d="M670 119H724"/><path d="M867 78V70H185V77"/><path d="M525 163V241"/></g>
+<rect x="37" y="78" width="285" height="85" rx="12" fill="#14283B"/>
+<text x="179" y="112" font-size="25" font-weight="700" fill="#F5EFE4">INSTRUCT</text><text x="179" y="141" font-size="20" fill="#F5EFE4">Frame the right problem</text>
+<rect x="378" y="78" width="292" height="85" rx="12" fill="#F5EFE4" stroke="#705A3D" stroke-width="2"/>
+<text x="524" y="112" font-size="25" font-weight="700">ASSESS</text><text x="524" y="141" font-size="20">Evaluate the evidence</text>
+<rect x="724" y="78" width="289" height="85" rx="12" fill="#14283B"/>
+<text x="869" y="112" font-size="25" font-weight="700" fill="#F5EFE4">REDIRECT</text><text x="869" y="141" font-size="20" fill="#F5EFE4">Refine the inquiry</text>
+<rect x="350" y="178" width="350" height="25" rx="12" fill="#FBF8F2"/><text x="525" y="196" font-size="18" fill="#4F5963">Is our understanding sufficient?</text>
+<text x="869" y="192" font-size="18" fill="#4F5963">Repeat as needed</text>
+<rect x="142" y="244" width="766" height="90" rx="12" fill="#F5EFE4" stroke="#705A3D" stroke-width="2"/>
+<text x="525" y="274" font-size="24" font-weight="700">EXERCISE HUMAN JUDGMENT</text>
+<text x="525" y="301" font-size="20">Proceed · Seek evidence or expertise · Reject · Defer · Stop</text>
+<text x="525" y="324" font-size="17" fill="#4F5963">Responsibility remains with the appropriate human decision-maker.</text>
+</g></svg>
