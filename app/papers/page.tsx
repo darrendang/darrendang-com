@@ -17,6 +17,13 @@ export default function Papers() {
       <p className="lead">The Way Papers give consequential ideas room for disciplined examination: observation, tension, proposition, mechanism, testing, challenge, and open questions.</p>
       <p>Each Paper is released only after its own publication review. No unpublished draft is promoted merely as a teaser.</p>
       <div className="paper-index-card">
+        <div className="book-status">The Way Papers · Framework · December 2026</div>
+        <h3 className="type-editorial">Building Human Capacity in the Age of AI</h3>
+        <p className="paper-subtitle">Developing People, Strengthening Institutions, and Creating Lasting Value Through Technology</p>
+        <p>How can AI and automation release capacity that leaders intentionally reinvest in people, public service, and institutional strength? A proposed Capacity Dividend and three dimensions of return help frame lasting value.</p>
+        <div className="actions"><Link className="button button-dark" href="/papers/building-human-capacity/">Read the paper</Link></div>
+      </div>
+      <div className="paper-index-card">
         <div className="book-status">The Way Papers · Framework · November 2026</div>
         <h3 className="type-editorial">Staying in Sync</h3>
         <p className="paper-subtitle">How Organizations Can Move Faster With AI</p>

@@ -1,0 +1,5 @@
+.article figure { margin: 1.6rem 0 2rem; }
+.article figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.article figcaption { font-size: .9rem; line-height: 1.45; color: var(--muted); margin-top: .65rem; }
+.article :global(.featured-quote) { color: var(--navy); font-weight: 600; border-left: 3px solid var(--sand); padding-left: 1rem; }
+.article table { overflow-wrap: anywhere; }
