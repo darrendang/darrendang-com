@@ -6,6 +6,7 @@ export type PurchaseOffer = {
   authorPrice?: number;
   currency?: "USD";
   fulfillment?: string;
+  orderAction?: "Order";
   verifiedOn: string;
 };
 export type BookEdition = {
@@ -160,6 +161,9 @@ export const bookstore: StoreBook[] = [
           ],
           paperback: [
             { retailer: "Amazon", url: "https://www.amazon.com/dp/B0HNM2K68L", verifiedOn: "2026-12-05" },
+          ],
+          ebook: [
+            { retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", orderAction: "Order", fulfillment: "Kindle release date: December 9, 2026. Preorders are delivered on release day.", verifiedOn: "2026-12-06" },
           ],
         },
       },

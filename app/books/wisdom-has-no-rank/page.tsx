@@ -10,7 +10,7 @@ import { noRankLyrics } from "@/lib/songLyrics";
 
 export const metadata = pageMetadata("/books/wisdom-has-no-rank/", {
   title: "Wisdom Has No Rank",
-  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback on Amazon.",
+  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback on Amazon. Kindle orders are open; release date December 9, 2026.",
 });
 
 const parts = [
@@ -67,7 +67,7 @@ export default function WisdomHasNoRank() {
           <Image src="/images/wisdom-has-no-rank-cover.webp" width={480} height={720} alt="Current cover for Wisdom Has No Rank by Darren Dang." className="development-cover" sizes="(max-width: 900px) 76vw, 34vw" priority />
         </div>
         <div className="development-copy">
-          <div className="book-status">Hardcover and paperback on Amazon</div>
+          <div className="book-status">Hardcover and paperback on Amazon · Kindle orders open (release December 9, 2026)</div>
           <p className="book-hook">Who or what might I still learn from?</p>
           <p className="lead">Experience matters. Expertise matters. Responsibility matters. Rank can matter. But none gives us a monopoly on wisdom.</p>
           <p><em>Wisdom Has No Rank</em> begins where <em>For Those Who Come After Us</em> leaves off. Book 1 asks what we can learn from the lives that came before us. Book 2 asks a wider question: what happens when we stop pre-ranking the source of learning before we have examined what it can teach?</p>

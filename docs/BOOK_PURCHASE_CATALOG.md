@@ -7,8 +7,8 @@ The reusable buyer interface lives at `/buy/` and on the Book 1 and Book 2 pages
 
 ## Add a language or book
 
-1. Confirm the book/edition is released and its public product identity is approved.
-2. Open each exact product page and confirm language, binding, identity, price (where displayed), and buying availability.
+1. Confirm the book/edition is released or has a publisher-confirmed live preorder, and its public product identity is approved.
+2. Open each exact product page and confirm language, binding, identity, price (where displayed), and ordering availability. If direct inspection is unavailable, document publisher-confirmed identity and availability separately from unverified storefront details.
 3. Add a `StoreBook` or `BookEdition` entry with only its available formats and exact HTTPS product URLs. Record `verifiedOn`.
 4. Use an author price only for a controlled Ingram link. Keep shipping/tax language. Other retailer buttons let the retailer display its current price.
 5. Run `npm run check:bookstore`, the repository validation suite, and browser-check the new selection before release.
@@ -24,6 +24,12 @@ Use `/buy/?book=book1&lang=vi&format=hardcover` for Vietnamese hardcover, or the
 KDP's December 5 publication confirmations identify the English hardcover (`B0HP1N7FMK`) and paperback (`B0HNM2K68L`) of *Wisdom Has No Rank*. `verifiedOn` records the binding and destination confirmed by KDP. Direct Amazon page inspection was unavailable during the update. Amazon displays the current price and delivery terms.
 
 Share `/buy/?book=book2&lang=en&format=hardcover` or `/buy/?book=book2&lang=en&format=paperback`. The book page embeds the same catalog at `/books/wisdom-has-no-rank/#buy`.
+
+## December 6 Book 2 Kindle preorder verification
+
+Amazon KDP confirmed that the English Kindle edition of *Wisdom Has No Rank* is available for preorder and that the release date is December 9, 2026, superseding December 12. The exact destination is `https://www.amazon.com/dp/B0HCJ6B26P`. `verifiedOn: 2026-12-06` records verification against KDP notifications, not independent Amazon storefront inspection, which was unavailable. No price, checkout success, or delivery before release is asserted. The two print destinations and verification dates are unchanged.
+
+Share `/buy/?book=book2&lang=en&format=ebook` or `/books/wisdom-has-no-rank/?book=book2&lang=en&format=ebook#buy` once the website is deployed. The catalog uses the existing `ebook` format and the Kindle retailer. The date-neutral Order action and dated preorder-delivery note avoid implying immediate fulfillment or automatically claiming a verified post-release state. Verify actual release and deployed links separately. No raw private correspondence is included.
 
 ## Current October 28 purchase scope
 
