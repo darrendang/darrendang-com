@@ -80,7 +80,7 @@ export function BookPurchase({ bookId, showBookPicker = false }: { bookId?: stri
         <div className="purchase-result" aria-live="polite" aria-atomic="true">
           <p className="purchase-edition-label">Book {book.number} · <span lang={edition.language}>{edition.label}</span> · {format.label}</p>
           <h3 lang={edition.language}>{edition.title}</h3>
-          <p className="purchase-subtitle" lang={edition.language}>{edition.subtitle}</p>
+          {edition.subtitle && <p className="purchase-subtitle" lang={edition.language}>{edition.subtitle}</p>}
           {selection.format === "audiobook" && edition.audioDescription && <p className="purchase-narrator">{edition.audioDescription}</p>}
           <div className="purchase-offers">
             {offers.map((offer) => (
@@ -108,7 +108,7 @@ export function BookPurchase({ bookId, showBookPicker = false }: { bookId?: stri
         </details>
         <details>
           <summary>Why are prices different?</summary>
-          <p>The author price applies to the IngramSpark purchase link shown here. Shipping and applicable tax are added at checkout. Other sellers set their own prices and delivery terms, so compare the final total.</p>
+          <p>When a price is shown for IngramSpark, it applies to that purchase link. Shipping and applicable tax are added at checkout. Retailers set their own prices and delivery terms, so compare the final total.</p>
         </details>
       </div>
 

@@ -3,13 +3,14 @@ import { WorkStructuredData } from "@/components/WorkStructuredData";
 import Image from "next/image";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { BookPurchase } from "@/components/BookPurchase";
 import { ConnectedDots } from "@/components/ConnectedDots";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { noRankLyrics } from "@/lib/songLyrics";
 
 export const metadata = pageMetadata("/books/wisdom-has-no-rank/", {
   title: "Wisdom Has No Rank",
-  description: "Explore Wisdom Has No Rank, Darren Dang's Book 2 now in final physical proof: a book about teachability, expanding possible teachers, and learning across relationship, culture, experience, and unexpected sources.",
+  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback on Amazon.",
 });
 
 const parts = [
@@ -59,25 +60,27 @@ const samples = [
 
 export default function WisdomHasNoRank() {
   return (
-    <InteriorPage path="/books/wisdom-has-no-rank/" eyebrow="Book 2 · BECOME · Final Proof" title="Wisdom Has No Rank" wide>
+    <InteriorPage path="/books/wisdom-has-no-rank/" eyebrow="Book 2 · BECOME" title="Wisdom Has No Rank" wide>
       <WorkStructuredData kind="Book" name="Wisdom Has No Rank" path="/books/wisdom-has-no-rank/" description={metadata.description} image="/images/wisdom-has-no-rank-cover.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
           <Image src="/images/wisdom-has-no-rank-cover.webp" width={480} height={720} alt="Current cover for Wisdom Has No Rank by Darren Dang." className="development-cover" sizes="(max-width: 900px) 76vw, 34vw" priority />
-          <p className="book-caption">Final proof cover. The English manuscript is locked, KDP digital preview has passed, and the physical proof is pending review before any Gold Master decision.</p>
         </div>
         <div className="development-copy">
-          <div className="book-status">Final Proof</div>
+          <div className="book-status">Hardcover and paperback on Amazon</div>
           <p className="book-hook">Who or what might I still learn from?</p>
           <p className="lead">Experience matters. Expertise matters. Responsibility matters. Rank can matter. But none gives us a monopoly on wisdom.</p>
           <p><em>Wisdom Has No Rank</em> begins where <em>For Those Who Come After Us</em> leaves off. Book 1 asks what we can learn from the lives that came before us. Book 2 asks a wider question: what happens when we stop pre-ranking the source of learning before we have examined what it can teach?</p>
           <p>The book begins with familiar reversals—children teaching parents, teams teaching leaders, protégés becoming trusted advisers—but the deeper idea is broader. Wisdom can arrive through relationships, cultures, ordinary experiences, mistakes, unfamiliar practices, and other sources that do not announce themselves as teachers.</p>
           <div className="development-actions">
-            <Link className="button button-dark" href="#inside-book-2">Read Inside Book 2</Link>
+            <Link className="button button-dark" href="#buy">Choose your edition →</Link>
+            <Link className="text-link" href="#inside-book-2">Read Inside Book 2 →</Link>
             <Link className="text-link" href="/ideas/wisdom-has-no-rank/">Explore the core idea →</Link>
           </div>
         </div>
       </div>
+
+      <BookPurchase bookId="book2" />
 
       <MusicCompanion
         eyebrow="Listen · The idea in music"
@@ -184,10 +187,6 @@ export default function WisdomHasNoRank() {
         ]}
       />
 
-      <aside className="development-status-note">
-        <strong>Production status</strong>
-        <p><em>Wisdom Has No Rank</em> is in final physical proof. The English manuscript is locked and the current print package has passed KDP digital preview. Physical proof review remains pending, and the current production package is not yet Gold/Frozen. The eBook remains on its own preflight/release track.</p>
-      </aside>
     </InteriorPage>
   );
 }
