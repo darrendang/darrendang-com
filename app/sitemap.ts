@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/genome/',
     '/dots/',
     '/papers/',
+    '/papers/leadership-as-an-anchor-amid-change/',
     '/papers/critical-thinking-is-king/',
     '/papers/building-human-capacity/',
     '/papers/staying-in-sync/',

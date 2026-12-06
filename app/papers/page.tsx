@@ -18,6 +18,13 @@ export default function Papers() {
       <p>Each Paper is released only after its own publication review. No unpublished draft is promoted merely as a teaser.</p>
       <div className="paper-index-card">
         <div className="book-status">The Way Papers · Foundation · December 2026</div>
+        <h3 className="type-editorial">Leadership as an Anchor Amid Change</h3>
+        <p className="paper-subtitle">Providing Stability in the Age of AI</p>
+        <p>Be the anchor amid change, not the obstacle to change. Four leadership responsibilities help people navigate uncertainty with purpose, direction, trust and capability.</p>
+        <div className="actions"><Link className="button button-dark" href="/papers/leadership-as-an-anchor-amid-change/">Read the paper</Link></div>
+      </div>
+      <div className="paper-index-card">
+        <div className="book-status">The Way Papers · Foundation · December 2026</div>
         <h3 className="type-editorial">Critical Thinking Is King</h3>
         <p className="paper-subtitle">Preserving Human Judgment in the Age of Artificial Intelligence</p>
         <p>AI should not be a substitute for critical thinking. A short essay on using AI to challenge assumptions and strengthen independent human judgment.</p>
