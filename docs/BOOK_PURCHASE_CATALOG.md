@@ -2,7 +2,7 @@
 
 Approved website behavior is recorded in `00_Canon_Control/BOOK_PURCHASE_FLOW_CANON_2026-10-18.md`; current public-state navigation is `docs/CURRENT_PUBLIC_STATE_2026-10-28.md`. The [October 28 additions](../00_Canon_Control/BOOK1_ZH_HARDCOVER_VI_PAPERBACK_PURCHASE_2026-10-28.md) supplement the [October 25 catalog update](../00_Canon_Control/BOOK1_PURCHASE_LINKS_UPDATE_2026-10-25.md).
 
-The reusable buyer interface lives at `/buy/` and on Book 1's page at `#buy`.
+The reusable buyer interface lives at `/buy/` and on the Book 1 and Book 2 pages at `#buy`.
 `content/bookstore.ts` holds public product destinations; `BookPurchase` renders them.
 
 ## Add a language or book
@@ -18,6 +18,12 @@ Books without any available offers stay out of the book picker. A stale or unsup
 ## Share links and QR codes
 
 Use `/buy/?book=book1&lang=vi&format=hardcover` for Vietnamese hardcover, or the corresponding language/format parameters. The same parameters work on Book 1's page. Selection updates preserve other URL parameters. This domain-owned destination can remain stable when retailers change. Keep existing printed retailer QR codes functional where possible; do not replace their destinations by editing an unrelated link.
+
+## December 5 Book 2 Amazon print availability
+
+KDP's December 5 publication confirmations identify the English hardcover (`B0HP1N7FMK`) and paperback (`B0HNM2K68L`) of *Wisdom Has No Rank*. `verifiedOn` records the binding and destination confirmed by KDP. Direct Amazon page inspection was unavailable during the update. Amazon displays the current price and delivery terms.
+
+Share `/buy/?book=book2&lang=en&format=hardcover` or `/buy/?book=book2&lang=en&format=paperback`. The book page embeds the same catalog at `/books/wisdom-has-no-rank/#buy`.
 
 ## Current October 28 purchase scope
 

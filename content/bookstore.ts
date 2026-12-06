@@ -146,6 +146,25 @@ export const bookstore: StoreBook[] = [
       },
     ],
   },
+  {
+    id: "book2", number: 2,
+    title: "Wisdom Has No Rank", subtitle: "",
+    href: "/books/wisdom-has-no-rank/",
+    editions: [
+      {
+        language: "en", label: "English",
+        title: "Wisdom Has No Rank", subtitle: "",
+        formats: {
+          hardcover: [
+            { retailer: "Amazon", url: "https://www.amazon.com/dp/B0HP1N7FMK", verifiedOn: "2026-12-05" },
+          ],
+          paperback: [
+            { retailer: "Amazon", url: "https://www.amazon.com/dp/B0HNM2K68L", verifiedOn: "2026-12-05" },
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 export function availableFormats(edition: BookEdition): BookFormat[] {

@@ -16,10 +16,23 @@ test("the book-specific chooser cannot be redirected to another book", () => {
 });
 
 test("a future book and language work without changing the selection implementation", () => {
-  const future = { id: "book2", number: 2, title: "Future title", subtitle: "", href: "/books/future/", editions: [
+  const future = { id: "book3", number: 3, title: "Future title", subtitle: "", href: "/books/future/", editions: [
     { language: "ja", label: "日本語", title: "Future Japanese title", subtitle: "", formats: { paperback: [{ retailer: "Example", url: "https://example.com/book", verifiedOn: "2026-10-18" }] } },
   ] };
-  assert.deepEqual(resolveSelection({ book: "book2", language: "ja", format: "hardcover" }, [...bookstore, future]), { book: "book2", language: "ja", format: "paperback" });
+  assert.deepEqual(resolveSelection({ book: "book3", language: "ja", format: "hardcover" }, [...bookstore, future]), { book: "book3", language: "ja", format: "paperback" });
+});
+
+test("Wisdom Has No Rank resolves each print binding to its own Amazon product", () => {
+  const book = purchasableBooks().find(({ id }) => id === "book2");
+  assert.ok(book);
+  assert.deepEqual(book.editions.map(({ language }) => language), ["en"]);
+  const [edition] = book.editions;
+  assert.deepEqual(availableFormats(edition), ["hardcover", "paperback"]);
+  for (const [format, asin] of [["hardcover", "B0HP1N7FMK"], ["paperback", "B0HNM2K68L"]]) {
+    assert.deepEqual(resolveSelection({ book: "book2", language: "en", format }), { book: "book2", language: "en", format });
+    assert.deepEqual(resolveSelection({ book: "book1", format }, bookstore, "book2"), { book: "book2", language: "en", format });
+    assert.equal(edition.formats[format][0].url, `https://www.amazon.com/dp/${asin}`);
+  }
 });
 
 test("unreleased books and empty formats do not acquire purchase buttons", () => {

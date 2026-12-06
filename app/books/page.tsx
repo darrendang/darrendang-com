@@ -27,7 +27,7 @@ const books = [
   },
   {
     number: "02",
-    status: "Final Proof",
+    status: "Available in print",
     title: "Wisdom Has No Rank",
     subtitle: "",
     cover: "/images/wisdom-has-no-rank-cover.webp",
