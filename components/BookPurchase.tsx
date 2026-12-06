@@ -89,8 +89,8 @@ export function BookPurchase({ bookId, showBookPicker = false }: { bookId?: stri
                   <span>{offer.retailer}</span>
                   {offer.authorPrice && <span className="purchase-price-label">Author price · USD</span>}
                 </div>
-                <a className={`button ${offer.authorPrice ? "button-dark" : "button-light"}`} href={offer.url} aria-label={`Buy ${format.label} in ${edition.label} from ${offer.retailer}${offer.authorPrice ? ` for $${offer.authorPrice.toFixed(2)} USD, plus shipping and applicable tax` : ""}`}>
-                  {offer.authorPrice ? `${edition.authorBuyLabel ?? `Buy ${format.label.toLowerCase()}`} — $${offer.authorPrice.toFixed(2)}` : `Buy on ${offer.retailer}`}<span aria-hidden="true"> ↗</span>
+                <a className={`button ${offer.authorPrice ? "button-dark" : "button-light"}`} href={offer.url} aria-label={`${offer.orderAction ?? "Buy"} ${format.label} in ${edition.label} from ${offer.retailer}${offer.authorPrice ? ` for $${offer.authorPrice.toFixed(2)} USD, plus shipping and applicable tax` : ""}`}>
+                  {offer.authorPrice ? `${edition.authorBuyLabel ?? `Buy ${format.label.toLowerCase()}`} — $${offer.authorPrice.toFixed(2)}` : `${offer.orderAction ?? "Buy"} on ${offer.retailer}`}<span aria-hidden="true"> ↗</span>
                 </a>
                 {offer.fulfillment && <p className="purchase-fulfillment">{offer.fulfillment}</p>}
               </div>
@@ -119,7 +119,7 @@ export function BookPurchase({ bookId, showBookPicker = false }: { bookId?: stri
           {(bookId ? bookstore.filter((item) => item.id === bookId) : bookstore).map((item) => item.editions.map((entry) => (
             <div key={`${item.id}-${entry.language}`}>
               <h4 lang={entry.language}>{entry.title} · {entry.label}</h4>
-              <ul>{availableFormats(entry).flatMap((kind) => (entry.formats[kind] ?? []).map((offer) => <li key={`${kind}-${offer.retailer}`}><a href={offer.url}>{formatDetails[kind].label} · {offer.retailer}{offer.authorPrice ? ` · $${offer.authorPrice.toFixed(2)} USD plus shipping and tax` : ""}</a></li>))}</ul>
+              <ul>{availableFormats(entry).flatMap((kind) => (entry.formats[kind] ?? []).map((offer) => <li key={`${kind}-${offer.retailer}`}><a href={offer.url}>{formatDetails[kind].label} · {offer.retailer}{offer.authorPrice ? ` · $${offer.authorPrice.toFixed(2)} USD plus shipping and tax` : ""}</a>{offer.orderAction && offer.fulfillment && <span> · {offer.fulfillment}</span>}</li>))}</ul>
             </div>
           )))}
         </div>

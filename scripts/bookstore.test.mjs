@@ -22,17 +22,23 @@ test("a future book and language work without changing the selection implementat
   assert.deepEqual(resolveSelection({ book: "book3", language: "ja", format: "hardcover" }, [...bookstore, future]), { book: "book3", language: "ja", format: "paperback" });
 });
 
-test("Wisdom Has No Rank resolves each print binding to its own Amazon product", () => {
+test("Wisdom Has No Rank resolves all three formats to their own Amazon products", () => {
   const book = purchasableBooks().find(({ id }) => id === "book2");
   assert.ok(book);
   assert.deepEqual(book.editions.map(({ language }) => language), ["en"]);
   const [edition] = book.editions;
-  assert.deepEqual(availableFormats(edition), ["hardcover", "paperback"]);
-  for (const [format, asin] of [["hardcover", "B0HP1N7FMK"], ["paperback", "B0HNM2K68L"]]) {
+  assert.deepEqual(availableFormats(edition), ["hardcover", "paperback", "ebook"]);
+  for (const [format, asin] of [["hardcover", "B0HP1N7FMK"], ["paperback", "B0HNM2K68L"], ["ebook", "B0HCJ6B26P"]]) {
     assert.deepEqual(resolveSelection({ book: "book2", language: "en", format }), { book: "book2", language: "en", format });
     assert.deepEqual(resolveSelection({ book: "book1", format }, bookstore, "book2"), { book: "book2", language: "en", format });
     assert.equal(edition.formats[format][0].url, `https://www.amazon.com/dp/${asin}`);
+    assert.equal(edition.formats[format][0].retailer, format === "ebook" ? "Kindle" : "Amazon");
   }
+  assert.deepEqual(edition.formats.ebook, [{
+    retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", orderAction: "Order",
+    fulfillment: "Kindle release date: December 9, 2026. Preorders are delivered on release day.", verifiedOn: "2026-12-06",
+  }]);
+  assert.deepEqual(resolveSelection({ book: "book2", language: "en", format: "audiobook" }), { book: "book2", language: "en", format: "hardcover" });
 });
 
 test("unreleased books and empty formats do not acquire purchase buttons", () => {
