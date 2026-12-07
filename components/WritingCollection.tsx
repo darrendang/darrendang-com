@@ -9,11 +9,11 @@ type CollectionProps = {
   path: string;
   title: string;
   introduction: string;
-  format?: WritingFormat;
+  format: WritingFormat;
 };
 
 export function WritingCollection({ path, title, introduction, format }: CollectionProps) {
-  const works = format ? writingWorks.filter((work) => work.format === format) : writingWorks;
+  const works = writingWorks.filter((work) => work.format === format);
 
   return (
     <>
@@ -26,7 +26,7 @@ export function WritingCollection({ path, title, introduction, format }: Collect
             <p>{introduction}</p>
           </header>
           <WritingIndex works={works} format={format} />
-          {format && <Link className={styles.returnLink} href="/writing/">Browse all writing <span aria-hidden="true">→</span></Link>}
+          <Link className={styles.returnLink} href="/writing/">Explore writing by theme <span aria-hidden="true">→</span></Link>
         </div>
       </main>
       <SiteFooter />

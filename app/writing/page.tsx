@@ -1,11 +1,125 @@
-import { WritingCollection } from "@/components/WritingCollection";
-import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { WritingIndex } from "@/components/WritingIndex";
+import { themesForWork, writingThemes } from "@/content/writing-themes";
+import { writingWorks } from "@/content/writing";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import discovery from "@/components/Discovery.module.css";
+import styles from "./WritingThemes.module.css";
 
-export const metadata = pageMetadata("/writing/", {
-  title: "Writing",
-  description: "Find Darren Dang’s books, excerpts, letters, ideas, and papers on leadership, judgment, technology, family, and what we pass forward.",
+const path = "/writing/";
+const featuredTheme = "judgment-and-agency";
+const description = "Explore six connections across Darren Dang’s books, letters and papers, from what we inherit at home to how people use judgment at work.";
+
+export const metadata = pageMetadata(path, {
+  title: "Writing by Theme",
+  description,
 });
 
+const catalog = writingWorks.map((work) => ({
+  ...work,
+  themes: themesForWork(work.href).map((theme) => theme.title).join(" "),
+}));
+
+// A fragment selects the same map and menu entry, even with JavaScript off.
+const chosenEntries = writingThemes.map(({ id }) =>
+  `[data-theme-explorer]:has([data-writing-theme="${id}"]:target) [data-theme-choice="${id}"]`
+);
+chosenEntries.push(`[data-theme-explorer]:not(:has([data-writing-theme]:target)) [data-theme-choice="${featuredTheme}"]`);
+
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${siteUrl}${path}#collection`,
+  url: `${siteUrl}${path}`,
+  name: "Writing by Theme",
+  description,
+  isPartOf: { "@id": `${siteUrl}/#website` },
+  breadcrumb: { "@id": `${siteUrl}${path}#breadcrumbs` },
+  mainEntity: {
+    "@type": "ItemList",
+    name: "Featured writing by theme",
+    itemListElement: writingThemes.map(({ steps }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: steps[0].work.title,
+      url: `${siteUrl}${steps[0].work.href}`,
+    })),
+  },
+};
+
 export default function WritingPage() {
-  return <WritingCollection path="/writing/" title="Writing" introduction="Find a letter, an idea for your team, or a passage from a book. Search by what interests you, or choose a format." />;
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className={discovery.page}>
+        <div className={styles.frame}>
+          <Breadcrumbs path={path} title="Writing" tone="paper" />
+          <header className={discovery.intro}>
+            <h1>Writing</h1>
+            <p>A correction at the dinner table has something to teach a leader. An idea from marketing can help plan a preschool. Explore the questions that connect Darren Dang’s books, letters and papers.</p>
+          </header>
+          <nav className={styles.shortcuts} aria-label="On this page">
+            <a href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></a>
+            <a href="#catalog">Search all writing <span aria-hidden="true">↓</span></a>
+          </nav>
+          <div className={styles.explorer} data-theme-explorer="">
+            <style>{`${chosenEntries.join(", ")} { --choice-edge: var(--bronze); --choice-fill: var(--ivory); }`}</style>
+            <nav aria-label="Writing themes" className={styles.themeNav}>
+              <h2 id="themes" tabIndex={-1}>Explore by theme</h2>
+              <p>Follow a theme or start with its featured work.</p>
+              <ul role="list">
+                {writingThemes.map(({ id, title, steps }) => (
+                  <li key={id} data-theme-choice={id}>
+                    <a className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></a>
+                    <Link className={styles.featureLink} href={steps[0].work.href}>{steps[0].work.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className={styles.maps}>
+              {writingThemes.map(({ id, title, question, takeaway, steps, furtherWorks }) => (
+                <section id={id} key={id} className={styles.map} tabIndex={-1} data-writing-theme={id} data-featured={id === featuredTheme || undefined} aria-labelledby={`${id}-question`}>
+                  <p className={styles.mapLabel}>Reading map <span aria-hidden="true">/</span> {title}</p>
+                  <h2 id={`${id}-question`}>{question}</h2>
+                  <ol aria-label="Suggested reading order" className={styles.stops} role="list">
+                    {steps.map(({ work, label, connection }) => (
+                      <li key={work.href}>
+                        <p className={styles.stepLabel}>{label}</p>
+                        <h3><Link href={work.href}>{work.title}</Link></h3>
+                        <span className={styles.format}>{work.format}</span>
+                        <p className={styles.connection}>{connection}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className={styles.takeaway}>
+                    <h3>What connects them</h3>
+                    <p>{takeaway}</p>
+                  </div>
+                  <details className={styles.further}>
+                    <summary>More on {title.toLowerCase()} ({furtherWorks.length})</summary>
+                    <ul>{furtherWorks.map((work) => <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>)}</ul>
+                  </details>
+                  <a className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></a>
+                </section>
+              ))}
+            </div>
+          </div>
+
+          <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading">
+            <h2 id="catalog-heading">Find a particular work</h2>
+            <WritingIndex works={catalog} compact />
+          </section>
+          <aside className={styles.endnote} aria-label="How the writing fits together">
+            <p>From a letter to a child to a paper on leadership, the question is what we can pass on that helps someone else find their own way.</p>
+            <Link href="/the-way/">Explore The Way <span aria-hidden="true">→</span></Link>
+          </aside>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, "\\u003c") }} />
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

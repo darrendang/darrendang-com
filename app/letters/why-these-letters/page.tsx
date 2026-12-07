@@ -4,6 +4,7 @@ import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { WritingTakeaway } from "@/components/WritingTakeaway";
 import { ConnectedDots } from "@/components/ConnectedDots";
 
 export const metadata: Metadata = pageMetadata("/letters/why-these-letters/", {
@@ -69,6 +70,7 @@ export default function WhyTheseLettersPage() {
               <Link className="button button-dark" href="/letters/">All Letters</Link>
               <Link className="text-link" href="/explore/">Explore more connected dots →</Link>
             </div>
+            <WritingTakeaway path="/letters/why-these-letters/" />
           </div>
         </section>
       </main>

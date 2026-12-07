@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { WritingTakeaway } from "@/components/WritingTakeaway";
 import styles from "./InteriorPage.module.css";
 
 type InteriorPageProps = {
@@ -25,7 +26,10 @@ export function InteriorPage({ eyebrow, title, children, wide = false, titleRole
             <h1 className={titleRole === "signature" ? "type-signature signature-heading" : "type-editorial"}>{title}</h1>
           </div>
         </header>
-        <div className={`${styles.body} ${frame} reading${wide ? " reading-wide" : ""}`}>{children}</div>
+        <div className={`${styles.body} ${frame} reading${wide ? " reading-wide" : ""}`}>
+          {children}
+          {path && <WritingTakeaway path={path} />}
+        </div>
       </main>
       <SiteFooter />
     </>

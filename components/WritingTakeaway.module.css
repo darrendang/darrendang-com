@@ -1,0 +1,40 @@
+.note {
+  margin: clamp(2.25rem, 5vw, 4.5rem) 0 0;
+  max-width: 48rem;
+  padding: 1.15rem 0 .25rem clamp(1rem, 2.5vw, 1.65rem);
+  border-inline-start: 2px solid var(--gold);
+}
+.note .thought {
+  margin: 0 0 .9rem;
+  max-width: 48ch;
+  color: var(--navy);
+  font-family: var(--font-editorial-family);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  line-height: 1.26;
+  text-wrap: pretty;
+}
+.trails, .trails ul {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.trails {
+  font: 600 1rem/1.5 var(--font-structural-family);
+  color: var(--muted);
+}
+.trails ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trails a {
+  display: inline-block;
+  padding-block: .25rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  text-decoration-color: var(--bronze);
+}
+.trails a:hover, .trails a:focus-visible { text-decoration-thickness: 2px; }

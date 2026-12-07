@@ -1,17 +1,18 @@
 export const ideas=[
-{slug:'generative-dialogue',title:'Generative Dialogue',topic:'Conversation, Discovery & Human Judgment',summary:'Disciplined conversation that changes what becomes possible next by clarifying, challenging, refining, and transforming ideas into discovery.'},
-{slug:'collect-dots-connect-dots-create-something-new',title:'D.O.T.S. is a way of seeing problems.',topic:'Learning & Innovation',summary:'Move from label to structure, expand the search space, transfer what fits, and create something useful.'},
-{slug:'living-legacy',title:'A Living Legacy of Wisdom.',topic:'Legacy & Stewardship',summary:'Preserve what matters, connect what we learn, and pass wisdom forward so those who come after inherit a stronger starting point.'},
-{slug:'automate-the-repetition-preserve-human-judgment',title:'Automate the Repetition. Preserve Human Judgment.',topic:'Technology & AI',summary:'Technology is most useful when it removes mechanical work without pretending that every decision is mechanical.'},
-{slug:'wisdom-has-no-rank',title:'Wisdom Has No Rank.',topic:'Leadership & Intergenerational Learning',summary:'Useful insight can come from someone younger, more junior, or outside the expected hierarchy.'},
-{slug:'make-knowledge-travel',title:'Make Knowledge Travel.',topic:'Learning & Scale',summary:'Knowledge becomes more valuable when another person can use it, test it, improve it, and pass it forward.'},
-{slug:'have-a-north-star',title:'Have a North Star.',topic:'Judgment & Purpose',summary:'A plan is a route. Purpose is the North Star. Change the route without losing what the effort is for.'},
-{slug:'leadership-is-not-indispensability',title:'Leadership Is Not Indispensability.',topic:'Leadership & Capability',summary:'Strong leadership builds people, judgment, and systems that can continue working when the leader is not in the room.'}
+{slug:'generative-dialogue',takeaway:"One good question can send a conversation back to an assumption both people took for granted.",title:'Generative Dialogue',topic:'Conversation, Discovery & Human Judgment',summary:'Disciplined conversation that changes what becomes possible next by clarifying, challenging, refining, and transforming ideas into discovery.'},
+{slug:'collect-dots-connect-dots-create-something-new',takeaway:"Describe the decision hiding inside a problem and you can start looking for people who face it in other fields.",title:'D.O.T.S. is a way of seeing problems.',topic:'Learning & Innovation',summary:'Move from label to structure, expand the search space, transfer what fits, and create something useful.'},
+{slug:'living-legacy',takeaway:"A lesson stays alive when someone who inherits it can question it and make it useful in a different life.",title:'A Living Legacy of Wisdom.',topic:'Legacy & Stewardship',summary:'Preserve what matters, connect what we learn, and pass wisdom forward so those who come after inherit a stronger starting point.'},
+{slug:'automate-the-repetition-preserve-human-judgment',takeaway:"Handing a repetitive task to software still leaves someone responsible for deciding what to do with the result.",title:'Automate the Repetition. Preserve Human Judgment.',topic:'Technology & AI',summary:'Technology is most useful when it removes mechanical work without pretending that every decision is mechanical.'},
+{slug:'wisdom-has-no-rank',takeaway:"Someone with less seniority can notice what everyone with more experience has learned to take for granted.",title:'Wisdom Has No Rank.',topic:'Leadership & Intergenerational Learning',summary:'Useful insight can come from someone younger, more junior, or outside the expected hierarchy.'},
+{slug:'make-knowledge-travel',takeaway:"When you pass on a decision, include the reason you made it so the next person can tell whether it still fits.",title:'Make Knowledge Travel.',topic:'Learning & Scale',summary:'Knowledge becomes more valuable when another person can use it, test it, improve it, and pass it forward.'},
+{slug:'have-a-north-star',takeaway:"Remembering who a plan was meant to serve can make it easier to change course when the plan stops helping them.",title:'Have a North Star.',topic:'Judgment & Purpose',summary:'A plan is a route. Purpose is the North Star. Change the route without losing what the effort is for.'},
+{slug:'leadership-is-not-indispensability',takeaway:"One test of leadership is which decisions a team can make well after the leader leaves the room.",title:'Leadership Is Not Indispensability.',topic:'Leadership & Capability',summary:'Strong leadership builds people, judgment, and systems that can continue working when the leader is not in the room.'}
 ];
 
 export const books = [
   {
     slug: "for-those-who-come-after-us",
+    takeaway: "A story about a hard choice can give someone you love a place to start when you are no longer there to help.",
     href: "/books/for-those-who-come-after-us/",
     title: "For Those Who Come After Us",
     subtitle: "A Life in Lessons",
@@ -27,6 +28,7 @@ export const books = [
   },
   {
     slug: "wisdom-has-no-rank",
+    takeaway: "The child at the dinner table and the junior colleague at work can each see something experience has taught you to overlook.",
     href: "/books/wisdom-has-no-rank/",
     title: "Wisdom Has No Rank",
     subtitle: "",
@@ -42,6 +44,7 @@ export const books = [
   },
   {
     slug: "dots",
+    takeaway: "A problem that feels new in your field may be familiar to someone who has spent years solving it somewhere else.",
     href: "/books/dots/",
     title: "D.O.T.S.",
     subtitle: "Collect Dots. Connect Dots. Create Something New.",
@@ -57,6 +60,7 @@ export const books = [
   },
   {
     slug: "the-making-of-the-way",
+    takeaway: "An unfinished thought can change in conversation when someone asks for the story behind it or notices what it leaves out.",
     href: "/books/the-making-of-the-way/",
     title: "The Making of The Way",
     subtitle: "How Conversation Becomes Discovery",
@@ -72,6 +76,7 @@ export const books = [
   },
   {
     slug: "the-way-forward",
+    takeaway: "You get to decide which parts of an inheritance to keep, which to change, and what someone else might build from your choices.",
     href: "/the-way-forward/",
     title: "The Way Forward",
     subtitle: "Learning, Discovering, Creating, and Passing It On",

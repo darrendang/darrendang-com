@@ -33,13 +33,14 @@ function searchable(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 }
 
-function WritingList({ works }: { works: WritingWork[] }) {
+function WritingList({ works, nested = false }: { works: WritingWork[]; nested?: boolean }) {
+  const Heading = nested ? "h3" : "h2";
   return (
     <ul className={styles.list}>
       {works.map((work) => (
         <li key={work.href}>
           <div className={styles.itemLabel}>{work.format}{work.detail && <><span aria-hidden="true"> / </span>{work.detail}</>}</div>
-          <h2><Link href={work.href}>{work.title}</Link></h2>
+          <Heading><Link href={work.href}>{work.title}</Link></Heading>
           <p>{work.summary}</p>
         </li>
       ))}
@@ -47,7 +48,9 @@ function WritingList({ works }: { works: WritingWork[] }) {
   );
 }
 
-export function WritingIndex({ works, format }: { works: WritingWork[]; format?: WritingFormat }) {
+type CatalogWork = WritingWork & { themes?: string };
+
+export function WritingIndex({ works, format, compact = false }: { works: CatalogWork[]; format?: WritingFormat; compact?: boolean }) {
   const search = useSyncExternalStore(subscribe, browserQuery, serverQuery);
   const params = new URLSearchParams(search);
   const query = params.get("q") ?? "";
@@ -56,7 +59,7 @@ export function WritingIndex({ works, format }: { works: WritingWork[]; format?:
   const terms = searchable(query.trim()).split(/\s+/).filter(Boolean);
   const matches = works.filter((work) => {
     if (selectedFormat && work.format !== selectedFormat) return false;
-    const text = searchable([work.title, work.detail, work.format, work.summary].join(" "));
+    const text = searchable([work.title, work.detail, work.format, work.summary, work.takeaway, work.themes].join(" "));
     const words = text.split(/[^a-z0-9]+/);
     return terms.every((term) => term.length < 3 ? words.includes(term) : text.includes(term));
   });
@@ -64,6 +67,31 @@ export function WritingIndex({ works, format }: { works: WritingWork[]; format?:
   if (!selectedFormat) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
   const remaining = matches.slice(visibleCount);
   const hasFilters = Boolean(query || (!format && requestedFormat));
+
+  const results = compact && !hasFilters ? (
+    <details className={styles.more}>
+      <summary>Browse all {matches.length} works by title</summary>
+      <ul className={styles.titleIndex}>
+        {matches.map((work) => (
+          <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <>
+      <div className={styles.resultsBar}>
+        <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? "work" : "works"}</span>
+        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "" })}>Clear filters</button>}
+      </div>
+      {matches.length === 0
+        ? <p className={styles.empty}>No titles match. Try a shorter search or clear the filters.</p>
+        : <WritingList works={matches.slice(0, visibleCount)} nested={compact} />}
+      {remaining.length > 0 && <details key={search} className={styles.more}>
+        <summary>More writing ({remaining.length})</summary>
+        <WritingList works={remaining} nested={compact} />
+      </details>}
+    </>
+  );
 
   return (
     <>
@@ -85,18 +113,8 @@ export function WritingIndex({ works, format }: { works: WritingWork[]; format?:
           </select>
         </label>}
       </form>
-      <noscript><p>Use your browser’s Find command to search these titles.</p></noscript>
-      <div className={styles.resultsBar}>
-        <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? "work" : "works"}</span>
-        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "" })}>Clear filters</button>}
-      </div>
-      {matches.length === 0
-        ? <p className={styles.empty}>No titles match. Try a shorter search or clear the filters.</p>
-        : <WritingList works={matches.slice(0, visibleCount)} />}
-      {remaining.length > 0 && <details key={search} className={styles.more}>
-        <summary>More writing ({remaining.length})</summary>
-        <WritingList works={remaining} />
-      </details>}
+      <noscript><p>{compact ? "Open the title index below and use your browser’s Find command to search it." : "Use your browser’s Find command to search these titles."}</p></noscript>
+      {results}
     </>
   );
 }

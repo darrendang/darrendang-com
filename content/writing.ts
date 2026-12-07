@@ -7,6 +7,7 @@ export type WritingWork = {
   href: string;
   title: string;
   summary: string;
+  takeaway?: string;
   format: WritingFormat;
   detail: string;
 };
@@ -19,36 +20,42 @@ const papers: WorkListing[] = [
     href: "/papers/leadership-as-an-anchor-amid-change/",
     title: "Leadership as an Anchor Amid Change",
     summary: "Two people can hear the same announcement about AI and imagine very different futures. What does each need from a leader?",
+    takeaway: "When an AI announcement excites one employee and worries another, a leader can start by asking each what they think will change.",
     detail: "The Way Papers · Foundation",
   },
   {
     href: "/papers/critical-thinking-is-king/",
     title: "Critical Thinking Is King",
     summary: "A short essay on using AI to question assumptions, weigh evidence, and exercise independent judgment.",
+    takeaway: "Before acting on an AI answer, ask what evidence supports it and what would make you change your mind.",
     detail: "The Way Papers · Foundation",
   },
   {
     href: "/papers/building-human-capacity/",
     title: "Building Human Capacity in the Age of AI",
     summary: "What could a team do with the time automation gives back? A framework for reinvesting that time in people and the work they do.",
+    takeaway: "The hours an AI tool saves become valuable when someone gets the time and support to learn work they could not do before.",
     detail: "The Way Papers · Framework",
   },
   {
     href: "/papers/staying-in-sync/",
     title: "Staying in Sync",
     summary: "A public pension example shows what happens when AI speeds up one step and the people receiving the work need more time.",
+    takeaway: "To see whether automation helped, follow one case all the way to the person waiting for an answer.",
     detail: "The Way Papers · Framework",
   },
   {
     href: "/papers/building-agency-before-agents/",
     title: "Building Agency Before Agents",
     summary: "What should an organization be ready to oversee before it gives an AI agent authority to act?",
+    takeaway: "Before giving an AI agent permission to act, decide who can see what it did, stop it, and answer for the outcome.",
     detail: "The Way Papers · Framework",
   },
   {
     href: "/papers/from-ai-experiments-to-institutional-capability/",
     title: "From AI Experiments to Institutional Capability",
     summary: "Questions for public pension boards and executive leaders deciding where AI can serve their members and earn their trust.",
+    takeaway: "A pension board can judge an AI pilot by the service members receive and by who will answer for it when something goes wrong.",
     detail: "Applied paper · Public-sector AI",
   },
 ];
@@ -58,54 +65,63 @@ const letters: WorkListing[] = [
     href: "/letters/know-where-you-came-from-then-keep-going/",
     title: "Know Where You Came From. Then Keep Going.",
     summary: "Returning to letters written after losing both parents, and asking what it means to honor the past while leaving the future open.",
+    takeaway: "Knowing what your parents carried can help you decide what belongs in the life you are building.",
     detail: "Letter 002",
   },
   {
     href: "/letters/the-way-is-not-my-way/",
     title: "The Way Is Not My Way",
     summary: "A father hears himself say “when” about a child’s future. Changing the word to “if” changes the question.",
+    takeaway: "A father changes “when” to “if” and leaves his child room to choose a different future.",
     detail: "Letter 001",
   },
   {
     href: "/letters/why-these-letters/",
     title: "Why These Letters",
     summary: "Why put a question on paper while you are still working out what you think?",
+    takeaway: "A letter leaves room to return to a question when a child, a colleague, or a new experience changes the answer.",
     detail: "Introduction",
   },
   {
     href: "/letters/bo-oi/",
     title: "Bố Ơi",
     summary: "A letter and a Vietnamese song for Darren’s father, revisiting a promise made twenty-five years earlier.",
+    takeaway: "Twenty-five years after making a promise to his father, a son asks how that promise shows up in the way he lives.",
     detail: "Family letter and song",
   },
   {
     href: "/letters/me-oi/",
     title: "Mẹ Ơi",
     summary: "A letter for Darren’s mother, the five words he carried from her, and songs in Vietnamese and English.",
+    takeaway: "The five words Darren chose after his mother died took on new meaning as he raised children of his own.",
     detail: "Family letter and songs",
   },
   {
     href: "/letters/bo-me/",
     title: "Bố Mẹ",
     summary: "A letter to both parents about their marriage and what they built together.",
+    takeaway: "Some of what children inherit can only be understood by looking at the life their parents built together.",
     detail: "Family letter",
   },
   {
     href: "/letters/the-way-was-us/",
     title: "To Chrystina — The Way Was Us",
     summary: "A birthday letter and two recordings for Chrystina about marriage, family, and a life built together.",
+    takeaway: "Behind the lessons Darren hopes to pass on is the life he and Chrystina built together.",
     detail: "Family letter and song",
   },
   {
     href: "/letters/to-nathan-the-way-you-see/",
     title: "To Nathan: The Way You See",
     summary: "A father writes to his son about finding his own voice and what his way of seeing has taught him.",
+    takeaway: "Listening to how Nathan sees the world becomes part of what his father has to learn.",
     detail: "Family letter and song",
   },
   {
     href: "/letters/the-watch-goes-on/",
     title: "The Watch Goes On",
     summary: "A tribute to Rear Admiral Robert C. Nowakowski and the example he gave a younger generation.",
+    takeaway: "A retirement ceremony gives a young flag bearer a place in the story of service the admiral is passing on.",
     detail: "Letter and tribute",
   },
 ];
@@ -131,6 +147,7 @@ export const writingWorks: WritingWork[] = [
     href: book.href,
     title: book.title,
     summary: book.summary,
+    takeaway: book.takeaway,
     format: "Book" as const,
     detail: book.subtitle,
   })),
@@ -138,6 +155,7 @@ export const writingWorks: WritingWork[] = [
     href: `/ideas/${idea.slug}/`,
     title: idea.title,
     summary: idea.summary,
+    takeaway: idea.takeaway,
     format: "Idea" as const,
     detail: idea.topic,
   })),
