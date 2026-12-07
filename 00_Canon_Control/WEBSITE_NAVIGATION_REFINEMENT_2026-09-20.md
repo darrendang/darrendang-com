@@ -1,5 +1,7 @@
 # DarrenDang.com Navigation Refinement — 2026-09-20
 
+**Historical layout and navigation.** The [December 7 reader-discovery decision](WEBSITE_READER_DISCOVERY_2026-12-07.md) supersedes the sequence and navigation below. The structural approval guardrail continues to apply.
+
 **Status:** CANONICAL / CURRENT / PUBLIC IMPLEMENTATION CONTROL  
 **Approved by:** Darren Dang  
 **Approval date:** 2026-09-20  

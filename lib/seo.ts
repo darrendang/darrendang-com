@@ -46,6 +46,7 @@ export function pageMetadata<T extends Metadata>(path: string, metadata: T): T &
 }
 
 export const breadcrumbParents: Record<string, { name: string; path: string }> = {
+  "reading-paths": { name: "Reading paths", path: "/explore/" },
   books: { name: "Books", path: "/books/" },
   letters: { name: "Letters", path: "/letters/" },
   papers: { name: "Papers & Talks", path: "/papers/" },

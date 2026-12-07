@@ -183,7 +183,6 @@ export default function WisdomHasNoRank() {
           { label: "IDEA", title: "Wisdom Has No Rank", copy: "Explore the durable idea beneath the book, including what the principle means and what it does not mean.", href: "/ideas/wisdom-has-no-rank/" },
           { label: "BOOK 1", title: "For Those Who Come After Us", copy: "Book 1 widens learning across time. Book 2 widens it across source and relationship.", href: "/books/for-those-who-come-after-us/" },
           { label: "BOOK 3", title: "D.O.T.S.", copy: "Book 2 widens who or what can teach us. Book 3 widens where useful possibilities can come from.", href: "/books/dots/" },
-          { label: "OTHER VOICES", title: "Shared Wisdom", copy: "The public Genome preserves selected lessons from lives other than Darren's without erasing their authorship.", href: "/shared-wisdom/" },
         ]}
       />
 

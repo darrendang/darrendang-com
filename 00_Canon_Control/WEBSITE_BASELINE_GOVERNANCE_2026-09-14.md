@@ -1,5 +1,7 @@
 # DarrenDang.com Website Baseline Governance
 
+**Historical layout and navigation.** The [December 7 reader-discovery decision](WEBSITE_READER_DISCOVERY_2026-12-07.md) supersedes the sequence and navigation below. The structural approval guardrail continues to apply.
+
 Date: 2026-09-14
 Status: CANONICAL
 Approved by: Darren Dang

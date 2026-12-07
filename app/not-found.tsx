@@ -1,1 +1,14 @@
-import Link from 'next/link';export default function NotFound(){return <main className="not-found"><div className="eyebrow bronze">404</div><h1>The path continues somewhere else.</h1><p>The page you requested could not be found.</p><Link className="button button-light" href="/">Return home</Link></main>}
+import Link from "next/link";
+import { InteriorPage } from "@/components/InteriorPage";
+
+export default function NotFound() {
+  return (
+    <InteriorPage eyebrow="404" title="Page not found">
+      <p className="lead">Browse the writing or return to the home page.</p>
+      <div className="actions">
+        <Link className="button button-dark" href="/writing/">Browse the writing</Link>
+        <Link className="text-link" href="/">Return home</Link>
+      </div>
+    </InteriorPage>
+  );
+}

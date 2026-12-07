@@ -42,7 +42,6 @@ export default function MakeKnowledgeTravelPage() {
       { title: "Living Legacy", href: "/ideas/living-legacy/", copy: "The stewardship principle behind preserving wisdom without turning inheritance into a cage." },
       { title: "Letters from Darren", href: "/letters/", copy: "A lighter-weight form for preserving reflection while the learning is still moving." },
       { title: "Books", href: "/books/", copy: "Long-form expressions that preserve larger arcs of experience, philosophy, and method." },
-      { title: "Shared Wisdom", href: "/shared-wisdom/", copy: "A public surface for carrying other people's wisdom without erasing their authorship." },
       { title: "The Way Papers", href: "/papers/", copy: "A place for living ideas to develop in public while remaining open to evidence and revision." }
     ]}
   />;

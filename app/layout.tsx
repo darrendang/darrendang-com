@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Newsreader, Source_Sans_3 } from "next/font/google";
-import { ListeningLayer } from "@/components/ListeningLayer";
 import { authorProfiles, pageMetadata } from "@/lib/seo";
 import "./seo.css";
 import "./globals.css";
@@ -48,21 +47,21 @@ const structuralSans = Source_Sans_3({
 
 export const metadata: Metadata = pageMetadata("/", {
   metadataBase: new URL("https://darrendang.com"),
-  title: { default: "Darren Dang | Books, Ideas & The Way", template: "%s | Darren Dang" },
-  description: "Books, Letters, ideas, and a way of thinking about what we inherit, who can teach us, what we create, and what we choose to pass forward.",
+  title: { default: "Darren Dang | Books, Letters & Leadership", template: "%s | Darren Dang" },
+  description: "Explore books, letters and papers by Darren Dang. Begin with leadership and business, or follow a personal reading path through family, inheritance and discovery.",
   authors: [{ name: "Darren Dang", url: "https://darrendang.com/about/" }],
   creator: "Darren Dang",
   publisher: "Darren Dang",
   openGraph: {
-    title: "Darren Dang — Books, Ideas & The Way",
-    description: "A stronger starting point. The freedom to go farther. Explore Darren Dang's books, Letters, ideas, D.O.T.S., and The Way.",
+    title: "Darren Dang | Books, Letters & Leadership",
+    description: "Discover Darren Dang through his writing on family, leadership and human judgment.",
     type: "website",
     url: "https://darrendang.com",
     siteName: "Darren Dang",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Darren Dang — Books, Ideas & The Way",
+    title: "Darren Dang | Books, Letters & Leadership",
     description: "A stronger starting point. The freedom to go farther.",
   },
 });
@@ -103,11 +102,10 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${signatureSerif.variable} ${editorialSerif.variable} ${structuralSans.variable}`}>
+    <html lang="en" className={`${signatureSerif.variable} ${editorialSerif.variable} ${structuralSans.variable}`}>
+      <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
-        <ListeningLayer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

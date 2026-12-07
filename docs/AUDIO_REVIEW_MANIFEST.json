@@ -88,15 +88,6 @@
       "review_basis": "approved Letters introduction and current LFD positioning"
     },
     {
-      "path": "public/audio/pass-it-forward-add-your-dot.mp3",
-      "git_blob_sha1": "330136f9dd81c902282f817cd46d49810154f3a3",
-      "size_bytes": 610964,
-      "public_role": "Retired Contribute invitation — retained without active route while intake is closed",
-      "review_state": "preserved_inactive",
-      "last_reviewed_on": "2026-08-31",
-      "review_basis": "approved contribution invitation and current public framing Route retired 2026-09-26 because public contribution intake remains closed."
-    },
-    {
       "path": "public/audio/Song-bo-oi.mp3",
       "git_blob_sha1": "ce1766cf9763e1a34e6fe9375eecc834ef0ba854",
       "size_bytes": 8286699,

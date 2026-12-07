@@ -225,7 +225,7 @@
           <div><div class="eyebrow bronze">Publishing review</div><h4>Publication is a separate decision.</h4></div>
           <span class="publishing-stage">Waiting for editorial approval</span>
         </div>
-        <p class="review-muted">Complete the editorial review and move this submission to <strong>Approved</strong>. The publishing gate will then open with final public copy, attribution, safety checks, and publish/remove controls.</p>
+        <p class="review-muted">Complete the editorial review and move this submission to <strong>Approved</strong>. The reviewed copy, attribution and permissions will then be available for private editorial work.</p>
       </div>`;
     }
 
@@ -235,22 +235,14 @@
     const publicByline = defaultByline(item);
     const allChecks = Boolean(item.publication_content_final && item.publication_permission_verified && item.publication_privacy_reviewed && item.publication_factual_reviewed && item.publication_attribution_verified && item.publication_presentation_reviewed);
 
-    let stageCopy = 'Approved editorially. Complete the publishing review before release.';
+    let stageCopy = 'Private editorial record. The public collection is closed.';
     if (item.status === 'ready_to_publish') stageCopy = `Publishing review passed${item.publication_reviewed_at ? ` · ${formatDate(item.publication_reviewed_at)}` : ''}.`;
-    if (item.status === 'published') stageCopy = `Live on DarrenDang.com${item.published_at ? ` · published ${formatDate(item.published_at)}` : ''}.`;
+    if (item.status === 'published') stageCopy = `Previously marked published${item.published_at ? ` · published ${formatDate(item.published_at)}` : ''}.`;
     if (item.status === 'unpublished') stageCopy = `Removed from the public collection${item.unpublished_at ? ` · ${formatDate(item.unpublished_at)}` : ''}. The private record is preserved.`;
 
-    let actionButtons = '';
-    if (item.status === 'approved') {
-      actionButtons = '<button type="button" class="button button-dark" data-publish-action="ready">Mark ready to publish</button>';
-    } else if (item.status === 'ready_to_publish') {
-      actionButtons = '<button type="button" class="button button-dark" data-publish-action="publish">Publish now</button>';
-    } else if (item.status === 'published') {
-      actionButtons = `<a class="button button-outline review-button-small" href="${escapeHtml(item.published_url || `https://darrendang.com/shared-wisdom/#wisdom-${item.id}`)}" target="_blank" rel="noopener noreferrer">View live</a>
-        <button type="button" class="button review-danger-button" data-publish-action="unpublish">Remove from public site</button>`;
-    } else if (item.status === 'unpublished') {
-      actionButtons = '<button type="button" class="button button-dark" data-publish-action="republish">Republish</button>';
-    }
+    const actionButtons = item.status === 'published'
+      ? '<button type="button" class="button review-danger-button" data-unpublish>Remove publication status</button>'
+      : '';
 
     return `<div class="review-section publishing-gate">
       <div class="publishing-gate-heading">
@@ -279,7 +271,7 @@
 
         <div class="publishing-summary${allChecks ? ' is-complete' : ''}">
           <strong>${allChecks ? '✓ Publishing checklist complete' : 'Publishing checklist incomplete'}</strong>
-          <span>${allChecks ? 'The database gate can accept Ready to Publish / Published.' : 'All six checks are required before publication.'}</span>
+          <span>${allChecks ? 'All checks are recorded.' : 'Review these checks when updating the record.'}</span>
         </div>
 
         <div class="review-editor-actions publishing-actions">
@@ -413,29 +405,17 @@
     };
   }
 
-  function publishingGateComplete(update) {
-    return Boolean(update.public_contribution && update.public_byline && update.publication_content_final && update.publication_permission_verified && update.publication_privacy_reviewed && update.publication_factual_reviewed && update.publication_attribution_verified && update.publication_presentation_reviewed);
-  }
-
-  async function savePublishingReview(form, targetStatus = null) {
+  async function savePublishingReview(form) {
     const item = submissions.find((entry) => entry.id === selectedId);
     if (!item) return;
     const message = byId('publishing-save-message');
     const update = publishingUpdateFromForm(form);
 
-    if (['ready_to_publish', 'published'].includes(targetStatus) && !publishingGateComplete(update)) {
-      message.textContent = 'Complete all six publishing checks and the required public copy first.';
-      return;
-    }
-
-    if (targetStatus) update.status = targetStatus;
-    if (targetStatus === 'published') update.published_url = `https://darrendang.com/shared-wisdom/#wisdom-${item.id}`;
-
-    message.textContent = targetStatus === 'published' ? 'Publishing…' : 'Saving…';
+    message.textContent = 'Saving…';
     const updated = await patchSubmission(item, update, message);
     if (!updated) return;
 
-    message.textContent = targetStatus === 'ready_to_publish' ? 'Publishing review passed. Ready to publish.' : targetStatus === 'published' ? 'Published. The public collection will reflect this immediately.' : 'Publishing review saved.';
+    message.textContent = 'Review saved.';
     renderAll();
   }
 
@@ -502,16 +482,10 @@
       return;
     }
 
-    const actionButton = event.target.closest('[data-publish-action]');
-    if (!actionButton) return;
-    const item = submissions.find((entry) => entry.id === selectedId);
-    const form = byId('review-publishing-form');
-    if (!item || !form) return;
-
-    const action = actionButton.getAttribute('data-publish-action');
-    if (action === 'ready') savePublishingReview(form, 'ready_to_publish');
-    if (action === 'publish' || action === 'republish') savePublishingReview(form, 'published');
-    if (action === 'unpublish') unpublishItem(item);
+    if (event.target.closest('[data-unpublish]')) {
+      const item = submissions.find((entry) => entry.id === selectedId);
+      if (item?.status === 'published') unpublishItem(item);
+    }
   });
 
   detail.addEventListener('submit', (event) => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, access } from "node:fs/promises";
+import { readFile, access, readdir } from "node:fs/promises";
 import { siteUrl, attribute, meta, canonicalUrl, schemaObjects, validateManifest } from "./search-utils.mjs";
 
 const manifest = validateManifest(JSON.parse(await readFile("out/search-manifest.json", "utf8")));
@@ -36,9 +36,28 @@ for (const page of manifest.pages) {
   }
 }
 for (const path of ["letters/bo-oi", "letters/me-oi", "letters/bo-me", "letters/the-way-was-us", "letters/to-nathan-the-way-you-see"]) await access(`out/${path}/index.html`);
-for (const path of ["review", "review/action", "share/thank-you", "books/the-making-of-the-way/architecture", "books/wisdom-has-no-rank/test-child-map"]) {
+for (const path of ["review", "books/the-making-of-the-way/architecture", "books/wisdom-has-no-rank/test-child-map"]) {
   const html = await readFile(`out/${path}/index.html`, "utf8");
   assert(meta(html, "robots").includes("noindex"), `Preserve noindex boundary: ${path}`);
+}
+// Public reader submissions stay closed until Darren explicitly reopens them.
+const retired = [
+  "contribute/index.html", "share/index.html", "share/thank-you/index.html", "shared-wisdom/index.html",
+  "review/action/index.html", "review-action.js", "shared-wisdom-public.js", "shared-wisdom-public.css",
+  "audio/pass-it-forward-add-your-dot.mp3",
+];
+const exportFiles = new Set(await readdir("out", { recursive: true }));
+for (const file of retired) assert(!exportFiles.has(file), `Retired reader-input surface: ${file}`);
+for (const file of exportFiles) {
+  if (!file.endsWith(".html") || file.startsWith("review/")) continue;
+  const html = await readFile(`out/${file}`, "utf8");
+  for (const [tag] of html.matchAll(/<(?:a|form)\b[^>]*>/gi)) {
+    const url = new URL(attribute(tag, "href") || attribute(tag, "action") || "#", `${siteUrl}/${file}`);
+    if (url.origin === siteUrl) {
+      assert(!/^\/(?:contribute|share|shared-wisdom|review)(?:\/|$)/.test(url.pathname),
+        `Public link to closed reader input or private review from ${file}: ${url.pathname}`);
+    }
+  }
 }
 assert(responsive > 0, "Responsive photo candidates must be exported.");
 const music = await readFile("out/the-way/music/index.html", "utf8");
