@@ -3,6 +3,7 @@
 .purpose-grid article:first-child{padding-left:0}.purpose-grid article:last-child{border-right:0;padding-right:0}
 .purpose-grid span{display:block;color:var(--bronze);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
 .purpose-grid h3{font-family:'Cormorant Garamond',serif;font-size:29px;line-height:1.22;margin:0;font-weight:600}
+.genome-lead-grid > *{min-width:0;overflow-wrap:anywhere}
 .genome-lead-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start;margin-bottom:90px}
 .steward-card{padding:32px;border:1px solid var(--sand);background:#f8f3eb}
 .steward-card h2{font-size:43px;margin:0 0 18px}.steward-card p{margin-bottom:0}

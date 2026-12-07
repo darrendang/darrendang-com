@@ -33,7 +33,7 @@ export default function Home() {
           <h1 id="home-title">What is worth <em>passing forward?</em></h1>
           <div className={styles.introBody}>
             <p>I’m Darren Dang. I began writing for my children. Someday they might want to know why I made a choice, what I got wrong, or who taught me to see it differently.</p>
-            <Link className={styles.inlineLink} href="/about/">More about me <span aria-hidden="true">↗</span></Link>
+            <Link className={styles.inlineLink} href="/about/">More about me <span aria-hidden="true">→</span></Link>
           </div>
           <div className={styles.portrait}>
             <Image src="/images/darren-headshot.webp" alt="Darren Dang" width={1200} height={1800}

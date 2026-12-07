@@ -33,8 +33,8 @@ export default function Books() {
                 <h2><Link href={book.href}>{book.title}</Link></h2>
                 <p>{book.summary}</p>
                 <div className={styles.links}>
-                  <Link className="text-link" href={book.href} aria-label={`Explore ${book.title}`}>Explore the book</Link>
-                  {offer && <Link href={`/buy/?book=${offer.id}`} aria-label={`Buy ${book.title}`}>Buy available editions</Link>}
+                  <Link className="text-link" href={book.href} aria-label={`Explore the book: ${book.title}`}>Explore the book</Link>
+                  {offer && <Link href={`/buy/?book=${offer.id}`} aria-label={`Buy available editions of ${book.title}`}>Buy available editions</Link>}
                 </div>
               </div>
             </li>

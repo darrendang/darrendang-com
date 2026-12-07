@@ -38,11 +38,15 @@
 @media (min-width: 760px) {
   .shelf {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 42px 28px;
   }
   .book { display: flex; flex-direction: column; align-items: stretch; gap: 18px; border: 0; padding: 0; }
   .cover { aspect-ratio: auto; height: clamp(205px, 21vw, 256px); }
-  .cover img { max-height: 100%; height: 100%; }
+  .cover img { max-height: none; height: clamp(150px, 16vw, 200px); width: auto; }
   .book .details h2 { font-size: clamp(27px, 2.6vw, 36px); }
+}
+
+@media (min-width: 960px) {
+  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
