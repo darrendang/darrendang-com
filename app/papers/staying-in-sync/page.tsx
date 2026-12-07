@@ -1,3 +1,4 @@
+import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import { RelatedReading } from "@/components/RelatedReading";
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -62,6 +63,7 @@ export default function StayingInSync() {
           <li><a href="#what-leaders-should-measure">What Leaders Should Measure</a></li>
           <li><a href="#agency-across-the-life-of-a-workflow">Agency Across the Life of a Workflow</a></li>
           <li><a href="#references">References</a></li>
+          <li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li>
         </ul>
       </nav>
       <article className={styles.article} id="article" aria-label={title}>

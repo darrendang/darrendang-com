@@ -140,6 +140,7 @@ for (const file of exportFiles) {
     assert(themesByWork.has(path), `Place this released work in a Writing theme: ${path}`);
     const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
     assert(closing, `Give readers a way back to the theme from ${path}`);
+    assert(fragmentTargets.get(path).has("connected-reading"), `Expose a shareable closing on ${path}`);
     const titleLinks = [...closing.matchAll(/<a\b([^>]*\bdata-next-title[^>]*)>([^<]+)<\/a>/g)];
     assert.equal(titleLinks.length, 1, `One direct next work in static HTML: ${path}`);
     const [, titleTag, title] = titleLinks[0];

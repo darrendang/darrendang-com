@@ -1,3 +1,4 @@
+import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import { RelatedReading } from "@/components/RelatedReading";
 import { authorId, pageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
@@ -79,6 +80,7 @@ export default function BuildingAgencyBeforeAgents() {
           <li><a href="#section-13">13. The Deeper Opportunity: AI as Rocket Fuel for Human Intelligence</a></li>
           <li><a href="#conclusion">Conclusion: What Should Become Stronger?</a></li>
           <li><a href="#references">References</a></li>
+          <li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li>
       </ol>
     </nav>
     <article className="agency-paper-body" dangerouslySetInnerHTML={{ __html: articleHtml }} />

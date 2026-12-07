@@ -50,7 +50,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
   });
   const thought = closingLine ?? work.takeaway;
   return (
-    <aside className={styles.note} aria-label="Connections in the writing" data-writing-close="">
+    <aside id="connected-reading" tabIndex={-1} className={styles.note} aria-label="Connections in the writing" data-writing-close="">
       {thought && <p className={styles.thought}>{thought}</p>}
       {choices.length ? (
         <Suspense fallback={direct}>

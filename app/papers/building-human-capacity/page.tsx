@@ -1,3 +1,4 @@
+import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import { RelatedReading } from "@/components/RelatedReading";
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,7 +27,7 @@ export default function BuildingHumanCapacity(){
    <div className={styles.links}><a className="button button-dark" href={pdf} download>Download original PDF (v1.0)</a><Link href="/papers/">All papers</Link></div>
   </header>
   <p className={styles.byline}>Revised web edition (v1.1). The original PDF (v1.0) remains available for archival reference. Use the web edition for the current text.</p>
-  <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}</ul></nav>
+  <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}<li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li></ul></nav>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
   <footer className={styles.footer}>
     <RelatedReading works={[
