@@ -49,7 +49,7 @@ export const breadcrumbParents: Record<string, { name: string; path: string }> =
   "reading-paths": { name: "Reading paths", path: "/explore/" },
   books: { name: "Books", path: "/books/" },
   letters: { name: "Letters", path: "/letters/" },
-  papers: { name: "Papers & Talks", path: "/papers/" },
+  papers: { name: "Papers", path: "/papers/" },
   ideas: { name: "Ideas", path: "/ideas/" },
   "the-way": { name: "The Way", path: "/the-way/" },
   "the-way-forward": { name: "The Way Forward", path: "/the-way-forward/" },

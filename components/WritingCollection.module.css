@@ -1,0 +1,36 @@
+.jump, .companion a, .related a, .essays summary {
+  color: var(--navy);
+  font-family: var(--font-structural-family);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.jump {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+}
+.companion, .related, .essays {
+  margin-block: 1.5rem;
+  max-width: 68ch;
+}
+.companion, .related p, .essays p {
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.related h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.related p, .essays p { margin: .35rem 0 0; }
+.essays {
+  border-block: 1px solid var(--sand);
+}
+.essays summary {
+  cursor: pointer;
+  padding: .9rem 0;
+}
+.catalog {
+  margin-block: clamp(2.5rem, 5vw, 4rem);
+  scroll-margin-top: 1rem;
+}
+.catalog > h2 { margin: 0 0 1rem; }

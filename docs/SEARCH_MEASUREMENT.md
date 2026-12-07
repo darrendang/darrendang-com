@@ -23,6 +23,8 @@ Google Search Console and Bing Webmaster Tools remain the account-side sources f
 
 Use the last complete 28 days before launch as the baseline and compare the next complete 28 days when data settles. Keep the Writing hub and its six featured works identifiable in each export. In Search Console compare clicks, impressions and queries for those URLs, separating title or author searches from topic questions. Review Google-selected canonicals for the hub and a featured letter, excerpt and paper. In Bing AI Performance, compare cited pages and the reported grounding queries for those same works. Record whether the observed query fits the theme. If the prior period has no observations, report the new count directly. The preceding homepage redesign and other releases can also affect these results.
 
+Track the four collection guides at `/books/`, `/letters/`, `/papers/` and `/ideas/` separately from the Writing hub in the same comparison. Evaluate search visibility at the canonical page URL. A jump to a question within a guide uses a fragment of that URL.
+
 ## Remaining evidence gaps
 
 Actual Google/Bing index coverage, rankings, clicks, impressions, AI citations and field Core Web Vitals require their native reports. Public search results and successful HTTP responses cannot substitute for those reports. GSC Wizard was excluded under Darren's instruction to avoid paid subscriptions.

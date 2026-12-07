@@ -1,0 +1,25 @@
+p.introduction {
+  max-width: 44rem;
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.18rem, 2.1vw, 1.5rem);
+  line-height: 1.45;
+}
+.jumps {
+  display: flex;
+  align-items: baseline;
+  gap: .3rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.65rem;
+}
+.jumps a, .example {
+  display: inline-block;
+  padding-block: .35rem;
+  color: var(--navy);
+  font: 600 1rem/1.45 var(--font-structural-family);
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-underline-offset: .18em;
+}
+.jumps a:hover, .example:hover { text-decoration-thickness: 2px; }
+.group { margin-bottom: clamp(2rem, 5vw, 3.4rem); }
+.example { margin-top: .35rem; }

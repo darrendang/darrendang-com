@@ -1,15 +1,20 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, access, readdir } from "node:fs/promises";
-import { siteUrl, attribute, meta, canonicalUrl, schemaObjects, validateManifest } from "./search-utils.mjs";
+import { siteUrl, attribute, decodeHtml, meta, canonicalUrl, schemaObjects, validateManifest } from "./search-utils.mjs";
 
 const manifest = validateManifest(JSON.parse(await readFile("out/search-manifest.json", "utf8")));
 assert(manifest, "Search manifest must contain only governed public URLs.");
 const titles = new Set(), descriptions = new Set();
+const bookPaths = new Set();
+const fragmentTargets = new Map();
 let responsive = 0;
 for (const page of manifest.pages) {
   const pathname = new URL(page.url).pathname;
   const html = await readFile(`out${pathname}index.html`, "utf8");
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  const ids = [...markup.matchAll(/<[^>]+\sid="([^"]+)"[^>]*>/g)].map(([, id]) => decodeHtml(id));
+  fragmentTargets.set(pathname, new Set(ids));
   const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1];
   const description = meta(html, "description");
   assert(title && !titles.has(title), `Missing/duplicate title: ${page.url}`); titles.add(title);
@@ -26,6 +31,7 @@ for (const page of manifest.pages) {
   }
   const schemas = schemaObjects(html);
   const types = schemas.flatMap(s => s["@graph"] ?? [s]).map(s => s["@type"]);
+  if (types.includes("Book")) bookPaths.add(pathname);
   if (pathname !== "/") assert.equal(types.filter(t => t === "BreadcrumbList").length, 1, `One breadcrumb schema: ${page.url}`);
   if (pathname.startsWith("/papers/") && pathname !== "/papers/") assert(types.includes("Article"), `Paper article schema: ${page.url}`);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
@@ -76,6 +82,45 @@ for (const [index, [, tag, body]] of maps.entries()) {
     assert(indexedUrls.has(new URL(href, siteUrl).href), `Map ${id} points outside the public collection: ${href}`);
     if (!themesByWork.has(href)) themesByWork.set(href, new Set());
     themesByWork.get(href).add(`/writing/#${id}`);
+  }
+}
+// Compare each published format to its complete collection in the exported HTML.
+for (const path of ["/books/", "/ideas/", "/letters/", "/papers/"]) {
+  const html = await readFile(`out${path}index.html`, "utf8");
+  const body = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]?.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  assert(body?.includes("data-collection-guide"), `Provide a reading guide on ${path}`);
+  assert(body.includes("data-collection-takeaway"), `Provide a closing connection on ${path}`);
+  const schemas = schemaObjects(html).filter(schema => schema["@type"] === "CollectionPage");
+  assert.equal(schemas.length, 1, `One CollectionPage should describe ${path}`);
+  const [schema] = schemas;
+  assert.equal(schema.url, new URL(path, siteUrl).href);
+  assert.equal(schema.mainEntity?.["@type"], "ItemList");
+  const items = schema.mainEntity.itemListElement;
+  const expectedPaths = path === "/books/" ? bookPaths : new Set([...themesByWork.keys()].filter(href => href.startsWith(path)));
+  assert(expectedPaths.size > 0, `No known works found for ${path}`);
+  const expectedUrls = new Set([...expectedPaths].map(href => new URL(href, siteUrl).href));
+  assert.equal(items.length, expectedPaths.size, `One structured entry per published work on ${path}`);
+  assert.deepEqual(new Set(items.map(item => item.url)), expectedUrls, `Collection must cover all public works on ${path}`);
+  const pageUrl = new URL(path, siteUrl);
+  for (const [tag] of body.matchAll(/<a\b[^>]*>/gi)) {
+    const target = new URL(attribute(tag, "href"), pageUrl);
+    if (target.origin === siteUrl && target.hash && fragmentTargets.has(target.pathname)) {
+      assert(fragmentTargets.get(target.pathname).has(decodeURIComponent(target.hash.slice(1))), `Broken collection deep link on ${path}: ${target.href}`);
+    }
+  }
+  // Papers and letters list titles in their catalog after the curated reading guide.
+  const catalog = body.match(/<section\b[^>]*\bid="catalog"[^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? body;
+  const links = [...catalog.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(([, tag, text]) => ({
+    url: new URL(attribute(tag, "href"), pageUrl).href,
+    name: decodeHtml(text.replace(/<[^>]*>/g, "").trim()),
+  }));
+  let previous = -1;
+  for (const [i, item] of items.entries()) {
+    assert.equal(item["@type"], "ListItem");
+    assert.equal(item.position, i + 1, `Structured list position on ${path}`);
+    const index = links.findIndex(link => link.url === item.url && link.name === item.name);
+    assert(index > previous, `Link the full title in the listed reading order on ${path}: ${item.name}`);
+    previous = index;
   }
 }
 const exportFiles = new Set(await readdir("out", { recursive: true }));
