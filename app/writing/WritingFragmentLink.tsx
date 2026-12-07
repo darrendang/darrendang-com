@@ -8,14 +8,11 @@ function keepPageState(event: MouseEvent<HTMLAnchorElement>) {
   const pageState = window.history.state;
   if (!pageState || window.location.hash === hash) return;
 
-  // Let the browser set :target, focus and scroll. A native fragment adds an
-  // empty history entry; carry the current route so Back can also restore it
-  // after a reader leaves through a client-side link in the site navigation.
-  window.addEventListener("hashchange", () => {
-    if (window.location.hash === hash && window.history.state === null) {
-      window.history.replaceState(pageState, "", window.location.href);
-    }
-  }, { once: true });
+  // Native fragment navigation sets :target, moves focus, and keeps one Back
+  // entry. Restore the opaque route state before the next link can activate.
+  event.preventDefault();
+  window.location.hash = hash;
+  window.history.replaceState(pageState, "", window.location.href);
 }
 
 export function WritingFragmentLink({ href, className, children }: {
