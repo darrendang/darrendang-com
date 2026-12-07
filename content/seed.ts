@@ -1,12 +1,60 @@
-export const ideas=[
-{slug:'generative-dialogue',takeaway:"One good question can send a conversation back to an assumption both people took for granted.",title:'Generative Dialogue',topic:'Conversation, Discovery & Human Judgment',summary:'Disciplined conversation that changes what becomes possible next by clarifying, challenging, refining, and transforming ideas into discovery.'},
-{slug:'collect-dots-connect-dots-create-something-new',takeaway:"Describe the decision hiding inside a problem and you can start looking for people who face it in other fields.",title:'D.O.T.S. is a way of seeing problems.',topic:'Learning & Innovation',summary:'Move from label to structure, expand the search space, transfer what fits, and create something useful.'},
-{slug:'living-legacy',takeaway:"A lesson stays alive when someone who inherits it can question it and make it useful in a different life.",title:'A Living Legacy of Wisdom.',topic:'Legacy & Stewardship',summary:'Preserve what matters, connect what we learn, and pass wisdom forward so those who come after inherit a stronger starting point.'},
-{slug:'automate-the-repetition-preserve-human-judgment',takeaway:"Handing a repetitive task to software still leaves someone responsible for deciding what to do with the result.",title:'Automate the Repetition. Preserve Human Judgment.',topic:'Technology & AI',summary:'Technology is most useful when it removes mechanical work without pretending that every decision is mechanical.'},
-{slug:'wisdom-has-no-rank',takeaway:"Someone with less seniority can notice what everyone with more experience has learned to take for granted.",title:'Wisdom Has No Rank.',topic:'Leadership & Intergenerational Learning',summary:'Useful insight can come from someone younger, more junior, or outside the expected hierarchy.'},
-{slug:'make-knowledge-travel',takeaway:"When you pass on a decision, include the reason you made it so the next person can tell whether it still fits.",title:'Make Knowledge Travel.',topic:'Learning & Scale',summary:'Knowledge becomes more valuable when another person can use it, test it, improve it, and pass it forward.'},
-{slug:'have-a-north-star',takeaway:"Remembering who a plan was meant to serve can make it easier to change course when the plan stops helping them.",title:'Have a North Star.',topic:'Judgment & Purpose',summary:'A plan is a route. Purpose is the North Star. Change the route without losing what the effort is for.'},
-{slug:'leadership-is-not-indispensability',takeaway:"One test of leadership is which decisions a team can make well after the leader leaves the room.",title:'Leadership Is Not Indispensability.',topic:'Leadership & Capability',summary:'Strong leadership builds people, judgment, and systems that can continue working when the leader is not in the room.'}
+export const ideas = [
+  {
+    slug: "generative-dialogue",
+    title: "Generative Dialogue",
+    topic: "Conversation, Discovery & Human Judgment",
+    summary: "Disciplined conversation that changes what becomes possible next by clarifying, challenging, refining, and transforming ideas into discovery.",
+    takeaway: "One good question can send a conversation back to an assumption both people took for granted.",
+  },
+  {
+    slug: "collect-dots-connect-dots-create-something-new",
+    title: "D.O.T.S. is a way of seeing problems.",
+    topic: "Learning & Innovation",
+    summary: "Move from label to structure, expand the search space, transfer what fits, and create something useful.",
+    takeaway: "Describe the decision hiding inside a problem and you can start looking for people who face it in other fields.",
+  },
+  {
+    slug: "living-legacy",
+    title: "A Living Legacy of Wisdom.",
+    topic: "Legacy & Stewardship",
+    summary: "Preserve what matters, connect what we learn, and pass wisdom forward so those who come after inherit a stronger starting point.",
+    takeaway: "A lesson stays alive when someone who inherits it can question it and make it useful in a different life.",
+  },
+  {
+    slug: "automate-the-repetition-preserve-human-judgment",
+    title: "Automate the Repetition. Preserve Human Judgment.",
+    topic: "Technology & AI",
+    summary: "Technology is most useful when it removes mechanical work without pretending that every decision is mechanical.",
+    takeaway: "Handing a repetitive task to software still leaves someone responsible for deciding what to do with the result.",
+  },
+  {
+    slug: "wisdom-has-no-rank",
+    title: "Wisdom Has No Rank.",
+    topic: "Leadership & Intergenerational Learning",
+    summary: "Useful insight can come from someone younger, more junior, or outside the expected hierarchy.",
+    takeaway: "Someone with less seniority can notice what everyone with more experience has learned to take for granted.",
+  },
+  {
+    slug: "make-knowledge-travel",
+    title: "Make Knowledge Travel.",
+    topic: "Learning & Scale",
+    summary: "Knowledge becomes more valuable when another person can use it, test it, improve it, and pass it forward.",
+    takeaway: "When you pass on a decision, include the reason you made it so the next person can tell whether it still fits.",
+  },
+  {
+    slug: "have-a-north-star",
+    title: "Have a North Star.",
+    topic: "Judgment & Purpose",
+    summary: "A plan is a route. Purpose is the North Star. Change the route without losing what the effort is for.",
+    takeaway: "Remembering who a plan was meant to serve can make it easier to change course when the plan stops helping them.",
+  },
+  {
+    slug: "leadership-is-not-indispensability",
+    title: "Leadership Is Not Indispensability.",
+    topic: "Leadership & Capability",
+    summary: "Strong leadership builds people, judgment, and systems that can continue working when the leader is not in the room.",
+    takeaway: "One test of leadership is which decisions a team can make well after the leader leaves the room.",
+  },
 ];
 
 export const books = [

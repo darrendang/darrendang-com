@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { writingWorks } from "@/content/writing";
 import { themesForWork } from "@/content/writing-themes";
 import styles from "./WritingTakeaway.module.css";
@@ -16,7 +15,7 @@ export function WritingTakeaway({ path }: { path: string }) {
         <span>{themes.length === 1 ? "Follow this theme" : "Follow these themes"}</span>
         <ul>
           {themes.map((theme) => (
-            <li key={theme.id}><Link href={`/writing/#${theme.id}`}>{theme.title}</Link></li>
+            <li key={theme.id}><a href={`/writing/#${theme.id}`}>{theme.title}</a></li>
           ))}
         </ul>
       </div>

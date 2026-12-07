@@ -5,6 +5,7 @@ import { WritingIndex } from "@/components/WritingIndex";
 import { themesForWork, writingThemes } from "@/content/writing-themes";
 import { writingWorks } from "@/content/writing";
 import { pageMetadata, siteUrl } from "@/lib/seo";
+import { WritingFragmentLink } from "./WritingFragmentLink";
 import discovery from "@/components/Discovery.module.css";
 import styles from "./WritingThemes.module.css";
 
@@ -61,8 +62,8 @@ export default function WritingPage() {
             <p>A correction at the dinner table has something to teach a leader. An idea from marketing can help plan a preschool. Explore the questions that connect Darren Dang’s books, letters and papers.</p>
           </header>
           <nav className={styles.shortcuts} aria-label="On this page">
-            <a href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></a>
-            <a href="#catalog">Search all writing <span aria-hidden="true">↓</span></a>
+            <WritingFragmentLink href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></WritingFragmentLink>
+            <WritingFragmentLink href="#catalog">Search all writing <span aria-hidden="true">↓</span></WritingFragmentLink>
           </nav>
           <div className={styles.explorer} data-theme-explorer="">
             <style>{`${chosenEntries.join(", ")} { --choice-edge: var(--bronze); --choice-fill: var(--ivory); }`}</style>
@@ -72,7 +73,7 @@ export default function WritingPage() {
               <ul role="list">
                 {writingThemes.map(({ id, title, steps }) => (
                   <li key={id} data-theme-choice={id}>
-                    <a className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></a>
+                    <WritingFragmentLink className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></WritingFragmentLink>
                     <Link className={styles.featureLink} href={steps[0].work.href}>{steps[0].work.title}</Link>
                   </li>
                 ))}
@@ -102,7 +103,7 @@ export default function WritingPage() {
                     <summary>More on {title.toLowerCase()} ({furtherWorks.length})</summary>
                     <ul>{furtherWorks.map((work) => <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>)}</ul>
                   </details>
-                  <a className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></a>
+                  <WritingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></WritingFragmentLink>
                 </section>
               ))}
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { writingFormats, type WritingFormat, type WritingWork } from "@/content/writing";
 import styles from "./Discovery.module.css";
@@ -19,12 +19,13 @@ function subscribe(handler: () => void) {
 const browserQuery = () => window.location.search;
 const serverQuery = () => "";
 
-function setFilters(values: Record<string, string>) {
+function setFilters(values: Record<string, string>, catalogView: boolean) {
   const url = new URL(window.location.href);
   for (const [key, value] of Object.entries(values)) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
+  if (catalogView) url.hash = "catalog";
   window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(changeEvent));
 }
@@ -51,6 +52,14 @@ function WritingList({ works, nested = false }: { works: WritingWork[]; nested?:
 type CatalogWork = WritingWork & { themes?: string };
 
 export function WritingIndex({ works, format, compact = false }: { works: CatalogWork[]; format?: WritingFormat; compact?: boolean }) {
+  useEffect(() => {
+    // Older shared search URLs predate the theme map and have no fragment.
+    if (!compact || window.location.hash) return;
+    const query = new URLSearchParams(window.location.search);
+    if (query.get("q") || query.get("format")) {
+      document.getElementById("catalog")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, [compact]);
   const search = useSyncExternalStore(subscribe, browserQuery, serverQuery);
   const params = new URLSearchParams(search);
   const query = params.get("q") ?? "";
@@ -81,7 +90,7 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
     <>
       <div className={styles.resultsBar}>
         <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? "work" : "works"}</span>
-        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "" })}>Clear filters</button>}
+        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "" }, compact)}>Clear filters</button>}
       </div>
       {matches.length === 0
         ? <p className={styles.empty}>No titles match. Try a shorter search or clear the filters.</p>
@@ -103,11 +112,11 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
       >
         <label className={styles.searchLabel} htmlFor="search">
           Search {format ? `${format.toLowerCase()}s` : "the library"}
-          <input id="search" name="q" type="search" value={query} placeholder="Title, subject, or keyword" onChange={(event) => setFilters({ q: event.target.value })} />
+          <input id="search" name="q" type="search" value={query} placeholder="Title, subject, or keyword" onChange={(event) => setFilters({ q: event.target.value }, compact)} />
         </label>
         {!format && <label className={styles.formatLabel} htmlFor="format">
           Format
-          <select id="format" name="format" value={selectedFormat} onChange={(event) => setFilters({ format: event.target.value })}>
+          <select id="format" name="format" value={selectedFormat} onChange={(event) => setFilters({ format: event.target.value }, compact)}>
             <option value="">All formats</option>
             {writingFormats.map((option) => <option key={option} value={option}>{option === "Excerpt" ? "Book excerpts" : `${option}s`}</option>)}
           </select>
