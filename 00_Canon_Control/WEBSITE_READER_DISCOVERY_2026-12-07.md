@@ -43,6 +43,12 @@ Darren directed Phase 4 to run on December 7. The website applies the approved t
 
 Each guide links a small set of existing works in a reading map and closes with one takeaway linked to Writing. Readers can share the reading map or takeaway directly. The learning cycle, the Five Movements, the D.O.T.S. method and the questions for examining case evidence serve distinct purposes. Reflection prompts are invitations for the reader. Examples retain their published form and evidence status. The editorial introductions do not change the Constitution, a source manuscript or the approval of a standalone case.
 
+## Phase 5 introductions to Darren and his work
+
+Darren directed Phase 5 to start on December 7. About, Speaking and The Dang Genome give three different readers a place to begin. About links three experiences Darren already named in his biography to the public accounts where a reader can examine them. Speaking helps an event host choose a subject for team leaders, technology and operations teams, or a board. The source readings are possible conversation topics. The linked court podcast is a recorded appearance. The Genome follows Nghĩa from a letter to Darren’s mother, through a passage about translation, to a letter and photographs of his parents together.
+
+Use the catalog titles and stable addresses for these connections. Keep the person identity on About, the professional inquiry and podcast on Speaking, and the distinction between public writing and private stewardship on the Genome page. Questions and summaries on these introductory pages are editorial aids. The linked accounts, the people who lived them and the original publication decisions retain their own authority.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.

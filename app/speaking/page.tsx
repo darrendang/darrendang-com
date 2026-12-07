@@ -1,40 +1,53 @@
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { PracticeMap, PracticeTakeaway } from "@/components/PracticeGuide";
 import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/EditorialPages.module.css";
 
-export const metadata = pageMetadata("/speaking/", {
-  title: "Speaking",
-  description: "Darren Dang speaks about human judgment, technology, learning, and public service. Explore topics, hear a public conversation, or get in touch.",
-});
+const path = "/speaking/";
 
-const talks = [
-  ["Building Agency Before Agents", "What people and institutions need in place before they delegate decisions to AI.", "/papers/building-agency-before-agents/"],
-  ["D.O.T.S.", "How looking past a familiar label can reveal a different way to solve a problem.", "/dots/"],
-  ["From AI Experiments to Institutional Capability", "A stewardship agenda for public pension boards and executive leaders.", "/papers/from-ai-experiments-to-institutional-capability/"],
-  ["Wisdom Has No Rank", "What changes when useful insight comes from someone younger, more junior, or outside the expected hierarchy.", "/books/wisdom-has-no-rank/"],
-  ["Automate the Repetition. Preserve Human Judgment.", "Which work can we delegate, and which decisions still need a person?", "/ideas/automate-the-repetition-preserve-human-judgment/"],
-];
+export const metadata = pageMetadata(path, {
+  title: "Speaking on Leadership, AI and Public Service",
+  description: "Choose a speaking topic for team leaders, technology teams or public boards. Read Darren Dang’s work, hear his court data conversation, or contact him about an event.",
+});
 
 export default function Speaking() {
   return (
-    <InteriorPage path="/speaking/" eyebrow="Speaking" title="Speaking" wide>
-      <p className={styles.lead}>Darren joins conferences, podcasts, board discussions, and professional forums for conversations about technology, human judgment, and the work of leading people.</p>
+    <InteriorPage path={path} eyebrow="Speaking" title="Speaking on leadership, AI and public service" wide>
+      <p className={styles.lead}>Darren speaks with people who lead teams, build technology and serve on public boards. His talks return to a practical question. When the way we work changes, whose judgment do we need?</p>
       <a className="text-link" href="mailto:dangphibang@gmail.com?subject=Speaking%20or%20professional%20inquiry">Email Darren about speaking</a>
+
+      <PracticeMap path={path} question="What decision is your audience facing?" examples={[
+        {
+          href: "/books/wisdom-has-no-rank/",
+          label: "For team leaders",
+          connection: "A former mentor finds himself learning from someone he once guided. Where does a team hear an insight that its leader has missed?",
+        },
+        {
+          href: "/papers/building-agency-before-agents/",
+          label: "For technology and operations teams",
+          connection: "Imagine an AI assistant checking service credits and drafting a reply to a retirement applicant. Who can question the answer and correct the record?",
+        },
+        {
+          href: "/papers/from-ai-experiments-to-institutional-capability/",
+          label: "For boards and executives",
+          connection: "Once a pilot works, a board faces another decision. What evidence would justify expanding the service, and what would persuade the board to stop?",
+        },
+      ]} />
+
       <section className={styles.section}>
-        <h2>Speaking topics</h2>
-        <ul className={styles.index}>
-          {talks.map(([title, description, href]) => (
-            <li key={href}><h3><Link href={href}>{title}</Link></h3><p>{description}</p></li>
-          ))}
-        </ul>
+        <h2>Hear Darren in conversation</h2>
+        <p>On the <em>Data Driven Leadership</em> podcast, Darren discussed how Orange County Superior Court used data to make the case for resources. That part of the conversation begins at 13:20.</p>
+        <a className="text-link" href="https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/">Listen to the October 2024 episode or read the transcript</a>
       </section>
-      <section className={styles.section}>
-        <h2>Hear a conversation</h2>
-        <p>On the <em>Data Driven Leadership</em> podcast in October 2024, Darren discussed what changed for people at Orange County Superior Court when the court modernized its data practices.</p>
-        <a className="text-link" href="https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/">Listen to the episode or read the transcript</a>
-      </section>
+
+      <details className={styles.more}>
+        <summary>Two more topics for a workshop</summary>
+        <p>For a group stuck on a familiar problem, the <Link href="/dots/">D.O.T.S. method</Link> shows how to look for someone in another field who has already had to solve it.</p>
+        <p>For colleagues redesigning a workflow, <Link href="/ideas/automate-the-repetition-preserve-human-judgment/">Automate the Repetition. Preserve Human Judgment.</Link> asks which steps a tool can handle and who should decide an exception.</p>
+      </details>
       <p className={styles.note}>Unless expressly identified as an official institutional presentation, the views shared here are Darren’s own and do not necessarily represent OCERS or any other affiliated organization.</p>
+      <PracticeTakeaway theme="leadership-and-people">The person who spots a problem needs a way to reach the person who can change the decision.</PracticeTakeaway>
     </InteriorPage>
   );
 }
