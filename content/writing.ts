@@ -40,7 +40,7 @@ const papers: WorkListing[] = [
   {
     href: "/papers/staying-in-sync/",
     title: "Staying in Sync",
-    summary: "A public pension example shows what happens when AI speeds up one step and the people receiving the work need more time.",
+    summary: "A hypothetical public pension example illustrates what can happen when AI speeds up one step and the people receiving the work need more time.",
     takeaway: "To see whether automation helped, follow one case all the way to the person waiting for an answer.",
     detail: "The Way Papers · Framework",
   },

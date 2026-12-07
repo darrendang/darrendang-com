@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { WritingIndex } from "@/components/WritingIndex";
-import { themesForWork, writingThemes } from "@/content/writing-themes";
+import { themePagePath, themesForWork, writingThemes } from "@/content/writing-themes";
 import { writingWorks } from "@/content/writing";
 import { pageMetadata } from "@/lib/seo";
 import { CollectionStructuredData } from "@/components/CollectionGuide";
@@ -85,7 +85,10 @@ export default function WritingPage() {
                     <summary>More on {title.toLowerCase()} ({furtherWorks.length})</summary>
                     <ul>{furtherWorks.map((work) => <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>)}</ul>
                   </details>
-                  <ReadingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></ReadingFragmentLink>
+                  <div className={styles.mapLinks}>
+                    <Link className={styles.back} data-theme-detail="" href={themePagePath(id)}>Explore {title.toLowerCase()} in depth <span aria-hidden="true">→</span></Link>
+                    <ReadingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></ReadingFragmentLink>
+                  </div>
                 </section>
               ))}
             </div>

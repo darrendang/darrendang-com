@@ -149,3 +149,5 @@
 }
 .collections span { color: var(--muted); }
 .collections a { padding-block: .25rem; text-underline-offset: .2em; text-decoration: underline; }
+
+.mapLinks { display: flex; flex-wrap: wrap; column-gap: 1.5rem; align-items: baseline; }
