@@ -1,82 +1,45 @@
-import { pageMetadata } from "@/lib/seo";
+import { Fragment } from "react";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { PracticeMap, PracticeTakeaway } from "@/components/PracticeGuide";
+import { pageMetadata } from "@/lib/seo";
+import styles from "@/components/EditorialPages.module.css";
 
-export const metadata = pageMetadata("/dots/", {
-  title: "D.O.T.S. — A Way of Seeing Problems",
-  description: "Explore D.O.T.S., Darren Dang's approach to cross-disciplinary problem solving: deconstruct, observe, transfer, and synthesize before creating something useful.",
+const path = "/dots/";
+const moves = [
+  ["Deconstruct", "What decision are you trying to make underneath the label you gave the problem?"],
+  ["Observe", "Who has to make that kind of decision often enough to have learned something about it?"],
+  ["Transfer", "Which part of their approach could travel, and where does the resemblance end?"],
+  ["Synthesize", "What would you have to change for it to serve the people in your situation?"],
+];
+
+export const metadata = pageMetadata(path, {
+  title: "D.O.T.S. and finding ideas across fields",
+  description: "See how Darren Dang uses D.O.T.S. to borrow ideas across fields, from marketing and preschool planning to investing and technology decisions.",
 });
 
-const labels = [
-  ["The label says", "AI problem", "The category points you toward AI vendors, models, tools, and benchmarks."],
-  ["The structure asks", "Allocation · uncertainty · tradeoffs · adoption", "The problem becomes broader than the technology attached to it."],
-  ["The search space expands", "Portfolio management · venture capital · governance · decision science", "Now there are more places to look for principles that may transfer."],
-];
-
-const sequence = [
-  ["D", "Deconstruct", "What kind of problem is this underneath the label?"],
-  ["O", "Observe", "Who else has faced a problem with the same underlying structure?"],
-  ["T", "Transfer", "What principle actually travels—and where does the analogy stop?"],
-  ["S", "Synthesize", "What must change so the transferred insight fits this context?"],
-];
-
 export default function DotsPage() {
-  return <InteriorPage path="/dots/" eyebrow="D.O.T.S." title="A way of seeing problems." wide>
-    <section className="dots-intro">
-      <p className="dots-line">Deconstruct → Observe → Transfer → Synthesize → Create</p>
-      <p className="lead">The world organizes knowledge into disciplines. Problems do not.</p>
-      <p>D.O.T.S. starts with a perceptual shift: do not let the label attached to a problem decide where you are allowed to look for answers. Deconstruct the label, observe the underlying structure, transfer only what genuinely travels, synthesize for the new context—then create something useful.</p>
-      <p className="note"><strong>Origin line:</strong> “Collect Dots. Connect Dots. Create Something New.” That phrase remains part of the idea&apos;s lineage. The current public model makes the discipline inside the connection more explicit.</p>
-    </section>
+  return (
+    <InteriorPage path={path} eyebrow="D.O.T.S." title="Who else has had to solve a problem like yours?">
+      <p className={styles.lead}>Preschool planners had to weigh the length of the school day against how many children they could serve. A way to compare choices turned up in a marketing class.</p>
+      <p>D.O.T.S. is Darren Dang’s method for looking across fields. Start with the decision in front of you, find someone who faces a similar tradeoff, and ask what you can use in your own setting.</p>
 
-    <section className="genome-boundary">
-      <div className="eyebrow bronze">Where this fits</div>
-      <h2>D.O.T.S. is one signature method within The Way—not The Way itself.</h2>
-      <p>D.O.T.S. is especially useful inside <strong>Connect</strong>, where the Five Movements ask what relationships, perspectives, structures, and consequences may be missing. It can also be useful on its own for professional, analytical, systems, and cross-disciplinary problems.</p>
-      <div className="actions"><Link className="button button-dark" href="/use-the-way/">Use the Five Movements</Link><Link className="text-link" href="/the-way/">How it connects to The Way →</Link></div>
-    </section>
+      <PracticeMap path={path} question="How does an idea earn its place in a different field?" examples={[
+        { href: "/books/dots/the-idea-that-did-not-belong/", label: "Borrow a tool", connection: "Marketing offered a way to compare bundles of choices. The planners had to adapt it to public funding, neighborhood access and children’s needs." },
+        { href: "/books/dots/who-has-no-choice-but-to-be-good-at-this/", label: "Recognize the same decision", connection: "Investors and technology leaders both commit scarce resources under uncertainty. What do investors check after making a commitment?" },
+        { href: "/papers/from-ai-experiments-to-institutional-capability/", label: "Decide what deserves support", connection: "A pension board weighing an AI pilot has its own obligations. The decision includes what will improve for members and who will answer for the service." },
+      ]} />
 
-    <section className="dots-perception-section">
-      <div className="eyebrow bronze">The perceptual shift</div>
-      <h2>LABEL → STRUCTURE → SEARCH SPACE</h2>
-      <p className="lead">The label narrows where you look. The structure expands where you can look.</p>
-      <div className="perception-cards">
-        {labels.map(([eyebrow,title,copy]) => <article key={title}><small>{eyebrow}</small><h3>{title}</h3><p>{copy}</p></article>)}
-      </div>
-    </section>
+      <section className={styles.section}>
+        <h2>The four moves of D.O.T.S.</h2>
+        <dl className={styles.cycle}>
+          {moves.map(([name, question]) => <Fragment key={name}><dt>{name}</dt><dd>{question}</dd></Fragment>)}
+        </dl>
+        <p><strong>CREATE</strong> follows the four moves. Put the adapted idea into a decision, a design or a practice, then see what happens when people use it.</p>
+        <p>The method can help with <em>Connect</em>, one of the <Link className="text-link" href="/use-the-way/">Five Movements</Link> in <Link className="text-link" href="/the-way/">The Way</Link>. The public introduction starts with <Link className="text-link" href="/ideas/collect-dots-connect-dots-create-something-new/">Collect Dots. Connect Dots. Create Something New.</Link> The <Link className="text-link" href="/books/dots/">D.O.T.S. book</Link> develops the method through stories.</p>
+      </section>
 
-    <section className="dots-questions-section">
-      <div className="eyebrow bronze">The four D.O.T.S. moves</div>
-      <h2>See differently before solving differently.</h2>
-      <div className="framework-sequence dots-sequence">
-        {sequence.map(([letter,title,copy]) => <article key={title}><span>{letter}</span><h3>{title}</h3><p>{copy}</p></article>)}
-      </div>
-      <p className="dots-line">Then: CREATE — turn the synthesis into a decision, system, practice, or possibility that fits the new context.</p>
-      <p className="method-note">This is the public thesis, not a proprietary implementation manual. The point is disciplined transfer, not clever analogy. CREATE follows D.O.T.S.; it is the outcome stage rather than another letter in the acronym.</p>
-    </section>
-
-    <section className="dots-cases-section">
-      <div className="eyebrow bronze">Different surface. Same shape.</div>
-      <h2>A few places the search space can expand.</h2>
-      <div className="dots-case-grid">
-        <article><span>Marketing → public planning</span><h3>Preference and tradeoff problems</h3><p>A tool developed to understand consumer preferences can become useful in a public planning problem when the deeper structure involves competing configurations, preferences, and tradeoffs.</p></article>
-        <article><span>Investment management → technology</span><h3>Allocation and portfolio problems</h3><p>Technology initiatives are not securities, but leaders still make choices about scarce capital, time horizons, concentration, risk, evidence, and rebalancing.</p></article>
-        <article><span>AI experimentation → institutional stewardship</span><h3>Uncertainty and capability problems</h3><p>An AI pilot may look like a technology experiment. At scale, the deeper questions include mission, evidence, readiness, governance, trust, ownership, and the ability to keep deciding as conditions change.</p><Link className="text-link" href="/papers/from-ai-experiments-to-institutional-capability/">Read the AI paper →</Link></article>
-      </div>
-    </section>
-
-    <section className="dots-guardrail">
-      <div className="eyebrow bronze">The guardrail</div>
-      <h2>Structural fit matters more than surface similarity.</h2>
-      <p className="lead">A useful analogy is never permission to copy blindly. The discipline is to identify what transfers, what breaks, what must be adapted, and what does not belong.</p>
-      <blockquote>Do not ask what field a tool belongs to. Ask what problem it can solve.</blockquote>
-    </section>
-
-    <section className="dots-book-bridge">
-      <div className="eyebrow bronze">Book 3 · First Print Proof</div>
-      <h2>D.O.T.S.</h2>
-      <p className="lead">The book develops this way of seeing through stories, cases, principles, limits, and the deeper discipline of deconstructing, observing, transferring, synthesizing, and creating usefully. The first hard-copy proof is now in review.</p>
-      <div className="actions"><Link className="button button-dark" href="/books/dots/">Explore Book 3</Link><Link className="text-link" href="/ideas/collect-dots-connect-dots-create-something-new/">Explore the origin idea →</Link></div>
-    </section>
-  </InteriorPage>;
+      <PracticeTakeaway theme="connection-and-creation">An idea borrowed from another field earns its place when it helps the people who have to live with your decision.</PracticeTakeaway>
+    </InteriorPage>
+  );
 }

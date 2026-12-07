@@ -27,6 +27,8 @@ Track the four collection guides at `/books/`, `/letters/`, `/papers/` and `/ide
 
 For individual works, compare organic and AI-referred entrances to the same canonical URLs before and after release. On the services that show it, distinguish arrivals from onward visits to the suggested work. A direct journey can start at Mẹ Ơi and continue to The Word English Could Not Hold, or start at Staying in Sync and continue to the idea on automating repetition. A search engine’s receipt of a URL measures notification only.
 
+For the five introductions at `/the-way/`, `/your-way/`, `/use-the-way/`, `/dots/` and `/the-way-in-motion/`, evaluate each canonical URL once. The reading map and takeaway are fragments of that guide. Where reports allow, look for searches about a specific reader question, citations of the guide, and visits from the guide to a work named on its map.
+
 ## Remaining evidence gaps
 
 Actual Google/Bing index coverage, rankings, clicks, impressions, AI citations and field Core Web Vitals require their native reports. Public search results and successful HTTP responses cannot substitute for those reports. GSC Wizard was excluded under Darren's instruction to avoid paid subscriptions.
