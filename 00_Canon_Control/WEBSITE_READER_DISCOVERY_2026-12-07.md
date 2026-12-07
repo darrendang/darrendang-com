@@ -8,6 +8,16 @@ The homepage offers two paths, Leadership & business and Personal discovery. Eac
 
 Add a new approved title to its collection in `content/writing.ts` or to the book or idea catalog it consumes. New writing belongs in the library when released. An editor can select an existing title for a path in `content/reading-paths.ts` or for the homepage. Growth in the collection does not require a new navigation item or homepage section. Maintain publication boundaries and the approved relationship between a letter and its companion recordings.
 
+## Thematic discovery and one-line takeaways
+
+On December 7, Darren approved thematic discovery across the site and directed implementation to begin with Writing. He reported that readers especially valued the line at the end of a chapter that brought the thought together. On suitable editorial pages, offer a short answer to the reader's question or name the theme that connects the page to another work. Preserve a strong existing closing when the author already supplied one.
+
+The Writing pilot has six entry points: Family & legacy, Wisdom & learning, Connection & creation, Judgment & agency, Leadership & people, and Technology & institutions. Each offers one featured work and a small map of three linked works. State why one work illuminates the next, with an example from each public text. A reader may enter anywhere. A reading order is an editorial invitation. Claims about where an idea originated require source support.
+
+Place each newly released public work in a relevant theme in `content/writing-themes.ts`. Keep its canonical address, catalog entry and original publication details. Use the compact catalog for readers seeking a particular title. Give the work a return link to its theme so someone arriving through search can discover the wider collection. The other collections can adopt the pattern in later phases according to their own material.
+
+Search, answer-engine and generative-engine discovery are part of the design. Use real reader questions, visible answers, descriptive links, clear authorship and accessible static HTML. Match structured data to the content readers see. Check canonical URLs, crawlability and sitemap coverage on release. Evaluate impressions, search clicks and AI citations through their respective reporting services when data is available.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.

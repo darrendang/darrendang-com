@@ -51,6 +51,33 @@ const libraryBody = libraryHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
 assert(libraryBody, "The writing library must have a main landmark.");
 const libraryLinks = new Set([...libraryBody.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attribute(tag, "href")));
 const indexedUrls = new Set(manifest.pages.map(page => page.url));
+const maps = [...libraryBody.matchAll(/<section\b([^>]*\bdata-writing-theme="[^"]+"[^>]*)>([\s\S]*?)<\/section>/g)];
+const collection = schemaObjects(libraryHtml).find(schema => schema["@type"] === "CollectionPage");
+assert.equal(collection?.mainEntity?.["@type"], "ItemList", "Writing must describe its featured collection.");
+const features = collection.mainEntity.itemListElement;
+assert.equal(maps.length, 6, "Render the six approved reading maps in public HTML.");
+assert.equal(features.length, maps.length, "Structured data should describe the visible featured works.");
+const themesByWork = new Map();
+const themeIds = new Set();
+for (const [index, [, tag, body]] of maps.entries()) {
+  const id = attribute(tag, "data-writing-theme");
+  assert(id && attribute(tag, "id") === id && !themeIds.has(id), "Each writing map needs a unique link target.");
+  themeIds.add(id);
+  assert(libraryLinks.has(`#${id}`), `Missing theme selector for ${id}`);
+  const route = body.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  assert(route, `Missing ordered reading path in ${id}`);
+  const stops = [...route.matchAll(/<a\b[^>]*>/g)].map(([anchor]) => attribute(anchor, "href"));
+  assert.equal(new Set(stops).size, 3, `A short path needs three distinct public works in ${id}`);
+  assert.equal(stops.length, 3);
+  assert.equal(features[index].url, new URL(stops[0], siteUrl).href, `Feature/structured data mismatch in ${id}`);
+  for (const [anchor] of body.matchAll(/<a\b[^>]*>/g)) {
+    const href = attribute(anchor, "href");
+    if (href.startsWith("#")) continue;
+    assert(indexedUrls.has(new URL(href, siteUrl).href), `Map ${id} points outside the public collection: ${href}`);
+    if (!themesByWork.has(href)) themesByWork.set(href, new Set());
+    themesByWork.get(href).add(`/writing/#${id}`);
+  }
+}
 const exportFiles = new Set(await readdir("out", { recursive: true }));
 for (const file of retired) assert(!exportFiles.has(file), `Retired reader-input surface: ${file}`);
 for (const file of exportFiles) {
@@ -61,6 +88,11 @@ for (const file of exportFiles) {
     && !meta(html, "robots").includes("noindex")) {
     const path = "/" + file.slice(0, -"index.html".length);
     assert(libraryLinks.has(path), `Add this released work to the writing catalog: ${path}`);
+    assert(themesByWork.has(path), `Place this released work in a Writing theme: ${path}`);
+    const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+    assert(closing, `Give readers a way back to the theme from ${path}`);
+    const returnLinks = new Set([...closing.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, "href")));
+    assert.deepEqual(returnLinks, themesByWork.get(path), `The closing should link to this work's actual themes: ${path}`);
     assert(indexedUrls.has(new URL(path, siteUrl).href), `Missing from the public sitemap: ${path}`);
   }
   for (const [tag] of html.matchAll(/<(?:a|form)\b[^>]*>/gi)) {
