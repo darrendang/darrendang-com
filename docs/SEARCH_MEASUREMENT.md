@@ -29,6 +29,8 @@ For individual works, compare organic and AI-referred entrances to the same cano
 
 For the five introductions at `/the-way/`, `/your-way/`, `/use-the-way/`, `/dots/` and `/the-way-in-motion/`, evaluate each canonical URL once. The reading map and takeaway are fragments of that guide. Where reports allow, look for searches about a specific reader question, citations of the guide, and visits from the guide to a work named on its map.
 
+For About, Speaking and The Dang Genome, distinguish searches for Darren by name, for a speaker on a topic, and for the meaning of the Genome. The map and takeaway belong to the canonical page. When reporting permits, compare visits from these introductions to their linked works. A professional email link measures an opportunity to contact Darren. Counting a completed inquiry requires separate evidence.
+
 ## Remaining evidence gaps
 
 Actual Google/Bing index coverage, rankings, clicks, impressions, AI citations and field Core Web Vitals require their native reports. Public search results and successful HTTP responses cannot substitute for those reports. GSC Wizard was excluded under Darren's instruction to avoid paid subscriptions.

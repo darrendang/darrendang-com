@@ -6,8 +6,9 @@ import { CollectionGuide, CollectionTakeaway } from "./CollectionGuide";
 
 type Example = { href: string; label: string; connection: string };
 
-export function PracticeMap({ path, question, examples }: {
+export function PracticeMap({ path, question, examples, pageIdentity }: {
   path: string; question: string; examples: readonly Example[];
+  pageIdentity?: { "@type": string; "@id": string };
 }) {
   const steps = examples.map((example) => {
     const work = writingWorks.find((entry) => entry.href === example.href);
@@ -24,7 +25,9 @@ export function PracticeMap({ path, question, examples }: {
     })),
   };
   const data = {
-    "@context": "https://schema.org", "@type": "WebPage", "@id": url, url,
+    "@context": "https://schema.org",
+    ...(pageIdentity ?? { "@type": "WebPage", "@id": url }),
+    url,
     isPartOf: { "@id": siteUrl + "/#website" },
     mentions: list,
     relatedLink: list.itemListElement.map((item) => item.url),

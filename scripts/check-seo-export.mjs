@@ -136,8 +136,11 @@ assert(titleIndex, "Provide a title index for checking work-to-work links.");
 const catalogTitles = new Map([...titleIndex.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gi)]
   .map(([, tag, title]) => [attribute(tag, "href"), decodeHtml(title)]));
 // Readers should see the same examples and connections that search engines receive.
-const practiceGuides = ["/the-way/", "/your-way/", "/use-the-way/", "/dots/", "/the-way-in-motion/"];
-for (const path of practiceGuides) {
+const readerGuides = [
+  "/the-way/", "/your-way/", "/use-the-way/", "/dots/", "/the-way-in-motion/",
+  "/about/", "/speaking/", "/genome/",
+];
+for (const path of readerGuides) {
   const url = new URL(path, siteUrl).href;
   const html = await readFile(`out${path}index.html`, "utf8");
   const map = html.match(/<section\b[^>]*\bid="reading-map"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -155,12 +158,22 @@ for (const path of practiceGuides) {
   });
   const links = steps.map(step => step.url);
   assert(question && links.length >= 2 && new Set(links).size === links.length, `Provide a connected sequence on ${path}`);
-  const pages = schemaObjects(html).filter(item => item["@type"] === "WebPage" && item["@id"] === url);
+  const pages = schemaObjects(html).filter(item => ["WebPage", "ProfilePage"].includes(item["@type"]) && item.url === url);
   assert.equal(pages.length, 1, `One guide page schema on ${path}`);
-  assert.equal(pages[0].mentions?.["@id"], url + "#reading-map");
-  assert.equal(pages[0].mentions?.name, question);
-  assert.deepEqual(pages[0].mentions?.itemListElement, steps);
-  assert.deepEqual(pages[0].relatedLink, links);
+  const page = pages[0];
+  if (path === "/about/") {
+    assert.equal(page["@type"], "ProfilePage");
+    assert.equal(page["@id"], url + "#profile");
+    assert.equal(page.mainEntity?.["@type"], "Person");
+    assert.equal(page.mainEntity?.["@id"], siteUrl + "/#person");
+    assert.equal(page.mainEntity?.name, "Darren Dang");
+  } else {
+    assert.equal(page["@id"], url);
+  }
+  assert.equal(page.mentions?.["@id"], url + "#reading-map");
+  assert.equal(page.mentions?.name, question);
+  assert.deepEqual(page.mentions?.itemListElement, steps);
+  assert.deepEqual(page.relatedLink, links);
   const theme = takeaway.match(/<a\b[^>]*href="\/writing\/#([^"]+)"/)?.[1];
   assert(themeIds.has(theme) && /<p>[^<]+<\/p>/.test(takeaway), `Connect a closing thought to an existing theme on ${path}`);
 }
