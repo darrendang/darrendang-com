@@ -135,6 +135,35 @@ const titleIndex = libraryBody.match(/<section\b[^>]*\bid="catalog"[^>]*>([\s\S]
 assert(titleIndex, "Provide a title index for checking work-to-work links.");
 const catalogTitles = new Map([...titleIndex.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gi)]
   .map(([, tag, title]) => [attribute(tag, "href"), decodeHtml(title)]));
+// Readers should see the same examples and connections that search engines receive.
+const practiceGuides = ["/the-way/", "/your-way/", "/use-the-way/", "/dots/", "/the-way-in-motion/"];
+for (const path of practiceGuides) {
+  const url = new URL(path, siteUrl).href;
+  const html = await readFile(`out${path}index.html`, "utf8");
+  const map = html.match(/<section\b[^>]*\bid="reading-map"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const takeaway = html.match(/<aside\b[^>]*\bid="takeaway"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert(map && takeaway, `Publish the reading map and takeaway in static HTML: ${path}`);
+  const question = decodeHtml(map.match(/<h2>([^<]+)<\/h2>/)?.[1]);
+  const steps = [...map.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, body], index) => {
+    const link = body.match(/<a\b([^>]*)>([^<]+)<\/a>/);
+    const href = link && attribute(link[1], "href");
+    const name = link && decodeHtml(link[2]);
+    const description = decodeHtml(body.match(/<p>([^<]+)<\/p>/)?.[1]);
+    assert(href && catalogTitles.has(href) && description, `Use a catalog work and explain the link on ${path}`);
+    assert.equal(name, catalogTitles.get(href), `Show the published title on ${path}`);
+    return { "@type": "ListItem", position: index + 1, name, description, url: new URL(href, siteUrl).href };
+  });
+  const links = steps.map(step => step.url);
+  assert(question && links.length >= 2 && new Set(links).size === links.length, `Provide a connected sequence on ${path}`);
+  const pages = schemaObjects(html).filter(item => item["@type"] === "WebPage" && item["@id"] === url);
+  assert.equal(pages.length, 1, `One guide page schema on ${path}`);
+  assert.equal(pages[0].mentions?.["@id"], url + "#reading-map");
+  assert.equal(pages[0].mentions?.name, question);
+  assert.deepEqual(pages[0].mentions?.itemListElement, steps);
+  assert.deepEqual(pages[0].relatedLink, links);
+  const theme = takeaway.match(/<a\b[^>]*href="\/writing\/#([^"]+)"/)?.[1];
+  assert(themeIds.has(theme) && /<p>[^<]+<\/p>/.test(takeaway), `Connect a closing thought to an existing theme on ${path}`);
+}
 const exportFiles = new Set(await readdir("out", { recursive: true }));
 for (const file of retired) assert(!exportFiles.has(file), `Retired reader-input surface: ${file}`);
 for (const file of exportFiles) {

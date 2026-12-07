@@ -37,6 +37,12 @@ For future works, add a source and destination in `content/writing-connections.t
 
 When someone follows the leadership or personal discovery sequence, use the same space to show their position and next stop. Additional reading, original songs and source documents stay accessible. The canonical page’s visible editorial link is also its structured related link. The static export checks its destination, title, explanation and return to the theme.
 
+## Phase 4 guides to using The Way
+
+Darren directed Phase 4 to run on December 7. The website applies the approved thematic approach to five public introductions. The Way connects a mother’s words, a daughter’s correction and a letter to the next generation. Your Way invites readers to consider a piece of advice for themselves. Use The Way shows how the Five Movements can help when two people remember the same event differently. D.O.T.S. follows an idea between fields. The Way in Motion shows how to ask what a pilot established and which questions remain open.
+
+Each guide links a small set of existing works in a reading map and closes with one takeaway linked to Writing. Readers can share the reading map or takeaway directly. The learning cycle, the Five Movements, the D.O.T.S. method and the questions for examining case evidence serve distinct purposes. Reflection prompts are invitations for the reader. Examples retain their published form and evidence status. The editorial introductions do not change the Constitution, a source manuscript or the approval of a standalone case.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.

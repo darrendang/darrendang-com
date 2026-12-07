@@ -33,11 +33,11 @@ export function CollectionGuide({ id, question, introduction, steps }: GuideProp
   );
 }
 
-type TakeawayProps = { children: ReactNode; href: string; linkLabel: string };
+type TakeawayProps = { id?: string; children: ReactNode; href: string; linkLabel: string };
 
-export function CollectionTakeaway({ children, href, linkLabel }: TakeawayProps) {
+export function CollectionTakeaway({ id, children, href, linkLabel }: TakeawayProps) {
   return (
-    <aside className={styles.takeaway} data-collection-takeaway="" aria-label="What connects these works">
+    <aside id={id} tabIndex={id ? -1 : undefined} className={styles.takeaway} data-collection-takeaway="" aria-label="What connects these works">
       <p>{children}</p>
       <a href={href}>{linkLabel}</a>
     </aside>

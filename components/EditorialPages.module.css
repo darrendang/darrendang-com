@@ -37,3 +37,18 @@
   .introGrid img { width: min(62vw, 240px); }
   .cycle { gap: 0 16px; }
 }
+
+.more {
+  margin-block: 1.75rem;
+  border-block: 1px solid var(--sand);
+}
+.more summary {
+  padding-block: 1rem;
+  color: var(--navy);
+  cursor: pointer;
+  font: 600 1.05rem/1.45 var(--font-structural-family);
+}
+.more ul { padding-inline-start: 1.3rem; }
+.more li { margin-block: .65rem; }
+.more a { color: var(--navy); text-decoration: underline; text-underline-offset: .15em; }
+.more :is(a, summary):focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }

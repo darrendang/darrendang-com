@@ -1,72 +1,64 @@
-import { pageMetadata } from "@/lib/seo";
+import { Fragment } from "react";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { PracticeMap, PracticeTakeaway } from "@/components/PracticeGuide";
+import styles from "@/components/EditorialPages.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/use-the-way/", {
-  title: "Use The Way",
-  description: "Use The Way through five recursive movements: Receive, Examine, Connect, Practice, and Pass Forward.",
+const path = "/use-the-way/";
+
+export const metadata = pageMetadata(path, {
+  title: "Use the Five Movements of The Way",
+  description: "Try the Five Movements on a familiar choice. When two people remember the same event differently, how do you decide what to put on the page?",
 });
 
 const movements = [
-  ["01", "Receive", "What am I carrying into this?", "Notice what you inherited and what present life is teaching you. Receiving does not mean accepting."],
-  ["02", "Examine", "What might I be wrong or uncertain about?", "Separate evidence from interpretation. Questioning may strengthen, revise, suspend, or reject an inherited conclusion."],
-  ["03", "Connect", "Who or what am I not seeing?", "Widen the frame across people, relationships, systems, cultures, consequences, and other perspectives. Connection is not proof."],
-  ["04", "Practice", "What is the next responsible action—or non-action?", "Let an idea meet real life. Waiting, listening, gathering evidence, declining, or preserving optionality can be responsible practice."],
-  ["05", "Pass Forward", "What will this leave behind?", "Preserve, correct, add, teach, create, or protect what is worth carrying forward while leaving the next person free to go farther."],
+  { name: "Receive", question: "What am I carrying into this?", prompt: "Start with the detail you remember best. What did you see or hear?" },
+  { name: "Examine", question: "What might I be wrong or uncertain about?", prompt: "Could what you usually did be shaping your memory of that particular day?" },
+  { name: "Connect", question: "Who or what am I not seeing?", prompt: "Listen to the person across the table. What could they see from their seat that you missed from yours?" },
+  { name: "Practice", question: "What is the next responsible action—or non-action?", prompt: "You might write the two accounts side by side, ask for another conversation, or choose to keep the story private." },
+  { name: "Pass Forward", question: "What will this leave behind?", prompt: "If someone reads your account years from now, how will they know where your memories differed?" },
 ];
 
 export default function UseTheWayPage() {
   return (
-    <InteriorPage path="/use-the-way/" eyebrow="Use The Way" title="Five movements for thinking and living without turning wisdom into a script." wide>
-      <div className="genome-lead-grid">
-        <div>
-          <p className="lead">The Way is a philosophical starting point. The Five Movements are a portable practice for using it in a decision, relationship, transition, problem, or season of life.</p>
-          <p>They are recursive questions and feedback loops—not commandments, a productivity system, or a test of whether you are living correctly.</p>
-        </div>
-        <aside className="steward-card">
-          <div className="eyebrow bronze">Canonical practice</div>
-          <h2>Receive → Examine → Connect → Practice → Pass Forward</h2>
-          <p>You may move backward, pause, repeat a movement, or discover that responsible practice is not to act yet.</p>
-        </aside>
-      </div>
-
-      <section>
-        <div className="eyebrow bronze">The five pocket questions</div>
-        <h2>Use the question that helps you see more clearly.</h2>
-        <div className="genome-cycle" aria-label="Receive, examine, connect, practice, pass forward">
-          {movements.map(([number, title, question, copy]) => (
-            <div key={title}><span>{number}</span><strong>{title}</strong><p><b>{question}</b></p><p>{copy}</p></div>
+    <InteriorPage path={path} eyebrow="Use The Way" title="Five questions to bring to a decision">
+      <p className={styles.lead}>The Five Movements help you draw on what you know, hear another perspective and decide what to do. Start with the question that matters to you. A new detail can send you back to an earlier one.</p>
+      <section className={styles.section}>
+        <h2>One dinner, two memories</h2>
+        <p>Darren remembered following his daughter’s rule about phones at dinner. Madison remembered him putting his phone down and picking it up again. Imagine you are writing a family story and someone remembers it differently. What belongs on the page?</p>
+        <dl className={styles.cycle}>
+          {movements.map(({ name, question, prompt }) => (
+            <Fragment key={name}>
+              <dt>{name}</dt>
+              <dd><strong>{question}</strong><br />{prompt}</dd>
+            </Fragment>
           ))}
-        </div>
+        </dl>
       </section>
-
-      <section className="genome-layers">
-        <div className="eyebrow bronze">Four scales of practice</div>
-        <h2>The same movements can serve a moment or a lifetime.</h2>
-        <div className="layer-grid">
-          <article><h3>The Moment</h3><p>Use the five questions around one consequential choice.</p></article>
-          <article><h3>Reflection</h3><p>Ask what happened, what changed, what deserves to remain, and what should be corrected.</p></article>
-          <article><h3>Transition</h3><p>Use the movements deliberately through major changes in work, family, belief, identity, leadership, or direction.</p></article>
-          <article><h3>Legacy</h3><p>Ask what should survive you and whether it creates greater possibility rather than greater obligation.</p></article>
-        </div>
-      </section>
-
-      <section className="genome-boundary">
-        <div className="eyebrow bronze">Two safeguards</div>
-        <h2>Your Way is not a sixth movement. The Way Forward is not a required outcome.</h2>
-        <p><strong>Your Way</strong> is the evolving lived pattern that emerges as you repeatedly receive, examine, connect, practice, and pass forward across life.</p>
-        <p><strong>The Way Forward</strong> is the direction you choose when inherited wisdom meets present reality. It may mean continuing, changing, repairing, creating, simplifying, waiting, declining, or reconsidering later.</p>
-        <blockquote>Action is not inherently progress.</blockquote>
-      </section>
-
-      <section className="genome-invitation">
-        <div className="eyebrow bronze">Make it yours</div>
-        <h2>The practice is useful only if it leaves the choice with you.</h2>
-        <div className="actions">
-          <Link className="button button-dark" href="/your-way/">Explore Your Way</Link>
-          <Link className="text-link" href="/explore/">Explore by question →</Link>
-        </div>
-      </section>
+      <PracticeMap
+        path={path}
+        question="What changes when you check your first account?"
+        examples={[
+          {
+            href: "/books/wisdom-has-no-rank/prologue-excerpt/",
+            label: "Read the conversation",
+            connection: "Darren kept Madison’s correction in the book. The excerpt lets you hear what she said and why he chose to include it.",
+          },
+          {
+            href: "/papers/critical-thinking-is-king/",
+            label: "Try the question at work",
+            connection: "The essay imagines a manager considering staffing cuts after transaction counts fall. What if the remaining cases take longer to handle?",
+          },
+        ]}
+      />
+      <div className={styles.links}>
+        <Link className="text-link" href="/your-way/">Reflect on a choice of your own</Link>
+        <Link className="text-link" href="/the-way/">Read about the philosophy behind the practice</Link>
+      </div>
+      <PracticeTakeaway theme="wisdom-and-learning">
+        What you pass forward can be more honest when it includes the part someone else remembers differently.
+      </PracticeTakeaway>
     </InteriorPage>
   );
 }
