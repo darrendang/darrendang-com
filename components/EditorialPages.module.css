@@ -1,0 +1,39 @@
+.lead {
+  max-width: 48rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.5;
+}
+.introGrid { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.5fr); gap: clamp(28px, 7vw, 92px); align-items: start; }
+.introGrid img { width: 100%; height: auto; display: block; }
+.prose { max-width: 45rem; }
+.section { margin-top: clamp(42px, 6vw, 82px); }
+.section > h2 { margin: 0 0 20px; }
+.section > p { max-width: 46rem; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 50px);
+}
+.cards a { display: block; padding: 24px 0; border-block: 1px solid var(--sand); }
+.cards a:hover h2, .index a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.cards a h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); }
+.cards a p { margin: 0; color: var(--muted); }
+.cards a span { display: block; font-size: 24px; color: var(--bronze); margin-top: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; margin-top: 28px; }
+.index { list-style: none; padding: 0; margin: 0; }
+.index li { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(22px, 4vw, 52px); padding: 18px 0; border-top: 1px solid var(--sand); }
+.index li p { margin: 0; color: var(--muted); }
+.index li h3 { font: 500 clamp(23px, 2.3vw, 31px)/1.12 var(--font-editorial-family); margin: 0; }
+.index li h3 a { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cycle { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 26px; max-width: 45rem; }
+.cycle dt, .cycle dd { padding: 12px 0; border-top: 1px solid var(--sand); margin: 0; }
+.cycle dt { font-weight: 600; color: var(--bronze); }
+.note { font-size: 15px; color: var(--muted); max-width: 45rem; margin-top: 2rem; }
+@media (max-width: 640px) {
+  .cards, .index li { grid-template-columns: 1fr; gap: 8px; }
+  .cards { gap: 0; }
+  .cards a + a { border-top: 0; }
+  .introGrid { grid-template-columns: 1fr; }
+  .introGrid img { width: min(62vw, 240px); }
+  .cycle { gap: 0 16px; }
+}

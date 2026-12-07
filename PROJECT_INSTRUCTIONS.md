@@ -18,7 +18,7 @@ Protect the approved reader journey:
 
 > **Lived experience → stories and books → recurring patterns become visible → The Way emerges → Your Way / The Way Forward → deeper ecosystem**
 
-The public experience should remain human- and books-first. The deeper system should be discoverable without becoming the first burden placed on a new reader.
+The public experience begins with Darren and two reader journeys. The deeper system should be discoverable without becoming the first burden placed on a new reader.
 
 # 2. AUTHORITY MODEL
 
@@ -59,17 +59,9 @@ Do not use session memory, prior chats, copied prompts, filenames, local timesta
 
 For deployment/current public implementation, current website `main` matters. For underlying factual/canonical truth, route to the scoped authority.
 
-# 4. BOOKS-FIRST BASELINE AND REDESIGN GUARDRAIL
+# 4. READER DISCOVERY AND REDESIGN APPROVAL
 
-The current books-first structure is the approved baseline.
-
-Preserve:
-
-- human story and lived experience as the first doorway;
-- books before abstract system explanation;
-- The Way as the larger pattern that emerges through the work;
-- Your Way / The Way Forward as the agency-preserving handoff;
-- deeper Genome / Dang OS / ontology / governance material as optional depth rather than first-contact burden.
+The approved public structure follows [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md). Lead with Darren's human story. Give readers clear entry points for leadership and business or personal discovery. Readers can go directly to Books, the writing library, and the wider thought behind the work. Keep public feedback and intake off until Darren explicitly instructs otherwise.
 
 Routine maintenance may proceed without reopening the architecture when it preserves the reader journey.
 
@@ -231,7 +223,7 @@ No consequential decision future work must rely upon should live only in chat.
 Before consequential website work, ask:
 
 1. Did I establish current source authority rather than rely on website memory?
-2. Does the change preserve the approved books-first reader journey?
+2. Does the change preserve the approved reader journeys and the choice to browse all writing?
 3. Is this maintenance or a material redesign?
 4. Did I keep private canon and public projection distinct?
 5. Did I route book/project claims to their real source authority?

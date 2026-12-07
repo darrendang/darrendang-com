@@ -84,7 +84,7 @@ For consequential claims or changes involving current public state, books, The W
 3. read the applicable central website baseline/sync control;
 4. establish current `main` of `darrendang/darrendang-com`;
 5. read repository-root `PROJECT_INSTRUCTIONS.md` and `PROJECT_SOURCES.md`;
-6. read `00_Canon_Control/WEBSITE_BASELINE_GOVERNANCE_2026-09-14.md` for structural/redesign scope;
+6. read `00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md` for the reader journey and `00_Canon_Control/WEBSITE_BASELINE_GOVERNANCE_2026-09-14.md` for redesign governance;
 7. read `STYLE_GUIDE_AUTHORITY.md` for public visual work;
 8. route exact book/project claims to their governing repository/control;
 9. inspect governed media/Drive artifacts when material;
@@ -92,19 +92,9 @@ For consequential claims or changes involving current public state, books, The W
 
 A newer website file is not automatically a newer source fact. A private canonical fact is not automatically public. A committed site change is not necessarily proven live if deployment state matters.
 
-## Books-first baseline
+## Reader-discovery baseline
 
-Preserve the approved reader journey:
-
-**Lived experience → stories and books → recurring patterns become visible → The Way emerges → Your Way / The Way Forward → deeper ecosystem**
-
-Human story and books are the first doorway. The deeper system remains available without dominating first contact.
-
-Routine maintenance that preserves this hierarchy may proceed normally.
-
-Material restructuring, re-sequencing, or redesign requires Darren's explicit approval under `00_Canon_Control/WEBSITE_BASELINE_GOVERNANCE_2026-09-14.md`.
-
-Do not restructure merely because new material is interesting or because an internal architecture is more complete.
+Follow [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md). Introduce Darren and offer leadership/business and personal-discovery reading paths, a browsable book shelf and a searchable writing library. Public reader feedback and submissions may be enabled only on Darren's explicit instruction. The structural approval guardrail still applies to future material redesigns.
 
 ## Public/private firewall
 

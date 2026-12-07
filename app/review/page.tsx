@@ -47,17 +47,13 @@ export default function ReviewPage() {
           <div className="review-toolbar">
             <div>
               <div className="eyebrow bronze">Private review queue</div>
-              <h2>Review. Govern. Publish intentionally.</h2>
+              <h2>Review previous submissions.</h2>
               <p id="review-session-label" className="review-small-note"></p>
             </div>
             <div className="review-toolbar-actions">
               <button id="review-refresh" className="button button-outline" type="button">Refresh</button>
               <button id="review-signout" className="button button-dark" type="button">Sign out</button>
             </div>
-          </div>
-
-          <div className="review-workflow-strip" aria-label="Review workflow">
-            <span>Editorial review</span><b>→</b><span>Governance</span><b>→</b><span>Exact authorization</span><b>→</b><span>Published intentionally</span>
           </div>
 
           <div id="review-metrics" className="review-metrics" aria-label="Submission counts"></div>
@@ -105,7 +101,7 @@ export default function ReviewPage() {
         </section>
       </div>
 
-      <Script id="shared-wisdom-review-console" src="/review-console-v2.js?v=20260914-1" strategy="afterInteractive" />
+      <Script id="shared-wisdom-review-console" src="/review-console-v2.js?v=20261207-1" strategy="afterInteractive" />
       <Script id="contribution-governance-review-console" src="/review-governance.js?v=20260830-1" strategy="afterInteractive" />
     </InteriorPage>
   );

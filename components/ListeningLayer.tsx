@@ -98,7 +98,7 @@ export function ListeningLayer() {
     <aside className="listen-dock" aria-label="Optional audio from Darren">
       <details key={route}>
         <summary>
-          <span className="listen-mark" aria-hidden="true">▶</span>
+          <span className="listen-mark" aria-hidden="true">▸</span>
           <span className="listen-summary-copy">
             <span>Listen</span>
             <strong>{config.summary}</strong>

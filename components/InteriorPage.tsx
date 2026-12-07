@@ -1,37 +1,33 @@
-import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import styles from "./InteriorPage.module.css";
 
 type InteriorPageProps = {
   eyebrow: string;
   title: string;
   children: React.ReactNode;
   wide?: boolean;
-  titleRole?: 'editorial' | 'signature';
+  titleRole?: "editorial" | "signature";
   path?: string;
 };
 
-export function InteriorPage({
-  eyebrow,
-  title,
-  children,
-  wide = false,
-  titleRole = 'editorial',
-  path,
-}: InteriorPageProps) {
-  const roleClass = titleRole === 'signature' ? 'type-signature signature-heading' : 'type-editorial';
+export function InteriorPage({ eyebrow, title, children, wide = false, titleRole = "editorial", path }: InteriorPageProps) {
+  const frame = wide ? styles.wide : styles.narrow;
 
-  return <>
-    <div className="interior-header">
-      <SiteHeader/>
-      <div className="container">
-        {path && <Breadcrumbs path={path} title={title} />}
-        <div className="eyebrow">{eyebrow}</div>
-        <h1 className={`interior-title ${roleClass}`}>{title}</h1>
-      </div>
-    </div>
-    <main id="main" className="interior-main">
-      <div className={`container ${wide ? "reading reading-wide" : "reading"}`}>{children}</div>
-    </main>
-    <SiteFooter/>
-  </>
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <header className={styles.intro}>
+          <div className={frame}>
+            {path && <Breadcrumbs path={path} title={title} tone="paper" />}
+            {eyebrow !== title && <p className={styles.eyebrow}>{eyebrow}</p>}
+            <h1 className={titleRole === "signature" ? "type-signature signature-heading" : "type-editorial"}>{title}</h1>
+          </div>
+        </header>
+        <div className={`${styles.body} ${frame} reading${wide ? " reading-wide" : ""}`}>{children}</div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

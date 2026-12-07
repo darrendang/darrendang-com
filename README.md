@@ -2,33 +2,13 @@
 
 Source for **DarrenDang.com — the place where Darren's ideas live**.
 
-The site is a long-term intellectual platform for books, ideas, writing, talks, and related media. The current public direction is **human- and books-first**: lived experience and the five-book journey are the primary doorway, with **The Way** introduced as the larger pattern that emerged through them.
+The homepage introduces Darren and offers two reading journeys, leadership and business or personal discovery. Books have a dedicated shelf. The writing library lets readers browse and search published selections by format. Public reader feedback and submissions stay off until Darren explicitly enables them.
 
-## Historical public book state snapshot — September 14, 2026
+## Adding work
 
-These retained labels and proof observations are historical website wording, not current source-book or release authority. Use the scoped book repositories for exact current status and the verified catalog for purchasable offers.
+Add an approved public book or idea to `content/seed.ts`. Add a paper, letter or excerpt to `content/writing.ts` with its public address and a short description. The library uses this catalog. To feature a work in a reading path, reference its existing address in `content/reading-paths.ts`. See [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md) for the governing scope.
 
-- **Book 1 — _For Those Who Come After Us — A Life in Lessons_** — **Published**
-- **Book 2 — _Wisdom Has No Rank_** — **Final Proof**
-- **Book 3 — _D.O.T.S._** — **Physical Proof Ordered**
-- **Book 4 — _The Making of The Way: How Conversation Becomes Discovery_** — **In Development**
-- **Book 5 — _The Way Forward_** — **In Development**
-
-Books 1–3 remain **The Path Forward** trilogy. Book 1 is published in eBook, paperback, hardcover, and audiobook formats. Book 2's English manuscript is locked and its current print package has passed KDP digital preview; physical proof review remains pending and the package is not yet Gold/Frozen. Book 3's current scoped print candidate is v6.5.5 R2 / 112 physical pages / local QA passed / KDP Previewer accepted; physical-proof acceptance and the explicit Gold/publication decision remain pending. Exact status resolves through the Book 3 current-source and production controls rather than this website snapshot. Book 4 is publicly positioned as the making story behind the books and The Way. Book 5 is publicly positioned as the handoff to the reader: what will you do with what you inherit, learn, and discover?
-
-The current reader journey is:
-
-**Lived experience → stories and books → recurring patterns become visible → The Way emerges → Your Way / The Way Forward → deeper ecosystem**
-
-The public site also connects Ideas, Letters, The Way Papers, The Way in Motion, **The Way in Music**, Shared Wisdom, Generative Dialogue, D.O.T.S., and the public-facing Dang Genome.
-
-## Public current-state authority
-
-For the public website, `main` is the production implementation source of truth. Current website routing and public-state framing must agree with `docs/CURRENT_PUBLIC_STATE_2026-10-28.md` and the applicable canon-control records in `00_Canon_Control/`.
-
-Exact book/manuscript/production status remains governed by the scoped source repositories and central cross-project authority rather than this README or a dated website snapshot.
-
-Historical decision records remain provenance, but must be explicitly marked superseded when later public-state decisions replace them.
+The production source is `main`. GitHub Pages deployment and live readback establish what readers can see. Book status and publication permissions resolve through the applicable source project.
 
 ## Book purchase flow
 

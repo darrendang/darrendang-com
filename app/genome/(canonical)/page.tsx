@@ -53,7 +53,6 @@ export default function GenomePage(){
         <article><h3>Books</h3><p>Major artifacts where connected ideas are developed into sustained bodies of thought.</p><Link className="text-link" href="/books/">Explore Books →</Link></article>
         <article><h3>Letters</h3><p>Ongoing reflections that preserve voice, context, unfinished questions, and learning still in motion.</p><Link className="text-link" href="/letters/">Read Letters →</Link></article>
         <article><h3>D.O.T.S.</h3><p>One signature method inside the ecosystem for seeing structural relationships and creating adapted responses.</p><Link className="text-link" href="/dots/">Explore D.O.T.S. →</Link></article>
-        <article><h3>Contributions</h3><p>Stories, reflections, corrections, questions, practices, counterexamples, connections, creations, and source referrals from other people—kept distinct in provenance and governed separately from publication.</p><Link className="text-link" href="/contribute/">How contribution works →</Link></article>
       </div>
     </section>
 
@@ -64,11 +63,5 @@ export default function GenomePage(){
       <p>Dang OS is the private operating system beneath the Genome: governance, taxonomy, provenance, workflows, AI processes, review, permissions, and publishing controls. That boundary protects people and makes public material more trustworthy.</p>
     </section>
 
-    <section className="genome-invitation">
-      <div className="eyebrow bronze">Pass It Forward</div>
-      <h2>Contribution belongs in the architecture—but intake should not outrun governance.</h2>
-      <p className="lead">Rich public contribution intake is temporarily closed while the permission, safety, minor/vulnerable, correction and withdrawal, storage/AI, and legal production controls are completed. The principle of contribution remains active even while the intake surface is paused.</p>
-      <div className="actions"><Link className="button button-dark" href="/contribute/">Understand Pass Forward</Link><Link className="text-link" href="/the-way-forward/">The Way Forward is your direction →</Link></div>
-    </section>
   </InteriorPage>
 }
