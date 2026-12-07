@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { RelatedReading } from "@/components/RelatedReading";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "./page.module.css";
 
@@ -229,13 +229,13 @@ export default function TheWayWasUsPage() {
         <h2>The family came before the philosophy.</h2>
         <p>Long before I had language for The Way, much of it was already being lived—in marriage, family, learning, sacrifice, partnership, correction, and the responsibility to leave the next generation a stronger starting point without choosing their destination for them.</p>
         <p>Chrystina is not an afterthought to that story. She is integral to the life from which so much of it emerged.</p>
-        <div className={styles.links}>
-          <Link className="text-link light" href="/letters/why-these-letters/">Why These Letters →</Link>
-          <Link className="text-link light" href="/books/for-those-who-come-after-us/">For Those Who Come After Us →</Link>
-          <Link className="text-link light" href="/books/wisdom-has-no-rank/">Wisdom Has No Rank →</Link>
-          <Link className="text-link light" href="/letters/">More Letters →</Link>
-        </div>
       </section>
+
+      <RelatedReading works={[
+        { title: "Why These Letters", href: "/letters/why-these-letters/" },
+        { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+      ]} />
     </InteriorPage>
   );
 }

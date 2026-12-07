@@ -2,10 +2,9 @@ import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { WritingTakeaway } from "@/components/WritingTakeaway";
-import { ConnectedDots } from "@/components/ConnectedDots";
+import { RelatedReading } from "@/components/RelatedReading";
 
 export const metadata: Metadata = pageMetadata("/letters/why-these-letters/", {
   title: "Why These Letters",
@@ -55,20 +54,22 @@ export default function WhyTheseLettersPage() {
               <p>— Darren</p>
             </article>
 
-            <ConnectedDots
-              intro="This introductory Letter sits between the constitutional philosophy, the first book, the living-legacy idea, and the continuing practice of revising what we think we know."
-              question="What belief, lesson, or story in your own life deserves to stay revisable rather than becoming a finished answer?"
-              connections={[
-                { label: "THE WAY", title: "A stronger starting point, not a finished script.", copy: "See the philosophy and constitutional guardrails that give the Letters their purpose.", href: "/the-way/" },
-                { label: "BOOK 1", title: "For Those Who Come After Us", copy: "The book that began with the question of what thinking might still be useful when Darren is no longer there to answer directly.", href: "/books/for-those-who-come-after-us/" },
-                { label: "IDEA", title: "Living Legacy", copy: "Preserve what matters without freezing it in place or turning stewardship into ownership of the future.", href: "/ideas/living-legacy/" },
-                { label: "TEACHABILITY", title: "Wisdom Has No Rank", copy: "New evidence and unexpected teachers are part of why a Letter can remain open to correction.", href: "/ideas/wisdom-has-no-rank/" },
-              ]}
-            />
+            <section className="genome-boundary" aria-labelledby="for-your-way-title">
+              <div className="eyebrow bronze">For Your Way</div>
+              <h2 id="for-your-way-title">What belief, lesson, or story in your own life deserves to stay revisable rather than becoming a finished answer?</h2>
+              <p>The point is not to inherit the conclusion unchanged. Use the question to test the idea against your own evidence, relationships, responsibilities, and lived experience.</p>
+            </section>
 
-            <div className="actions" style={{ marginTop: "3rem" }}>
-              <Link className="button button-dark" href="/letters/">All Letters</Link>
-              <Link className="text-link" href="/explore/">Explore more connected dots →</Link>
+            <div id="connected-dots-title">
+              <RelatedReading works={[
+                { title: "The Way", href: "/the-way/" },
+                { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
+                { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
+                { title: "Wisdom Has No Rank", href: "/ideas/wisdom-has-no-rank/" },
+                { title: "Use the Five Movements", href: "/use-the-way/" },
+                { title: "Reflect through Your Way", href: "/your-way/" },
+                { title: "Choose a reading path", href: "/explore/" },
+              ]} />
             </div>
             <WritingTakeaway path="/letters/why-these-letters/" />
           </div>

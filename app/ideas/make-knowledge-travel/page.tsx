@@ -38,7 +38,6 @@ export default function MakeKnowledgeTravelPage() {
     ]}
     primary={{ title: "Explore The Dang Genome", label: "Explore The Dang Genome", href: "/genome/", copy: "The connected knowledge architecture for preserving relationships among ideas, people, experiences, works, and evidence." }}
     connections={[
-      { title: "The Dang Genome", href: "/genome/", copy: "The connected body of knowledge designed to preserve relationships, provenance, and transmission across generations." },
       { title: "Living Legacy", href: "/ideas/living-legacy/", copy: "The stewardship principle behind preserving wisdom without turning inheritance into a cage." },
       { title: "Letters from Darren", href: "/letters/", copy: "A lighter-weight form for preserving reflection while the learning is still moving." },
       { title: "Books", href: "/books/", copy: "Long-form expressions that preserve larger arcs of experience, philosophy, and method." },

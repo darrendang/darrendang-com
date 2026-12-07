@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedReading } from "./RelatedReading";
 import { InteriorPage } from "@/components/InteriorPage";
 
 type Item = { title: string; copy: string };
@@ -79,18 +80,7 @@ export function IdeaDetailPage({
         </div>
       </section>
 
-      <section className="development-principles">
-        <div className="eyebrow bronze">Go deeper</div>
-        <h2>This idea belongs to a larger connected body of work.</h2>
-        <div className="related-idea-links">
-          {connections.map((item) => (
-            <Link href={item.href} key={item.href}>
-              <strong>{item.title}</strong>
-              <span>{item.copy}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <RelatedReading works={connections} />
     </InteriorPage>
   );
 }

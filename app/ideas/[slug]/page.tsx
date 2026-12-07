@@ -1,10 +1,10 @@
-import Link from "next/link";
+import { RelatedReading } from "@/components/RelatedReading";
 import { notFound } from "next/navigation";
 import { InteriorPage } from "@/components/InteriorPage";
 import { ideas } from "@/content/seed";
 
 export function generateStaticParams() {
-  return ideas.map((idea) => ({ slug: idea.slug }));
+  return [{ slug: "living-legacy" }, { slug: "wisdom-has-no-rank" }];
 }
 
 const wisdomApplications = [
@@ -105,17 +105,13 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
           <p>The purpose of passing wisdom forward is not to hand the next generation a script. It is to give them context, perspective, tested lessons, unanswered questions, and enough room to decide where the map is incomplete.</p>
         </section>
 
-        <section className="development-principles">
-          <div className="eyebrow bronze">Related ideas</div>
-          <h2>Living legacy connects inheritance, teachability, and creation.</h2>
-          <div className="related-idea-links">
-            <Link href="/ideas/wisdom-has-no-rank/"><strong>Wisdom Has No Rank.</strong><span>A living legacy has to remain open to wisdom from unexpected directions.</span></Link>
-            <Link href="/ideas/make-knowledge-travel/"><strong>Make Knowledge Travel.</strong><span>Preserved wisdom becomes more valuable when another person can use and improve it.</span></Link>
-            <Link href="/ideas/have-a-north-star/"><strong>Have a North Star.</strong><span>Direction can remain stable even when the route changes.</span></Link>
-            <Link href="/dots/"><strong>D.O.T.S.</strong><span>Collect experience, see patterns, transfer carefully, and create something new.</span></Link>
-          </div>
-          <p style={{ marginTop: "30px" }}><Link className="text-link" href="/books/">Explore the books →</Link></p>
-        </section>
+        <RelatedReading works={[
+          { href: "/ideas/wisdom-has-no-rank/", title: "Wisdom Has No Rank.", copy: "A living legacy has to remain open to wisdom from unexpected directions." },
+          { href: "/ideas/make-knowledge-travel/", title: "Make Knowledge Travel.", copy: "Preserved wisdom becomes more valuable when another person can use and improve it." },
+          { href: "/ideas/have-a-north-star/", title: "Have a North Star.", copy: "Direction can remain stable even when the route changes." },
+          { href: "/dots/", title: "D.O.T.S.", copy: "Collect experience, see patterns, transfer carefully, and create something new." },
+          { href: "/books/", title: "Browse the books" },
+        ]} />
       </InteriorPage>
     );
   }
@@ -178,28 +174,16 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        <section className="development-principles">
-          <div className="eyebrow bronze">Related ideas</div>
-          <h2>The map connects to a larger body of thought.</h2>
-          <div className="related-idea-links">
-            <Link href="/ideas/have-a-north-star/"><strong>Have a North Star.</strong><span>Direction matters even when the route changes.</span></Link>
-            <Link href="/ideas/make-knowledge-travel/"><strong>Make Knowledge Travel.</strong><span>What we learn becomes more valuable when someone else can use and improve it.</span></Link>
-            <Link href="/ideas/leadership-is-not-indispensability/"><strong>Leadership Is Not Indispensability.</strong><span>Strong leaders build judgment beyond themselves.</span></Link>
-            <Link href="/dots/"><strong>D.O.T.S.</strong><span>When the existing map is not enough, expand where you look.</span></Link>
-          </div>
-          <p style={{ marginTop: "30px" }}><Link className="text-link" href="/books/wisdom-has-no-rank/">Explore Book 2 →</Link></p>
-        </section>
+        <RelatedReading works={[
+          { href: "/ideas/have-a-north-star/", title: "Have a North Star.", copy: "Direction matters even when the route changes." },
+          { href: "/ideas/make-knowledge-travel/", title: "Make Knowledge Travel.", copy: "What we learn becomes more valuable when someone else can use and improve it." },
+          { href: "/ideas/leadership-is-not-indispensability/", title: "Leadership Is Not Indispensability.", copy: "Strong leaders build judgment beyond themselves." },
+          { href: "/dots/", title: "D.O.T.S.", copy: "When the existing map is not enough, expand where you look." },
+          { href: "/books/wisdom-has-no-rank/", title: "Explore the book Wisdom Has No Rank" },
+        ]} />
       </InteriorPage>
     );
   }
 
-  return (
-    <InteriorPage path={`/ideas/${idea.slug}/`} eyebrow={idea.topic} title={idea.title}>
-      <p className="lead">{idea.summary}</p>
-      <h2>Put the idea to work</h2>
-      <p>This page is the beginning of a durable Idea record. It will grow with a real origin story, clear boundaries, practical applications, related writing, book chapters, talks, and connected ideas.</p>
-      <h2>Why this structure matters</h2>
-      <p>An Idea is not the same as an article or a quote. It is a reusable intellectual entity that can develop across multiple artifacts over time.</p>
-    </InteriorPage>
-  );
+  notFound();
 }

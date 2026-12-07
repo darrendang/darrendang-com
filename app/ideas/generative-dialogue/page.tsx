@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RelatedReading } from "@/components/RelatedReading";
 import { InteriorPage } from "@/components/InteriorPage";
 
 export const metadata: Metadata = pageMetadata("/ideas/generative-dialogue/", {
@@ -156,25 +157,19 @@ export default function GenerativeDialoguePage() {
         </section>
 
         <section className="development-principles">
-          <div className="eyebrow bronze">Relationship to the larger system</div>
-          <h2>Generative Dialogue is a discovery and refinement mechanism inside The Way.</h2>
-          <div className="related-idea-links">
-            <Link href="/books/the-making-of-the-way/"><strong>The Making of The Way</strong><span>The longitudinal companion work documenting how sustained dialogue became discovery.</span></Link>
-            <Link href="/dots/"><strong>D.O.T.S.</strong><span>Collect dots, observe patterns, transfer principles across contexts, and synthesize something useful.</span></Link>
-            <Link href="/the-way/"><strong>The Way</strong><span>The larger philosophy that asks what is worth learning, adapting, living, and passing forward.</span></Link>
-            <Link href="/ideas/living-legacy/"><strong>Living Legacy</strong><span>Preserve what is learned without freezing it into a script for the next generation.</span></Link>
-            <Link href="/ideas/make-knowledge-travel/"><strong>Make Knowledge Travel</strong><span>Turn discovery into knowledge another person can question, use, improve, and carry farther.</span></Link>
-            <Link href="/papers/"><strong>The Way Papers</strong><span>Develop living ideas in public while allowing the thinking to keep evolving.</span></Link>
-          </div>
-        </section>
-
-        <section className="development-principles">
           <div className="eyebrow bronze">The standard</div>
           <h2>A generative conversation should leave the thinking stronger.</h2>
           <blockquote className="book-quote generative-dialogue-quote">Question deeply. Challenge respectfully. Preserve provenance. Keep human judgment intact. Pass forward what survives the dialogue.</blockquote>
           <p>Generative Dialogue is useful when it increases clarity without pretending certainty, expands perspective without erasing authorship, and creates something that can withstand another round of questioning.</p>
-          <p style={{ marginTop: "30px" }}><Link className="text-link" href="/ideas/">Explore related ideas →</Link></p>
         </section>
+        <RelatedReading works={[
+          { href: "/dots/", title: "D.O.T.S.", copy: "Collect dots, observe patterns, transfer principles across contexts, and synthesize something useful." },
+          { href: "/the-way/", title: "The Way", copy: "The larger philosophy that asks what is worth learning, adapting, living, and passing forward." },
+          { href: "/ideas/living-legacy/", title: "Living Legacy", copy: "Preserve what is learned without freezing it into a script for the next generation." },
+          { href: "/ideas/make-knowledge-travel/", title: "Make Knowledge Travel", copy: "Turn discovery into knowledge another person can question, use, improve, and carry farther." },
+          { href: "/papers/", title: "The Way Papers", copy: "Develop living ideas in public while allowing the thinking to keep evolving." },
+          { href: "/ideas/", title: "Browse all ideas" },
+        ]} />
       </InteriorPage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     </>

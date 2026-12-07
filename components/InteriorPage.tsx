@@ -10,9 +10,10 @@ type InteriorPageProps = {
   wide?: boolean;
   titleRole?: "editorial" | "signature";
   path?: string;
+  closingLine?: string;
 };
 
-export function InteriorPage({ eyebrow, title, children, wide = false, titleRole = "editorial", path }: InteriorPageProps) {
+export function InteriorPage({ eyebrow, title, children, wide = false, titleRole = "editorial", path, closingLine }: InteriorPageProps) {
   const frame = wide ? styles.wide : styles.narrow;
 
   return (
@@ -28,7 +29,7 @@ export function InteriorPage({ eyebrow, title, children, wide = false, titleRole
         </header>
         <div className={`${styles.body} ${frame} reading${wide ? " reading-wide" : ""}`}>
           {children}
-          {path && <WritingTakeaway path={path} />}
+          {path && <WritingTakeaway path={path} closingLine={closingLine} />}
         </div>
       </main>
       <SiteFooter />

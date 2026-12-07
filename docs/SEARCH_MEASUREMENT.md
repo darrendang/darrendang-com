@@ -25,6 +25,8 @@ Use the last complete 28 days before launch as the baseline and compare the next
 
 Track the four collection guides at `/books/`, `/letters/`, `/papers/` and `/ideas/` separately from the Writing hub in the same comparison. Evaluate search visibility at the canonical page URL. A jump to a question within a guide uses a fragment of that URL.
 
+For individual works, compare organic and AI-referred entrances to the same canonical URLs before and after release. On the services that show it, distinguish arrivals from onward visits to the suggested work. A direct journey can start at Mẹ Ơi and continue to The Word English Could Not Hold, or start at Staying in Sync and continue to the idea on automating repetition. A search engine’s receipt of a URL measures notification only.
+
 ## Remaining evidence gaps
 
 Actual Google/Bing index coverage, rankings, clicks, impressions, AI citations and field Core Web Vitals require their native reports. Public search results and successful HTTP responses cannot substitute for those reports. GSC Wizard was excluded under Darren's instruction to avoid paid subscriptions.

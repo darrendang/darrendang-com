@@ -38,7 +38,6 @@ export default function NorthStarIdeaPage() {
     ]}
     primary={{ title: "Explore The Way", label: "Explore The Way", href: "/the-way/", copy: "The philosophical root and constitutional North Star behind the wider body of work." }}
     connections={[
-      { title: "The Way", href: "/the-way/", copy: "The philosophical root and its stronger-starting-point North Star." },
       { title: "The Way Forward", href: "/the-way-forward/", copy: "How inherited orientation becomes a context-specific direction chosen by the reader." },
       { title: "Use The Way", href: "/use-the-way/", copy: "A practical Five Movements layer for working real decisions without mistaking method for destination." },
       { title: "Living Legacy", href: "/ideas/living-legacy/", copy: "Why preservation should strengthen the next person's starting point without narrowing their future." },

@@ -1,3 +1,4 @@
+import { RelatedReading } from "@/components/RelatedReading";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InteriorPage } from '@/components/InteriorPage';
@@ -22,12 +23,19 @@ export default function BuildingHumanCapacity(){
   <header className={styles.intro}>
    <p className={styles.subtitle}>{subtitle}</p>
    <p className={styles.byline}>Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.1</p>
-   <div className={styles.links}><a className="button button-dark" href={pdf} download>Download original PDF (v1.0)</a><Link href="/papers/">All Papers &amp; Talks</Link></div>
+   <div className={styles.links}><a className="button button-dark" href={pdf} download>Download original PDF (v1.0)</a><Link href="/papers/">All papers</Link></div>
   </header>
   <p className={styles.byline}>Revised web edition (v1.1). The original PDF (v1.0) remains available for archival reference. Use the web edition for the current text.</p>
   <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}</ul></nav>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
-  <footer className={styles.footer}><div className={styles.links}><Link href="/papers/critical-thinking-is-king/">Critical Thinking Is King</Link><Link href="/papers/building-agency-before-agents/">Building Agency Before Agents</Link><Link href="/papers/staying-in-sync/">Staying in Sync</Link><Link href="/papers/">All Papers &amp; Talks</Link></div></footer>
+  <footer className={styles.footer}>
+    <RelatedReading works={[
+      { title: "Critical Thinking Is King", href: "/papers/critical-thinking-is-king/" },
+      { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
+      { title: "Staying in Sync", href: "/papers/staying-in-sync/" },
+      { title: "All papers", href: "/papers/" },
+    ]} />
+  </footer>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  </InteriorPage>;
 }

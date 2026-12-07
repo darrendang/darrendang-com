@@ -38,3 +38,48 @@
   text-decoration-color: var(--bronze);
 }
 .trails a:hover, .trails a:focus-visible { text-decoration-thickness: 2px; }
+
+.next {
+  position: relative;
+  margin: 1.25rem 0;
+  max-width: 58ch;
+}
+.note .label {
+  margin: 0 0 .2rem;
+  color: var(--muted);
+  font: 600 .93rem/1.45 var(--font-structural-family);
+}
+.next .title {
+  display: inline-block;
+  color: var(--navy);
+  font: 500 clamp(1.45rem, 2.8vw, 2rem)/1.18 var(--font-editorial-family);
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .13em;
+  text-wrap: balance;
+}
+.note .bridge {
+  margin: .4rem 0 0;
+  color: var(--ink);
+  font: 400 1.0625rem/1.52 var(--font-structural-family);
+}
+.note .thought, .next { position: relative; }
+.thought::before, .next::before {
+  content: "";
+  position: absolute;
+  top: .55em;
+  inset-inline-start: calc(-1 * clamp(1rem, 2.5vw, 1.65rem) - 5px);
+  width: 8px;
+  height: 8px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+}
+.next::before { background: var(--ivory); }
+.note a:focus-visible, .pathOptions summary:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+.next a:hover { text-decoration-thickness: 2px; }
+.pathOptions { margin-top: .7rem; }

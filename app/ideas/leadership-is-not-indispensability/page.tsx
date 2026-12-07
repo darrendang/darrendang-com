@@ -38,7 +38,6 @@ export default function LeadershipIdeaPage() {
     ]}
     primary={{ title: "Explore Book 1", label: "Explore Book 1", href: "/books/for-those-who-come-after-us/", copy: "The published book contains Darren's broader lessons on leadership, systems, responsibility, and what we pass forward." }}
     connections={[
-      { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/", copy: "Book 1's wider treatment of leadership, systems, learning, and legacy." },
       { title: "Wisdom Has No Rank", href: "/ideas/wisdom-has-no-rank/", copy: "Leadership becomes stronger when authority does not block useful insight from flowing upward or sideways." },
       { title: "Make Knowledge Travel", href: "/ideas/make-knowledge-travel/", copy: "Capability survives turnover when knowledge and reasoning can move beyond one person." },
       { title: "The Way in Motion", href: "/the-way-in-motion/", copy: "Cases where leadership and institutional ideas are tested against actual practice and consequence." },
