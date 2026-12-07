@@ -4,8 +4,9 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { WritingIndex } from "@/components/WritingIndex";
 import { themesForWork, writingThemes } from "@/content/writing-themes";
 import { writingWorks } from "@/content/writing";
-import { pageMetadata, siteUrl } from "@/lib/seo";
-import { WritingFragmentLink } from "./WritingFragmentLink";
+import { pageMetadata } from "@/lib/seo";
+import { CollectionStructuredData } from "@/components/CollectionGuide";
+import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import discovery from "@/components/Discovery.module.css";
 import styles from "./WritingThemes.module.css";
 
@@ -29,26 +30,7 @@ const chosenEntries = writingThemes.map(({ id }) =>
 );
 chosenEntries.push(`[data-theme-explorer]:not(:has([data-writing-theme]:target)) [data-theme-choice="${featuredTheme}"]`);
 
-const collection = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${siteUrl}${path}#collection`,
-  url: `${siteUrl}${path}`,
-  name: "Writing by Theme",
-  description,
-  isPartOf: { "@id": `${siteUrl}/#website` },
-  breadcrumb: { "@id": `${siteUrl}${path}#breadcrumbs` },
-  mainEntity: {
-    "@type": "ItemList",
-    name: "Featured writing by theme",
-    itemListElement: writingThemes.map(({ steps }, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: steps[0].work.title,
-      url: `${siteUrl}${steps[0].work.href}`,
-    })),
-  },
-};
+const featuredWorks = writingThemes.map(({ steps }) => steps[0].work);
 
 export default function WritingPage() {
   return (
@@ -62,8 +44,8 @@ export default function WritingPage() {
             <p>A correction at the dinner table has something to teach a leader. An idea from marketing can help plan a preschool. Explore the questions that connect Darren Dang’s books, letters and papers.</p>
           </header>
           <nav className={styles.shortcuts} aria-label="On this page">
-            <WritingFragmentLink href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></WritingFragmentLink>
-            <WritingFragmentLink href="#catalog">Search all writing <span aria-hidden="true">↓</span></WritingFragmentLink>
+            <ReadingFragmentLink href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></ReadingFragmentLink>
+            <ReadingFragmentLink href="#catalog">Search all writing <span aria-hidden="true">↓</span></ReadingFragmentLink>
           </nav>
           <div className={styles.explorer} data-theme-explorer="">
             <style>{`${chosenEntries.join(", ")} { --choice-edge: var(--bronze); --choice-fill: var(--ivory); }`}</style>
@@ -73,7 +55,7 @@ export default function WritingPage() {
               <ul role="list">
                 {writingThemes.map(({ id, title, steps }) => (
                   <li key={id} data-theme-choice={id}>
-                    <WritingFragmentLink className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></WritingFragmentLink>
+                    <ReadingFragmentLink className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></ReadingFragmentLink>
                     <Link className={styles.featureLink} href={steps[0].work.href}>{steps[0].work.title}</Link>
                   </li>
                 ))}
@@ -103,7 +85,7 @@ export default function WritingPage() {
                     <summary>More on {title.toLowerCase()} ({furtherWorks.length})</summary>
                     <ul>{furtherWorks.map((work) => <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>)}</ul>
                   </details>
-                  <WritingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></WritingFragmentLink>
+                  <ReadingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></ReadingFragmentLink>
                 </section>
               ))}
             </div>
@@ -112,13 +94,21 @@ export default function WritingPage() {
           <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading">
             <h2 id="catalog-heading">Find a particular work</h2>
             <WritingIndex works={catalog} compact />
+            <nav className={styles.collections} aria-label="Reading guides by collection">
+              <span>Collection guides</span>
+              <Link href="/books/">Books</Link>
+              <Link href="/letters/">Letters</Link>
+              <Link href="/papers/">Papers</Link>
+              <Link href="/ideas/">Ideas</Link>
+            </nav>
           </section>
           <aside className={styles.endnote} aria-label="How the writing fits together">
             <p>From a letter to a child to a paper on leadership, the question is what we can pass on that helps someone else find their own way.</p>
             <Link href="/the-way/">Explore The Way <span aria-hidden="true">→</span></Link>
           </aside>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replace(/</g, "\\u003c") }} />
+        <CollectionStructuredData path={path} title="Writing by Theme" description={description}
+          listName="Featured writing by theme" works={featuredWorks} />
       </main>
       <SiteFooter />
     </>

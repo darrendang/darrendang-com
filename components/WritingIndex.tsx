@@ -72,17 +72,17 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
     const words = text.split(/[^a-z0-9]+/);
     return terms.every((term) => term.length < 3 ? words.includes(term) : text.includes(term));
   });
-  // Curated order for format collections. A mixed index is easier to scan alphabetically.
-  if (!selectedFormat) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
-  const remaining = matches.slice(visibleCount);
   const hasFilters = Boolean(query || (!format && requestedFormat));
+  // Keep a title index alphabetical, but retain editorial order when filtering by format.
+  if (!selectedFormat || (compact && !hasFilters)) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
+  const remaining = matches.slice(visibleCount);
 
   const results = compact && !hasFilters ? (
     <details className={styles.more}>
-      <summary>Browse all {matches.length} works by title</summary>
+      <summary>Browse all {matches.length} {format ? `${format.toLowerCase()}s` : "works"} by title</summary>
       <ul className={styles.titleIndex}>
         {matches.map((work) => (
-          <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>
+          <li key={work.href}><Link href={work.href}>{work.title}</Link>{!format && <> <span>{work.format}</span></>}</li>
         ))}
       </ul>
     </details>

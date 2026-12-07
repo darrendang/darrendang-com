@@ -15,7 +15,7 @@ function keepPageState(event: MouseEvent<HTMLAnchorElement>) {
   window.history.replaceState(pageState, "", window.location.href);
 }
 
-export function WritingFragmentLink({ href, className, children }: {
+export function ReadingFragmentLink({ href, className, children }: {
   href: string;
   className?: string;
   children: ReactNode;

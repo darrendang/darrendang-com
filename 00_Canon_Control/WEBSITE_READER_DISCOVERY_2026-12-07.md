@@ -18,6 +18,17 @@ Place each newly released public work in a relevant theme in `content/writing-th
 
 Search, answer-engine and generative-engine discovery are part of the design. Use real reader questions, visible answers, descriptive links, clear authorship and accessible static HTML. Match structured data to the content readers see. Check canonical URLs, crawlability and sitemap coverage on release. Evaluate impressions, search clicks and AI citations through their respective reporting services when data is available.
 
+## Phase 2 collection guides
+
+Darren directed Phase 2 to begin on December 7. For this implementation, the site applies the Writing pilot to Books, Letters, Papers and Ideas. Writing links to all four collection guides.
+
+- Books uses each book’s existing movement, question and place in the series to connect the five books. Availability and purchase links come from the book catalogs.
+- Letters links a son’s account of his parents’ shared life with Letters 001 and 002. Readers can also reach the parents’ companion recordings on their respective letter pages.
+- Papers offers five Way Papers in a suggested reading order about delegation, handoffs, human capacity, judgment and leadership. The public pension paper gives boards an application of those questions.
+- Ideas groups all eight public ideas by three questions. Each group links to a concrete example elsewhere in the writing.
+
+Readers can start with any work. The Letters and Papers pages also offer a searchable index for readers who arrive with a particular title in mind. Each guide ends with a short takeaway and a link into Writing’s thematic maps. These reading orders describe an editorial relationship among published works. Future editions and additions can use the same collection structure.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.
