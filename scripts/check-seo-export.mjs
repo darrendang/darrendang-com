@@ -46,11 +46,23 @@ const retired = [
   "review/action/index.html", "review-action.js", "shared-wisdom-public.js", "shared-wisdom-public.css",
   "audio/pass-it-forward-add-your-dot.mp3",
 ];
+const libraryHtml = await readFile("out/writing/index.html", "utf8");
+const libraryBody = libraryHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+assert(libraryBody, "The writing library must have a main landmark.");
+const libraryLinks = new Set([...libraryBody.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attribute(tag, "href")));
+const indexedUrls = new Set(manifest.pages.map(page => page.url));
 const exportFiles = new Set(await readdir("out", { recursive: true }));
 for (const file of retired) assert(!exportFiles.has(file), `Retired reader-input surface: ${file}`);
 for (const file of exportFiles) {
   if (!file.endsWith(".html") || file.startsWith("review/")) continue;
   const html = await readFile(`out/${file}`, "utf8");
+  // A newly published work should be discoverable even if nobody remembers to feature it.
+  if (/^(?:(?:books|papers|letters|ideas)\/.+|the-way-forward(?:\/.+)?)\/index\.html$/.test(file)
+    && !meta(html, "robots").includes("noindex")) {
+    const path = "/" + file.slice(0, -"index.html".length);
+    assert(libraryLinks.has(path), `Add this released work to the writing catalog: ${path}`);
+    assert(indexedUrls.has(new URL(path, siteUrl).href), `Missing from the public sitemap: ${path}`);
+  }
   for (const [tag] of html.matchAll(/<(?:a|form)\b[^>]*>/gi)) {
     const url = new URL(attribute(tag, "href") || attribute(tag, "action") || "#", `${siteUrl}/${file}`);
     if (url.origin === siteUrl) {
