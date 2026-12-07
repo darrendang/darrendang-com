@@ -36,6 +36,14 @@ for (const page of manifest.pages) {
   if (pathname.startsWith("/papers/") && pathname !== "/papers/") assert(types.includes("Article"), `Paper article schema: ${page.url}`);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     assert(/\balt=/.test(tag), `Image alt attribute: ${page.url}`);
+    const src = attribute(tag, "src");
+    if (src.startsWith("/images/papers/") && src.endsWith(".svg") && attribute(tag, "loading") === "lazy") {
+      const svg = (await readFile(`out${src}`, "utf8")).match(/<svg\b[^>]+>/)?.[0];
+      for (const size of ["width", "height"]) {
+        assert(svg && attribute(svg, size), `Missing figure dimension in ${src}`);
+        assert.equal(attribute(tag, size), attribute(svg, size), `Reserve the figure’s space on ${pathname}: ${src}`);
+      }
+    }
     const candidates = attribute(tag, "srcSet").split(",").map(s => s.trim().split(" ")[0]).filter(s => s.includes("/responsive/"));
     if (candidates.length) responsive++;
     for (const candidate of candidates) await access(`out${candidate}`);
