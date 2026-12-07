@@ -17,6 +17,9 @@
     "check:bookstore": "node --experimental-strip-types --test scripts/bookstore.test.mjs"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/newsreader": "5.3.1",
+    "@fontsource/source-sans-3": "5.3.2",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest"

@@ -29,6 +29,14 @@ Darren directed Phase 2 to begin on December 7. For this implementation, the sit
 
 Readers can start with any work. The Letters and Papers pages also offer a searchable index for readers who arrive with a particular title in mind. Each guide ends with a short takeaway and a link into Writing’s thematic maps. These reading orders describe an editorial relationship among published works. Future editions and additions can use the same collection structure.
 
+## Phase 3 connections between individual works
+
+Darren directed Phase 3 to begin on December 7. The website extends thematic discovery to people who arrive directly at a book, excerpt, paper, letter or idea. After its closing thought, each work offers one other published title and a short explanation grounded in both texts. For example, the letter Mẹ Ơi leads to The Word English Could Not Hold through Nghĩa, one of the five words in the letter. The reader can also return to the wider theme.
+
+For future works, add a source and destination in `content/writing-connections.ts` using their canonical catalog addresses. The catalog supplies the visible title and format. Preserve an excerpt’s existing closing line. The reading order is an editorial choice for this site. The authored works retain their own provenance and meaning.
+
+When someone follows the leadership or personal discovery sequence, use the same space to show their position and next stop. Additional reading, original songs and source documents stay accessible. The canonical page’s visible editorial link is also its structured related link. The static export checks its destination, title, explanation and return to the theme.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.

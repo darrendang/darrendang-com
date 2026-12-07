@@ -36,6 +36,14 @@ for (const page of manifest.pages) {
   if (pathname.startsWith("/papers/") && pathname !== "/papers/") assert(types.includes("Article"), `Paper article schema: ${page.url}`);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     assert(/\balt=/.test(tag), `Image alt attribute: ${page.url}`);
+    const src = attribute(tag, "src");
+    if (src.startsWith("/images/papers/") && src.endsWith(".svg") && attribute(tag, "loading") === "lazy") {
+      const svg = (await readFile(`out${src}`, "utf8")).match(/<svg\b[^>]+>/)?.[0];
+      for (const size of ["width", "height"]) {
+        assert(svg && attribute(svg, size), `Missing figure dimension in ${src}`);
+        assert.equal(attribute(tag, size), attribute(svg, size), `Reserve the figure’s space on ${pathname}: ${src}`);
+      }
+    }
     const candidates = attribute(tag, "srcSet").split(",").map(s => s.trim().split(" ")[0]).filter(s => s.includes("/responsive/"));
     if (candidates.length) responsive++;
     for (const candidate of candidates) await access(`out${candidate}`);
@@ -123,6 +131,10 @@ for (const path of ["/books/", "/ideas/", "/letters/", "/papers/"]) {
     previous = index;
   }
 }
+const titleIndex = libraryBody.match(/<section\b[^>]*\bid="catalog"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+assert(titleIndex, "Provide a title index for checking work-to-work links.");
+const catalogTitles = new Map([...titleIndex.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gi)]
+  .map(([, tag, title]) => [attribute(tag, "href"), decodeHtml(title)]));
 const exportFiles = new Set(await readdir("out", { recursive: true }));
 for (const file of retired) assert(!exportFiles.has(file), `Retired reader-input surface: ${file}`);
 for (const file of exportFiles) {
@@ -136,7 +148,21 @@ for (const file of exportFiles) {
     assert(themesByWork.has(path), `Place this released work in a Writing theme: ${path}`);
     const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
     assert(closing, `Give readers a way back to the theme from ${path}`);
-    const returnLinks = new Set([...closing.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, "href")));
+    assert(fragmentTargets.get(path).has("connected-reading"), `Expose a shareable closing on ${path}`);
+    const titleLinks = [...closing.matchAll(/<a\b([^>]*\bdata-next-title[^>]*)>([^<]+)<\/a>/g)];
+    assert.equal(titleLinks.length, 1, `One direct next work in static HTML: ${path}`);
+    const [, titleTag, title] = titleLinks[0];
+    const next = attribute(titleTag, "href");
+    assert(next !== path && themesByWork.has(next), `Choose another catalog work from ${path}`);
+    assert.equal(decodeHtml(title), catalogTitles.get(next), `Show the destination's title on ${path}`);
+    const bridge = closing.match(/<p\b[^>]*\bdata-reading-connection[^>]*>([^<]+)<\/p>/)?.[1];
+    assert(bridge?.trim(), `Explain the connection from ${path} to ${next}`);
+    const metadata = schemaObjects(html).filter(item => item["@type"] === "WebPage" && item["@id"] === siteUrl + path);
+    assert.equal(metadata.length, 1, `Describe the canonical page for ${path}`);
+    assert.equal(metadata[0].relatedLink, siteUrl + next, `Structured and visible related work must match on ${path}`);
+    const trails = closing.match(/<div\b[^>]*\bdata-theme-links[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert(trails, `Give the reader a return to a theme on ${path}`);
+    const returnLinks = new Set([...trails.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, "href")));
     assert.deepEqual(returnLinks, themesByWork.get(path), `The closing should link to this work's actual themes: ${path}`);
     assert(indexedUrls.has(new URL(path, siteUrl).href), `Missing from the public sitemap: ${path}`);
   }

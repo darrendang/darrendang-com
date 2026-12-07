@@ -1,3 +1,4 @@
+import { RelatedReading } from "@/components/RelatedReading";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InteriorPage } from '@/components/InteriorPage';
@@ -19,10 +20,18 @@ export default function LeadershipAnchor() {
     <header className={styles.intro}>
       <p className={styles.subtitle}>{subtitle}</p>
       <p className={styles.byline}>By Darren Dang · <time dateTime={published}>December 6, 2026</time> · Version 1.1</p>
-      <div className={styles.links}><Link href="/papers/">All Papers &amp; Talks</Link></div>
+      <div className={styles.links}><Link href="/papers/">All papers</Link></div>
     </header>
     <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
-    <footer className={styles.footer}><p>This essay presents the author&apos;s personal perspective. The public-service example is hypothetical. The four responsibilities are a proposed conceptual model.</p><nav className={styles.links} aria-label="Related papers"><Link href="/papers/critical-thinking-is-king/">Critical Thinking Is King</Link><Link href="/papers/building-human-capacity/">Building Human Capacity in the Age of AI</Link><Link href="/papers/building-agency-before-agents/">Building Agency Before Agents</Link><Link href="/papers/staying-in-sync/">Staying in Sync</Link><Link href="/papers/">All Papers &amp; Talks</Link></nav></footer>
+    <footer className={styles.footer}><p>This essay presents the author&apos;s personal perspective. The public-service example is hypothetical. The four responsibilities are a proposed conceptual model.</p>
+    <RelatedReading works={[
+      { title: "Critical Thinking Is King", href: "/papers/critical-thinking-is-king/" },
+      { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },
+      { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
+      { title: "Staying in Sync", href: "/papers/staying-in-sync/" },
+      { title: "All papers", href: "/papers/" },
+    ]} />
+  </footer>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
   </InteriorPage>;
 }

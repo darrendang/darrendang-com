@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { RelatedReading } from "@/components/RelatedReading";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "./page.module.css";
 
@@ -603,13 +603,13 @@ export default function BoOiPage() {
         <p>
           I do not think honoring Bố means becoming him. It means carrying forward what was worthy in the way he lived, translating it into a different life, and leaving the next generation room to do the same.
         </p>
-        <div className={styles.links}>
-          <Link className="text-link light" href="/letters/me-oi/">Mẹ Ơi →</Link>
-          <Link className="text-link light" href="/letters/bo-me/">Bố Mẹ →</Link>
-          <Link className="text-link light" href="/books/for-those-who-come-after-us/">For Those Who Come After Us →</Link>
-          <Link className="text-link light" href="/letters/">More Letters →</Link>
-        </div>
       </section>
+
+      <RelatedReading works={[
+        { title: "Mẹ Ơi", href: "/letters/me-oi/" },
+        { title: "Bố Mẹ", href: "/letters/bo-me/" },
+        { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
+      ]} />
     </InteriorPage>
   );
 }

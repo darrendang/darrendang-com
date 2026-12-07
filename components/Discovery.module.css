@@ -235,28 +235,3 @@
     border: 0;
   }
 }
-
-.continuation {
-  background: var(--ivory);
-  color: var(--navy);
-  border-block: 1px solid var(--sand);
-  padding: clamp(1.5rem, 4vw, 3rem) 0;
-}
-
-.backToPath {
-  font: 600 1rem/1.4 var(--font-structural-family);
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-.continuation p { margin: 1rem 0 .2rem; color: var(--bronze); }
-
-.nextWork {
-  font: 500 clamp(1.65rem, 3vw, 2.35rem)/1.15 var(--font-editorial-family);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--gold);
-  text-underline-offset: .14em;
-}
-
-.continuation a:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }

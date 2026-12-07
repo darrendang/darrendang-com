@@ -1,0 +1,50 @@
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/500-italic.css";
+@import "@fontsource/newsreader/600.css";
+@import "@fontsource/newsreader/600-italic.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/400-italic.css";
+@import "@fontsource/source-sans-3/500.css";
+@import "@fontsource/source-sans-3/500-italic.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/600-italic.css";
+
+/* These fallback metrics keep text in place while the local font files load. */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman");
+  ascent-override: 95.27%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+  size-adjust: 96.98%;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman");
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial");
+  ascent-override: 109.21%;
+  descent-override: 42.66%;
+  line-gap-override: 0%;
+  size-adjust: 93.76%;
+}
+
+:root {
+  --font-signature: "Cormorant Garamond", "Cormorant Garamond Fallback";
+  --font-editorial: "Newsreader", "Newsreader Fallback";
+  --font-structural: "Source Sans 3", "Source Sans 3 Fallback";
+}

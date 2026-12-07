@@ -15,8 +15,6 @@ export default function PrologueExcerptPage() {
       ending="The book begins with a correction because teachability starts with the possibility that another person can see something we cannot—even about ourselves."
       bookHref="/books/wisdom-has-no-rank/"
       bookLabel="Wisdom Has No Rank"
-      secondaryHref="/books/"
-      secondaryLabel="Explore the trilogy →"
     >
       <p>I thought I was asking people to review the book.</p>
       <p>One of them ended up reviewing me.</p>

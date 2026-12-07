@@ -38,7 +38,6 @@ export default function HumanJudgmentIdeaPage() {
     ]}
     primary={{ title: "Read the AI capability paper", label: "Read the AI capability paper", href: "/papers/from-ai-experiments-to-institutional-capability/", copy: "A deeper institutional treatment of experimentation, governance, evidence, and capability." }}
     connections={[
-      { title: "From AI Experiments to Institutional Capability", href: "/papers/from-ai-experiments-to-institutional-capability/", copy: "A deeper treatment of how AI moves from experiments into institutional stewardship." },
       { title: "Generative Dialogue", href: "/ideas/generative-dialogue/", copy: "A model for using AI to expand thinking while keeping human authority intact." },
       { title: "The Way in Motion", href: "/the-way-in-motion/", copy: "Cases where ideas meet practice, evidence, limitations, and consequence." },
       { title: "D.O.T.S.", href: "/dots/", copy: "A way to reframe a technology problem as a broader problem of structure, allocation, capability, or governance." },

@@ -1,3 +1,5 @@
+import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
+import { RelatedReading } from "@/components/RelatedReading";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InteriorPage } from '@/components/InteriorPage';
@@ -61,6 +63,7 @@ export default function StayingInSync() {
           <li><a href="#what-leaders-should-measure">What Leaders Should Measure</a></li>
           <li><a href="#agency-across-the-life-of-a-workflow">Agency Across the Life of a Workflow</a></li>
           <li><a href="#references">References</a></li>
+          <li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li>
         </ul>
       </nav>
       <article className={styles.article} id="article" aria-label={title}>
@@ -171,11 +174,11 @@ export default function StayingInSync() {
       </article>
       <footer className={styles.footer}>
         <p>Darren Dang writes in a personal capacity. The pension example is hypothetical.</p>
-        <div className={styles.links}>
-          <Link href="/papers/">All Papers &amp; Talks</Link>
-          <Link href="/papers/building-agency-before-agents/">Read Building Agency Before Agents</Link>
-          <Link href="/papers/building-human-capacity/">Read Building Human Capacity in the Age of AI</Link>
-        </div>
+        <RelatedReading works={[
+          { title: "All papers", href: "/papers/" },
+          { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
+          { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },
+        ]} />
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
     </InteriorPage>

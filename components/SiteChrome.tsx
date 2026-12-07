@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import { ReadingPathContinuation } from "@/components/ReadingPathContinuation";
 import { ListeningLayer } from "@/components/ListeningLayer";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { readingPaths } from "@/content/reading-paths";
@@ -17,18 +15,9 @@ export function SiteHeader() {
   );
 }
 
-const journeyLinks = readingPaths.map((path) => ({
-  slug: path.slug,
-  title: path.title,
-  steps: path.stops.map(({ href, work }) => ({ href, title: work.title })),
-  continueHref: path.continueHref,
-  continueLabel: path.continueLabel,
-}));
-
 export function SiteFooter() {
   return (
     <>
-      <Suspense fallback={null}><ReadingPathContinuation paths={journeyLinks} /></Suspense>
       <ListeningLayer />
       <footer className={styles.footer}>
         <div className={styles.footerInner}>

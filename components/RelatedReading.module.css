@@ -1,0 +1,33 @@
+.reading {
+  max-width: 66ch;
+  margin-block: 1.5rem;
+  border-block: 1px solid var(--sand);
+  color: var(--navy);
+  font-family: var(--font-structural-family);
+}
+.reading summary {
+  padding-block: .9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.reading summary:focus-visible, .reading a:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+.reading ul {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.35rem;
+}
+.reading li { margin-block: .7rem; }
+.reading a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-underline-offset: .18em;
+}
+.reading li p {
+  margin: .15rem 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
