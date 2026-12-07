@@ -78,6 +78,7 @@ for (const [index, [, tag, body]] of maps.entries()) {
   assert(id && attribute(tag, "id") === id && !themeIds.has(id), "Each writing map needs a unique link target.");
   themeIds.add(id);
   assert(libraryLinks.has(`#${id}`), `Missing theme selector for ${id}`);
+  assert.equal([...body.matchAll(/<a\b[^>]*\bdata-theme-detail[^>]*>/g)].length, 1, `One permanent theme link in ${id}`);
   const route = body.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/)?.[1];
   assert(route, `Missing ordered reading path in ${id}`);
   const stops = [...route.matchAll(/<a\b[^>]*>/g)].map(([anchor]) => attribute(anchor, "href"));
@@ -87,9 +88,14 @@ for (const [index, [, tag, body]] of maps.entries()) {
   for (const [anchor] of body.matchAll(/<a\b[^>]*>/g)) {
     const href = attribute(anchor, "href");
     if (href.startsWith("#")) continue;
+    if (anchor.includes("data-theme-detail")) {
+      assert.equal(href, `/writing/${id}/`, `Use the matching permanent theme page in ${id}`);
+      assert(indexedUrls.has(new URL(href, siteUrl).href), `Missing theme page in sitemap: ${href}`);
+      continue;
+    }
     assert(indexedUrls.has(new URL(href, siteUrl).href), `Map ${id} points outside the public collection: ${href}`);
     if (!themesByWork.has(href)) themesByWork.set(href, new Set());
-    themesByWork.get(href).add(`/writing/#${id}`);
+    themesByWork.get(href).add(`/writing/${id}/`);
   }
 }
 // Compare each published format to its complete collection in the exported HTML.
@@ -135,6 +141,39 @@ const titleIndex = libraryBody.match(/<section\b[^>]*\bid="catalog"[^>]*>([\s\S]
 assert(titleIndex, "Provide a title index for checking work-to-work links.");
 const catalogTitles = new Map([...titleIndex.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/gi)]
   .map(([, tag, title]) => [attribute(tag, "href"), decodeHtml(title)]));
+// Each theme has its own indexable page. Compare the visible works, answer,
+// cross-theme link and closing thought to the existing Writing map and catalog.
+for (const id of themeIds) {
+  const path = "/writing/" + id + "/";
+  const url = siteUrl + path;
+  assert(indexedUrls.has(url), "Include each theme in the sitemap: " + path);
+  const html = await readFile("out" + path + "index.html", "utf8");
+  const answer = decodeHtml(html.match(/<p\b[^>]*\bdata-theme-answer[^>]*>([^<]+)<\/p>/)?.[1]);
+  assert(answer && answer === meta(html, "description"), "Visible answer must match search description: " + path);
+  const map = html.match(/<section\b[^>]*\bid="reading-map"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const catalog = html.match(/<ul\b[^>]*\bdata-theme-catalog[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+  assert(map && catalog, "Include the visual map and further reading: " + path);
+  const getLinks = body => [...body.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)].map(([, tag, name]) => ({
+    name: decodeHtml(name), href: attribute(tag, "href"),
+  }));
+  const stops = getLinks(map);
+  assert.equal(stops.length, 3, "Three featured works: " + path);
+  const links = [...stops, ...getLinks(catalog)];
+  assert.equal(new Set(links.map(link => link.href)).size, links.length, "No duplicate work: " + path);
+  const expected = [...themesByWork].filter(([, themes]) => themes.has(path)).map(([href]) => href);
+  assert.deepEqual(new Set(links.map(link => link.href)), new Set(expected), "Theme membership matches Writing: " + path);
+  for (const { href, name } of links) assert.equal(name, catalogTitles.get(href), "Use catalog title: " + href);
+  const schemas = schemaObjects(html).filter(item => item["@type"] === "CollectionPage");
+  assert.equal(schemas.length, 1, "One collection schema: " + path);
+  assert.equal(schemas[0].url, url);
+  assert.equal(schemas[0].description, answer);
+  assert.deepEqual(schemas[0].mainEntity.itemListElement.map(item => ({ name: item.name, href: new URL(item.url).pathname })), links);
+  const bridge = [...html.matchAll(/<a\b[^>]*\bdata-theme-bridge[^>]*>/g)].map(([tag]) => attribute(tag, "href"));
+  assert(bridge.length === 1 && bridge[0] !== path && indexedUrls.has(siteUrl + bridge[0]), "Link to another public theme: " + path);
+  const takeaway = html.match(/<aside\b[^>]*\bid="takeaway"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert(takeaway && takeaway.includes('href="/writing/#' + id + '"'), "Keep map bookmark reachable: " + path);
+}
+
 // Readers should see the same examples and connections that search engines receive.
 const readerGuides = [
   "/the-way/", "/your-way/", "/use-the-way/", "/dots/", "/the-way-in-motion/",

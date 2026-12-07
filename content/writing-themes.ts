@@ -10,6 +10,10 @@ export type WritingTheme = {
   id: string;
   title: string;
   question: string;
+  searchTitle: string;
+  answer: string;
+  context: string;
+  bridge: { themeId: string; explanation: string };
   takeaway: string;
   steps: [ThemeStep, ThemeStep, ThemeStep];
   furtherWorks: WritingWork[];
@@ -32,6 +36,10 @@ function work(href: string): WritingWork {
 export const writingThemes: WritingTheme[] = [
   {
     id: "family-and-legacy",
+    searchTitle: "Family, Inherited Wisdom and Legacy",
+    answer: "Family legacy is more than preserving stories. Knowing the people, choices and circumstances behind a lesson helps the next generation decide what to carry forward and what to change.",
+    context: "A word in a letter can hold a lifetime of context. The three readings follow one such word from a mother's life, through a son's reflection, to the choices his children will make. The connection is an invitation to examine inheritance, not an obligation to repeat it.",
+    bridge: { themeId: "judgment-and-agency", explanation: "The family question becomes a question of agency: when does advice give someone a stronger starting point, and when does it begin to decide for them?" },
     title: "Family & legacy",
     question: "What do we keep from the people who raised us?",
     takeaway: "A parent can leave us words we spend years learning how to live.",
@@ -64,6 +72,10 @@ export const writingThemes: WritingTheme[] = [
   },
   {
     id: "wisdom-and-learning",
+    searchTitle: "Wisdom, Teachability and Lifelong Learning",
+    answer: "Wisdom has no rank. A child, a colleague or a former mentee can notice something an experienced person has missed. Listening to a correction makes learning possible at every stage of life.",
+    context: "Notice what changes in the two stories below. A daughter's recollection and a former mentee's judgment each expose a different limit of experience. Their insights are worth considering on their merits, not because of their place in a hierarchy.",
+    bridge: { themeId: "leadership-and-people", explanation: "The Person I Developed Developed Me also belongs to the leadership theme. The story asks what a leader can learn when someone else takes responsibility." },
     title: "Wisdom & learning",
     question: "Who sees something you have missed?",
     takeaway: "A daughter at dinner and a former mentee at work can each change what an experienced person thinks they know.",
@@ -93,6 +105,10 @@ export const writingThemes: WritingTheme[] = [
   },
   {
     id: "connection-and-creation",
+    searchTitle: "Connecting Ideas and Creating Across Disciplines",
+    answer: "Connecting ideas starts with finding a similar underlying problem in another setting. Adapt what transfers, recognize where the analogy fails, then test whether the new approach helps in practice.",
+    context: "A preschool planning question and a court technology pilot demonstrate different parts of the process. The first looks beyond the usual field for possibilities; the second asks what evidence can establish about a particular solution. A useful idea still has to meet reality.",
+    bridge: { themeId: "technology-and-institutions", explanation: "What Did Reality Actually Say? also helps frame technology decisions. A pilot tells us about the conditions it tested, not every possible use of a tool." },
     title: "Connection & creation",
     question: "Where else has someone had to solve a problem like yours?",
     takeaway: "An idea from another field earns its place when it helps people make a real decision and holds up in practice.",
@@ -122,6 +138,10 @@ export const writingThemes: WritingTheme[] = [
   },
   {
     id: "judgment-and-agency",
+    searchTitle: "Human Agency and Independent Judgment",
+    answer: "Human agency is the ability and responsibility to make choices. Advice, evidence and AI can inform a decision, but people must retain the authority appropriate to their role and remain accountable for delegated actions.",
+    context: "A parent, a team leader and an organization each face a boundary of responsibility. Their situations are different: a child's own life is not a delegated task, and an AI system is not a person. Reading them together helps clarify who may decide and what support should remain available.",
+    bridge: { themeId: "technology-and-institutions", explanation: "Building Agency Before Agents also belongs to technology and institutions. It extends the delegation question to oversight, correction and organizational responsibility." },
     title: "Judgment & agency",
     question: "Whose decision is it to make?",
     takeaway: "A child can choose a different future, a team can act without its leader, and people still answer for the decisions they delegate to AI.",
@@ -153,6 +173,10 @@ export const writingThemes: WritingTheme[] = [
   },
   {
     id: "leadership-and-people",
+    searchTitle: "Leadership, Change and Human Capacity",
+    answer: "Leadership through change means helping people develop the judgment and skills to act responsibly. Time recovered through technology can be reinvested in learning rather than treated only as a productivity gain.",
+    context: "An announcement about AI may mean opportunity to one employee and uncertainty to another. The readings connect listening to those concerns, making room for development and sharing the reasoning behind the work so that colleagues can use it.",
+    bridge: { themeId: "wisdom-and-learning", explanation: "The Person I Developed Developed Me connects leadership with teachability. A leader can learn from the people they have helped develop." },
     title: "Leadership & people",
     question: "How can a team grow more capable as its work changes?",
     takeaway: "Time saved on a routine task can become time for someone to learn a skill and teach it to a colleague.",
@@ -181,6 +205,10 @@ export const writingThemes: WritingTheme[] = [
   },
   {
     id: "technology-and-institutions",
+    searchTitle: "Responsible AI and Institutional Transformation",
+    answer: "Responsible AI adoption depends on more than the speed of a tool. People, processes and technology need to work together so that faster tasks lead to better service, with clear authority to review and correct decisions.",
+    context: "The pension scenario in Staying in Sync is hypothetical. It illustrates why drafting more replies does not necessarily reduce the time a member waits for a verified answer. The readings move from that handoff to judgment and the questions a board can ask before expanding an AI service.",
+    bridge: { themeId: "judgment-and-agency", explanation: "Building Agency Before Agents asks who can oversee, intervene in and answer for a delegated action. The institutional question is inseparable from the judgment boundary." },
     title: "Technology & institutions",
     question: "When does faster work become better service?",
     takeaway: "A faster step helps the people waiting for a service only when the next team can review the work and act on it.",
@@ -208,3 +236,8 @@ export const writingThemes: WritingTheme[] = [
     ],
   },
 ];
+
+// Permanent public addresses complement the existing Writing map fragments.
+export function themePagePath(id: string) {
+  return `/writing/${id}/`;
+}

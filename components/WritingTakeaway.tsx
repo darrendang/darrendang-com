@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/seo";
 import { readingPaths } from "@/content/reading-paths";
 import { writingWorks } from "@/content/writing";
 import { writingConnectionFor } from "@/content/writing-connections";
-import { themesForWork } from "@/content/writing-themes";
+import { themePagePath, themesForWork } from "@/content/writing-themes";
 import { ReadingPathContinuation } from "./ReadingPathContinuation";
 import styles from "./WritingTakeaway.module.css";
 
@@ -61,7 +61,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
         <span>{themes.length === 1 ? "Follow this theme" : "Follow these themes"}</span>
         <ul>
           {themes.map((theme) => (
-            <li key={theme.id}><a href={`/writing/#${theme.id}`}>{theme.title}</a></li>
+            <li key={theme.id}><a href={themePagePath(theme.id)}>{theme.title}</a></li>
           ))}
         </ul>
       </div>

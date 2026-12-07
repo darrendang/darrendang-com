@@ -49,6 +49,12 @@ Darren directed Phase 5 to start on December 7. About, Speaking and The Dang Gen
 
 Use the catalog titles and stable addresses for these connections. Keep the person identity on About, the professional inquiry and podcast on Speaking, and the distinction between public writing and private stewardship on the Genome page. Questions and summaries on these introductory pages are editorial aids. The linked accounts, the people who lived them and the original publication decisions retain their own authority.
 
+## Phase 6 permanent theme pages and search discovery
+
+Darren directed Phase 6 on December 7. The six existing Writing themes now have individual, indexable addresses at `/writing/<theme>/`. The Writing map remains the compact entry point, and existing fragment addresses remain usable. Each new page provides a direct answer, a short explanation of the relationship, the existing three-work reading map, further readings and a bridge to one other theme. Individual work pages link to these permanent theme addresses. The catalog and theme model remain the source for titles and membership. These are editorial discovery pages, not independent philosophical canon.
+
+Each theme has its own title, description, canonical URL, breadcrumbs and visible CollectionPage ItemList. The description matches the answer shown to readers; the list matches the linked public works. Static export verifies the theme pages, catalog membership, crosslinks, closing thought and sitemap inclusion. Clarify the hypothetical pension example in Staying in Sync's catalog description; do not change the authored paper. Maintain existing reader journeys, locked works, privacy boundaries, crawler settings and the closed reader-input setting.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.
