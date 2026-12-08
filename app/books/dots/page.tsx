@@ -12,14 +12,6 @@ export const metadata = pageMetadata("/books/dots/", {
   description: "Explore Darren Dang's Book 3, D.O.T.S. — Collect Dots. Connect Dots. Create Something New. A reader-first book about seeing connections across experience and disciplines and turning them into useful possibilities.",
 });
 
-const themes = [
-  ["Collect", "Notice ideas, experiences, tools, patterns, and questions before you know exactly where they will matter."],
-  ["See", "Look beneath a problem's label for the structure that is actually making it hard."],
-  ["Connect", "Search across disciplines, roles, cultures, and lived experience for places where the same structure appears."],
-  ["Create", "Combine what fits into a new possibility, then give it enough form for reality to answer back."],
-  ["Learn again", "What happens next becomes a new dot: evidence for the next round of seeing and creating."],
-];
-
 const samples = [
   {
     number: "01",
@@ -57,18 +49,17 @@ export default function DotsBook() {
       <div className="development-book-grid">
         <div className="development-cover-wrap">
           <DevelopmentBookCover src="/images/dots-cover.webp" alt="Current cover for D.O.T.S. by Darren Dang." />
-          <p className="book-caption">Selected passages are available while the print edition undergoes final review.</p>
+          
         </div>
         <div className="development-copy">
           <div className="book-status">Forthcoming · Read selected passages</div>
           <p className="dots-line">Collect Dots. Connect Dots. Create Something New.</p>
-          <p className="lead">What can I make from everything I have learned?</p>
-          <p>For anyone facing a problem that familiar approaches have not solved, this book offers a method for finding useful connections in unexpected places and testing whether they hold up.</p>
-          <p>A marketing idea once helped me solve a preschool planning problem. It was an unlikely connection, but it changed where I looked for answers. Other stories in this book began the same way.</p>
-          <p>D.O.T.S. is the name I eventually gave to a pattern I had been using for years: look past the label, find the underlying structure, search more widely than the obvious domain, transfer carefully, and make something new enough for reality to test.</p>
+          <p className="lead">A marketing idea once helped me see a preschool planning problem differently. What mattered was not where the idea came from, but whether the same kind of problem lay underneath.</p>
+          <p>This book follows that habit of looking beyond familiar fields, finding connections that genuinely fit, and testing what we make from them. It is for anyone facing a problem their usual approaches have not solved.</p>
+          <p>A good analogy is only the beginning. The connection still has to survive contact with reality.</p>
           <div className="development-actions">
-            <Link className="button button-dark" href="#inside-book-3">Look Inside Book 3</Link>
-            <Link className="text-link" href="/dots/">Explore the D.O.T.S. method →</Link>
+            <Link className="button button-dark" href="#inside-book-3">Read a sample</Link>
+            <Link className="text-link" href="/dots/">Explore the D.O.T.S. method</Link>
           </div>
         </div>
       </div>
@@ -76,8 +67,8 @@ export default function DotsBook() {
       <section className="book-samples" id="inside-book-3" aria-labelledby="inside-book-3-title">
         <div className="book-samples-intro">
           <div className="eyebrow bronze">Inside Book 3</div>
-          <h2 id="inside-book-3-title">Three stories from the book</h2>
-          <p className="lead">The book moves from discovering a useful connection outside the obvious field, to searching more deliberately, and then to letting evidence decide whether the possibility deserves to survive.</p>
+          <h2 id="inside-book-3-title">Read from the book</h2>
+          <p className="lead">Three selected passages on finding a connection, looking beyond your field and testing an idea.</p>
         </div>
         <div className="sample-path">
           {samples.map((sample) => (
@@ -91,41 +82,10 @@ export default function DotsBook() {
             </article>
           ))}
         </div>
-        <p className="sample-note">These are intentionally selective chapter glimpses. The fuller cases and final sequencing remain in the book.</p>
+        <p className="sample-note">These are selected passages, not complete chapters.</p>
       </section>
 
-      <section className="development-question">
-        <div className="eyebrow bronze">Why this book exists</div>
-        <h2>Learning becomes more powerful when we can do something new with it.</h2>
-        <p className="lead">The goal is not to collect clever analogies. It is to become better at seeing connections that matter—and disciplined enough to know when a connection does not transfer.</p>
-        <p>A familiar problem label can quietly limit where we look for answers. D.O.T.S. helps widen the search before narrowing toward a choice.</p>
-        <blockquote className="trilogy-map-quote">D.O.T.S. finds possibility. CREATE earns a possibility.</blockquote>
-      </section>
-
-      <section className="development-themes">
-        <div className="eyebrow bronze">The journey</div>
-        <h2>Collect. See. Connect. Create. Learn again.</h2>
-        <div className="theme-grid theme-grid-five">
-          {themes.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
-        </div>
-      </section>
-
-      <section className="development-principles">
-        <div className="eyebrow bronze">The method underneath</div>
-        <h2>Deconstruct → Observe → Transfer → Synthesize</h2>
-        <p className="lead">The technical method is available for readers who want it. But the human move comes first: describe the problem better, look somewhere new, notice what genuinely transfers, and let judgment decide what is worth making real.</p>
-        <div className="principle-grid">
-          <article><blockquote>The label narrows where you look. The structure expands where you can look.</blockquote><p>D.O.T.S. expands the search space before narrowing toward a solution.</p></article>
-          <article><blockquote>Human judgment asks whether it is worth doing.</blockquote><p>A possibility can work technically and still fail the larger test of purpose, consequence, responsibility, or care.</p></article>
-        </div>
-      </section>
-
-      <section className="development-question">
-        <div className="eyebrow bronze">The handoff</div>
-        <h2>The point is not that you learn Darren&apos;s connections. It is that you begin seeing your own.</h2>
-        <p className="lead">The late movement of the book shifts from explanation toward ownership. The reader becomes the one who notices the dots, widens the search, tests the transfer, and decides what deserves to be created.</p>
-        
-      </section>
+      <blockquote className="trilogy-map-quote">D.O.T.S. finds possibility. CREATE earns a possibility.</blockquote>
 
       <MusicCompanion
         eyebrow="Listen · Hear the pattern"
@@ -150,7 +110,7 @@ export default function DotsBook() {
 
       <aside className="development-status-note">
         <strong>Publication status</strong>
-        <p>The print proof is awaiting review. A publication date has not been announced.</p>
+        <p>Forthcoming. A publication date has not been announced.</p>
       </aside>
     </InteriorPage>
   );

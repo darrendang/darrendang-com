@@ -179,26 +179,12 @@ export default function Book() {
 
         <div className="development-copy book-detail-copy">
           <p className="lead"><em>A Life in Lessons</em></p>
-          <p>For parents, mentors and anyone wondering what to leave behind beyond material things, these short chapters offer stories to think with rather than instructions to follow.</p>
-          <p>No one can leave the next generation an answer for every situation. The next best thing is to leave behind some of the thinking that helped us find our way.</p>
-
+          <p>I wrote this book for my children, so they would have something of the conversations we might otherwise never get to have. It tells the stories of family, work, failure, education and the people who helped me find my way.</p>
+          <p>Across twenty-nine short chapters, I share what I learned from those experiences, including things I hope the next generation will question.</p>
           <blockquote className="book-quote">The road we walk today becomes the path for those who follow.</blockquote>
-
-          <h2>Six stages</h2>
-          <p className="progression"><strong>INHERIT → BECOME → CONNECT → LEAD → LIVE → PASS FORWARD</strong></p>
-          <p>Across twenty-nine short chapters, the book explores inheritance, identity, education, failure, curiosity, systems, leadership, family, money, purpose, and legacy.</p>
-
-          <div className="book-buy-entry">
-            <p>Choose your language and an available format below.</p>
-            <Link className="button button-dark" href="#buy">Choose your edition →</Link>
-          </div>
-
-          <h2>Beyond the book</h2>
-          <p>What we inherit is not a script. It is a starting map—routes others traveled, hazards they discovered, landmarks worth remembering, and questions they could not answer for us. The next generation still has to decide where to go.</p>
-          <p>You can read this book on its own. If a story raises a question you want to explore further, the other books, letters and essays offer different places to continue.</p>
-          <div className="book-detail-actions">
-            <Link className="button button-light" href="#inside-the-book">Read Inside the Book</Link>
-            <Link className="text-link" href="/books/">Explore the wider body of work →</Link>
+          <div className="development-actions">
+            <Link className="button button-dark" href="#buy">Choose your edition</Link>
+            <Link className="text-link" href="#inside-the-book">Read a sample</Link>
           </div>
         </div>
       </div>
@@ -208,8 +194,8 @@ export default function Book() {
       <section className="book-samples" id="inside-the-book" aria-labelledby="inside-the-book-title">
         <div className="book-samples-intro">
           <div className="eyebrow bronze">Inside the Book</div>
-          <h2 id="inside-the-book-title">Three glimpses into the journey.</h2>
-          <p className="lead">Read the beginning, a complete chapter from the middle, and a selected passage near the end. Together they show why the book exists, how the ideas work in practice, and what I hope remains after the last page.</p>
+          <h2 id="inside-the-book-title">Read from the book</h2>
+          <p className="lead">The complete prologue, a chapter about integrity, and a passage addressed to the next generation.</p>
         </div>
 
         <div className="sample-path">
@@ -224,7 +210,7 @@ export default function Book() {
             </article>
           ))}
         </div>
-        <p className="sample-note">The final handoff remains in the book. These selections are meant to open the door, not replace the journey.</p>
+        <p className="sample-note">The final handoff remains in the book.</p>
       </section>
 
       <MusicCompanion

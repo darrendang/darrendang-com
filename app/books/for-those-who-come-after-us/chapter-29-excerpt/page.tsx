@@ -13,6 +13,7 @@ export default function Chapter29ExcerptPage() {
       title="What I Hope You Keep. What I Hope You Change."
       dek="A selected excerpt from Chapter 29 of For Those Who Come After Us — A Life in Lessons."
       ending="This excerpt stops before the chapter’s final handoff and the Epilogue. I want the last turn of the journey to remain with the book."
+      sourceNote="This excerpt stops before the chapter’s final handoff and the Epilogue. I want the last turn of the journey to remain with the book."
     >
       <p>When my mother died in 2004, I tried to summarize what my parents had given me in five words.</p>
       <p className="excerpt-beat">Devotion—Lễ.</p>

@@ -22,12 +22,6 @@ const parts = [
   ["VI", "WISDOM FLOWS BOTH WAYS", "What happens when what we teach comes back changed?"],
 ];
 
-const trilogy = [
-  ["01", "ACROSS TIME", "Learn from what came before.", "For Those Who Come After Us", "What can I learn from what was lived before me?"],
-  ["02", "ACROSS SOURCE", "Expand who and what can teach you.", "Wisdom Has No Rank", "Who or what might teach me if I stop pre-ranking the teacher?"],
-  ["03", "ACROSS DOMAIN", "Widen where you look.", "D.O.T.S.", "What becomes possible when I search beyond the familiar domain?"],
-];
-
 const samples = [
   {
     number: "01",
@@ -69,14 +63,12 @@ export default function WisdomHasNoRank() {
         <div className="development-copy">
           <div className="book-status">Hardcover and paperback available · Kindle ordering information below</div>
           <p className="book-hook">Who or what might I still learn from?</p>
-          <p className="lead">Experience matters. So do expertise and responsibility. But none gives us a monopoly on wisdom.</p>
-          <p>For parents, mentors and leaders, this book asks how to stay teachable when others look to you for answers. No prior reading is necessary.</p>
-          <p><em>Wisdom Has No Rank</em> begins where <em>For Those Who Come After Us</em> leaves off. Book 1 asks what we can learn from the lives that came before us. Book 2 asks a wider question: what happens when we stop pre-ranking the source of learning before we have examined what it can teach?</p>
-          <p>The book begins with familiar reversals—children teaching parents, teams teaching leaders, protégés becoming trusted advisers—but the deeper idea is broader. Wisdom can arrive through relationships, cultures, ordinary experiences, mistakes, unfamiliar practices, and other sources that do not announce themselves as teachers.</p>
+          <p className="lead">When my daughter corrected a story I was telling about our family dinners, I had a choice. I could keep the version that made me look better, or I could listen.</p>
+          <p>This book is about those moments. Children teach parents. People we once mentored help us see our own limitations. Another culture or language gives us a way to understand something we had missed.</p>
+          <p>Experience and responsibility still matter. So does the willingness to learn from people we might otherwise overlook.</p>
           <div className="development-actions">
-            <Link className="button button-dark" href="#buy">Choose your edition →</Link>
-            <Link className="text-link" href="#inside-book-2">Read Inside Book 2 →</Link>
-            <Link className="text-link" href="/ideas/wisdom-has-no-rank/">Explore the core idea →</Link>
+            <Link className="button button-dark" href="#buy">Choose your edition</Link>
+            <Link className="text-link" href="#inside-book-2">Read a sample</Link>
           </div>
         </div>
       </div>
@@ -86,8 +78,8 @@ export default function WisdomHasNoRank() {
       <section className="book-samples" id="inside-book-2" aria-labelledby="inside-book-2-title">
         <div className="book-samples-intro">
           <div className="eyebrow bronze">Inside Book 2</div>
-          <h2 id="inside-book-2-title">Three glimpses at the changing direction of learning.</h2>
-          <p className="lead">These selections widen the source of learning: a correction from someone close, a reversal between teacher and learner, and a word from another language that carried an idea English could not fully hold.</p>
+          <h2 id="inside-book-2-title">Read from the book</h2>
+          <p className="lead">Three selected passages about family, mentoring and language.</p>
         </div>
         <div className="sample-path">
           {samples.map((sample) => (
@@ -101,32 +93,11 @@ export default function WisdomHasNoRank() {
             </article>
           ))}
         </div>
-        <p className="sample-note">These are intentionally selective passages. The fuller stories, relationships, and emotional turns remain in the book.</p>
+        <p className="sample-note">These are selected passages, not complete chapters.</p>
       </section>
 
-      <section className="development-themes book2-trilogy-section">
-        <div className="eyebrow bronze">The hinge in the trilogy</div>
-        <h2>Book 1 widens time. Book 2 widens the teacher. Book 3 widens the search.</h2>
-        <p className="lead">The first book looks back at the people who shaped me. In this one, I look at the people I might once have overlooked. D.O.T.S. takes that curiosity into other fields.</p>
-        <blockquote className="trilogy-map-quote">Wisdom itself may arrive unranked.</blockquote>
-        <div className="book2-trilogy-flow" aria-label="Three-book progression across time, source, and domain">
-          {trilogy.map(([number, movement, action, title, question]) => (
-            <article key={number} className={number === "02" ? "current" : ""}>
-              <span>{number}</span>
-              <small>{movement}</small>
-              <strong>{action}</strong>
-              <h3>{title}</h3>
-              <p>{question}</p>
-            </article>
-          ))}
-        </div>
-        <p className="map-not-script">Openness expands the pool. Discernment decides what is actually wise.</p>
-      </section>
-
-      <section className="development-themes">
-        <div className="eyebrow bronze">Inside the structure</div>
-        <h2>Six movements from seeing yourself more clearly to letting wisdom flow both ways.</h2>
-        <p className="lead">The six parts move from understanding ourselves to learning how others can change us.</p>
+      <details className="development-themes" data-book-optional="">
+        <summary>Explore the six parts of the book</summary>
         <div className="book2-part-grid">
           {parts.map(([number, title, question]) => (
             <article key={number}>
@@ -136,27 +107,7 @@ export default function WisdomHasNoRank() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="development-principles">
-        <div className="eyebrow bronze">Ideas emerging from the book</div>
-        <h2>Teachability is not the absence of judgment. It is keeping judgment open long enough to be tested.</h2>
-        <div className="principle-grid">
-          <article><blockquote>Wisdom has no rank.</blockquote><p>Do not let age, title, familiarity, status, culture, or category decide in advance whether a source is worth examining.</p></article>
-          <article><blockquote>The personal story is the doorway. The human pattern is the destination.</blockquote><p>A story becomes transferable when a reader can remove Darren from it and still recognize something true in their own life.</p></article>
-          <article><blockquote>Your default is not universal.</blockquote><p>Different relationships, cultures, and everyday practices can reveal assumptions that remain invisible from inside a single frame.</p></article>
-          <article><blockquote>Experience is context, not a script.</blockquote><p>What worked before can orient the next decision without predetermining it.</p></article>
-        </div>
-      </section>
-
-      <section className="development-question book2-next-question">
-        <div className="eyebrow bronze">The bridge to Book 3</div>
-        <h2>Once we widen who or what can teach us, the next question is where else we should look.</h2>
-        <p className="lead">Book 2 expands possible teachers. Book 3 expands the search space itself.</p>
-        <blockquote className="trilogy-map-quote">The map had become a script without my noticing.</blockquote>
-        <p>The handoff is intentionally unfinished. Experience can provide landmarks without owning the next person&apos;s route. Book 3 takes that same discipline beyond family and asks what, exactly, should transfer when we borrow from another experience or domain.</p>
-        
-      </section>
+      </details>
 
       <MusicCompanion
         eyebrow="Listen · The idea in music"

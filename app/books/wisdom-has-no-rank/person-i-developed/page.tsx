@@ -11,7 +11,7 @@ export default function PersonIDevelopedPage() {
     <BookExcerptPage path="/books/wisdom-has-no-rank/person-i-developed/"
       eyebrow="Inside Book 2 · Middle"
       title="The Person I Developed Developed Me"
-      dek="A selected passage from Chapter 13 of Wisdom Has No Rank."
+      dek="A selected passage from Chapter 13 of Wisdom Has No Rank, about learning from a former colleague Darren had mentored."
       ending="Book 2 keeps returning to this reversal: the relationship may begin with one person teaching, but wisdom does not have to keep moving in only one direction."
       bookHref="/books/wisdom-has-no-rank/"
       bookLabel="Wisdom Has No Rank"
