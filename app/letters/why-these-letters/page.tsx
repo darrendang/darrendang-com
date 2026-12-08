@@ -54,7 +54,7 @@ export default function WhyTheseLettersPage() {
               <p>— Darren</p>
             </article>
 
-            <RelatedReading works={[
+            <RelatedReading sourcePath="/letters/why-these-letters/" works={[
               { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
               { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
               { title: "The Way", href: "/the-way/" },

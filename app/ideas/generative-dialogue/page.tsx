@@ -162,7 +162,7 @@ export default function GenerativeDialoguePage() {
           <blockquote className="book-quote generative-dialogue-quote">Question deeply. Challenge respectfully. Preserve provenance. Keep human judgment intact. Pass forward what survives the dialogue.</blockquote>
           <p>Generative Dialogue is useful when it increases clarity without pretending certainty, expands perspective without erasing authorship, and creates something that can withstand another round of questioning.</p>
         </section>
-        <RelatedReading works={[
+        <RelatedReading sourcePath="/ideas/generative-dialogue/" works={[
           { href: "/dots/", title: "D.O.T.S.", copy: "Collect dots, observe patterns, transfer principles across contexts, and synthesize something useful." },
           { href: "/the-way/", title: "The Way", copy: "The larger philosophy that asks what is worth learning, adapting, living, and passing forward." },
           { href: "/ideas/living-legacy/", title: "Living Legacy", copy: "Preserve what is learned without freezing it into a script for the next generation." },

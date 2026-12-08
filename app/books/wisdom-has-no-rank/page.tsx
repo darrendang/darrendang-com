@@ -173,7 +173,7 @@ export default function WisdomHasNoRank() {
         note="The song interprets the book’s ideas; the book remains the fuller source for the stories, distinctions, and argument."
       />
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/books/wisdom-has-no-rank/" works={[
         { title: "Wisdom Has No Rank (the idea)", href: "/ideas/wisdom-has-no-rank/" },
         { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
         { title: "D.O.T.S.", href: "/books/dots/" },

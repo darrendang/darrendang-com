@@ -142,7 +142,7 @@ export default function DotsBook() {
         note="The song intentionally compresses and interprets the method. For the canonical D.O.T.S. and CREATE definitions, use the book and method pages."
       />
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/books/dots/" works={[
         { title: "The D.O.T.S. method", href: "/dots/" },
         { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
         { title: "The Making of The Way", href: "/books/the-making-of-the-way/" },

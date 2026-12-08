@@ -248,7 +248,7 @@ export default function Book() {
         note="The songs are companion interpretations, not substitutes for the book. Nothing plays automatically."
       />
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/books/for-those-who-come-after-us/" works={[
         { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
         { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
         { title: "The D.O.T.S. method", href: "/dots/" },

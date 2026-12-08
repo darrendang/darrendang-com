@@ -16,7 +16,7 @@ The consolidation direction is to make the site feel like a conversation with Da
 
 ## Connected Reading
 
-Use the single shared closing invitation labeled Connected Reading. Give one work and a sentence explaining its actual relationship. Additional useful references may appear in one collapsed More related reading disclosure, not another grid or mandatory lesson. Keep a complete authored work complete; the reading invitation belongs outside its text. Preserve existing approved conclusions and do not append a moral to a letter. The old Connected Dots component and repeated For Your Way instruction are retired. The reader can continue or stop without losing anything.
+Use the single shared closing invitation labeled Connected Reading. Give one work and a sentence explaining its actual relationship. Additional useful references may appear in one collapsed More related reading disclosure, not another grid or mandatory lesson. Do not repeat the current work, the primary destination or another optional link in that disclosure. Keep a complete authored work complete; the reading invitation belongs outside its text. Preserve existing approved conclusions and do not append a moral to a letter. The old Connected Dots component and repeated For Your Way instruction are retired. The reader can continue or stop without losing anything.
 
 ## Visual editorial language
 

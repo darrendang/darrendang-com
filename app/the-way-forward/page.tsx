@@ -89,7 +89,7 @@ export default function TheWayForwardPage() {
         <p><em>The Way Forward</em> is forthcoming. The selected prologue introduces the work in progress. A publication date has not been announced.</p>
       </aside>
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/the-way-forward/" works={[
         { title: "Explore the books", href: "/books/" },
         { title: "The Way", href: "/the-way/" },
       ]} />

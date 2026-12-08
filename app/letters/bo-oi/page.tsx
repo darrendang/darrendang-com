@@ -605,7 +605,7 @@ export default function BoOiPage() {
         </p>
       </section>
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/letters/bo-oi/" works={[
         { title: "Mẹ Ơi", href: "/letters/me-oi/" },
         { title: "Bố Mẹ", href: "/letters/bo-me/" },
         { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },

@@ -25,7 +25,7 @@ export default function CriticalThinkingIsKing() {
   </header>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
   <footer className={styles.footer}><p>This essay presents the author&apos;s personal perspective. The staffing example is hypothetical.</p>
-    <RelatedReading works={[
+    <RelatedReading sourcePath="/papers/critical-thinking-is-king/" works={[
       { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },
       { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
       { title: "Staying in Sync", href: "/papers/staying-in-sync/" },

@@ -333,3 +333,23 @@ for (const { url } of manifest.pages) {
   const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   assert(!/\bid="(?:connected-dots-title|for-your-way-title)"|>Follow this dot\s*→|an artifact inside a wider graph/i.test(main), 'Retired recommendation/instruction block: ' + path);
 }
+
+// Optional references should neither compete with nor repeat the one primary suggestion.
+for (const { url } of manifest.pages) {
+  const path = new URL(url).pathname;
+  const html = (await readFile('out' + path + 'index.html', 'utf8'))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const primary = [...html.matchAll(/<a\b[^>]*\bdata-next-title[^>]*>/g)];
+  const further = [...html.matchAll(/<details\b[^>]*\bdata-further-reading[^>]*>([\s\S]*?)<\/details>/g)];
+  assert(further.length <= 1, 'One optional further-reading disclosure: ' + path);
+  if (primary.length) {
+    assert.equal(primary.length, 1, 'Exactly one statically rendered primary invitation: ' + path);
+    const primaryHref = attribute(primary[0][0], 'href');
+    for (const [, body] of further) {
+      const links = [...body.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, 'href'));
+      assert(!links.includes(primaryHref), 'Do not repeat the primary connection: ' + path);
+      assert(!links.includes(path), 'Do not recommend the current page: ' + path);
+      assert.equal(new Set(links).size, links.length, 'Unique optional references: ' + path);
+    }
+  }
+}
