@@ -176,10 +176,11 @@ try {
   for (const slug of ["leadership", "personal-discovery"]) {
     await record("Guided reading: " + slug, async () => {
       await open(page, "/reading-paths/" + slug + "/");
-      const stops = page.locator("main ol a");
+      const stops = page.locator('main ol[aria-label="Suggested reading order"] a');
       const expected = await stops.evaluateAll(links => links.map(a => a.getAttribute("href")));
       expected.push(await page.locator('nav[aria-label="Continue reading"] a').first().getAttribute("href"));
-      assert(expected.length > 2, "Guide contains multiple stops");
+      assert(expected.length === 4, "Three reading stops and one final destination");
+      assert(expected.slice(0, -1).every(href => href?.endsWith("?path=" + slug)), "Each selected stop belongs to the chosen guide");
       await stops.first().click();
       await page.waitForURL(base + expected[0], { waitUntil: "domcontentloaded" });
       for (let i=0; i<expected.length-1; i++) {
@@ -217,9 +218,10 @@ try {
   for (const slug of ["leadership","personal-discovery"]) {
     await record("Guided reading without JavaScript: " + slug, async () => {
       await open(staticPage, "/reading-paths/" + slug + "/");
-      const stops = staticPage.locator("main ol a");
+      const stops = staticPage.locator('main ol[aria-label="Suggested reading order"] a');
       const expected = await stops.evaluateAll(links => links.map(a => a.getAttribute("href")));
       expected.push(await staticPage.locator('nav[aria-label="Continue reading"] a').first().getAttribute("href"));
+      assert(expected.length === 4 && expected.slice(0,-1).every(href => href?.endsWith("?path=" + slug)), "No-script guide contains the three intended works");
       await stops.first().click();
       await staticPage.waitForURL(base + expected[0]);
       for (let i=0;i<expected.length-1;i++) {
