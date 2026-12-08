@@ -166,3 +166,13 @@
 .recent h3 a { text-decoration: underline; text-decoration-color: var(--bronze); text-underline-offset: .18em; }
 .recent li p { margin: 0; font-size: .97rem; line-height: 1.45; }
 @media (max-width: 850px) { .recent ul { grid-template-columns: 1fr; } }
+
+/* Direct entry to publications and recent work before the optional maps. */
+.frame > .collections { margin: 0 0 1.5rem; padding-top: 0; }
+.shortcuts { margin-bottom: 1.2rem; }
+.recent { margin-top: 0; margin-bottom: clamp(2rem,4vw,3.5rem); }
+@media (max-width: 700px) {
+  .frame :global(.breadcrumbs) { margin-bottom: 1rem; }
+  .frame > .collections { gap: .25rem 1rem; }
+  .recent li { padding-block: .65rem; }
+}

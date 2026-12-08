@@ -34,6 +34,7 @@ export function SiteFooter() {
               <Link href="/books/">Books</Link>
               <Link href="/letters/">Letters</Link>
               <Link href="/papers/">Papers</Link>
+              <Link href="/the-way/music/">Music</Link>
             </nav>
             <nav className={styles.footerGroup} aria-label="About and contact">
               <h2>About</h2>

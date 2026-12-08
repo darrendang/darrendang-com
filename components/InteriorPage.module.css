@@ -31,3 +31,12 @@
 .body { padding-block: clamp(28px, 3.5vw, 48px) clamp(54px, 7vw, 100px); }
 .body > :first-child { margin-top: 0; }
 .body > :last-child { margin-bottom: 0; }
+
+/* Narrow-screen reading: reach the work sooner without changing its body type. */
+@media (max-width: 600px) {
+  .intro { padding-block: 16px 22px; }
+  .intro :global(.breadcrumbs) { margin-bottom: 12px; }
+  .eyebrow { margin-bottom: 8px; font-size: 13px; }
+  .intro h1 { font-size: clamp(2.1rem, 7.8vw, 2.85rem); line-height: 1.06; }
+  .body { padding-block: 22px 48px; }
+}

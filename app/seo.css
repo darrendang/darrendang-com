@@ -4,3 +4,9 @@
 .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
 .breadcrumbs a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .breadcrumbs-paper { color: #4F5963; }
+
+@media (max-width: 600px) {
+  .breadcrumbs { font-size: 13px; line-height: 1.4; }
+  .breadcrumbs ol { gap: 3px 7px; }
+  .breadcrumbs li + li::before { margin-right: 7px; }
+}

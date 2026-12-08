@@ -39,3 +39,14 @@ No numerical category scores are assigned at this stage. The standard requires r
 - Read the full authored and editorial surfaces separately where needed. Review external retail, professional and scholarly links without treating a blocked fetch as an invalid destination or a valid URL format as proof of availability.
 - After merge, compare the production deployment revision and independently inspect the served website; search-engine snapshots may lag.
 - Record any remaining source gaps, author corrections, browser/visual findings and explicit acceptance. No new canonical philosophy, unpublished work, consent, feedback intake, or independent accessibility certification is implied.
+
+## Follow-up review and selected implementation (December 8)
+
+PR 83 validation run 48147615131 passed and produced 138 initial-viewport captures for 69 public routes. The follow-up review is recorded in [PR 83 review comment](https://github.com/darrendang/darrendang-com/pull/83#issuecomment-7530561643). The previous acceptance record remains a working record. Darren agreed to implement selected 10H subparts after observing that the new site is much cleaner and more accessible.
+
+- **10H.1:** Increase all five mobile shelf thumbnails using shared CSS, preserving their exact image sources and proportions; give the home portrait a modest increase and compact narrow-screen headings, breadcrumb spacing and collection entry spacing. Preserve authored prose and desktop layout.
+- **10H.2:** Default from Bố Ơi to Mẹ Ơi and from The Way Is Not My Way to Know Where You Came From. Then Keep Going. Preserve the former cross-disciplinary connections as optional further reading. The explicitly selected leadership and personal-discovery sequences remain unchanged.
+- **10H.3:** Show the nine-letter catalog before its reading guide; render small format title indexes without requiring another disclosure. Present the two short essays before the longer paper group, move recent writing and existing format navigation ahead of thematic maps, and expose Music in the shared footer and existing format browse links. Preserve the six themes, full library search, direct routes and existing primary navigation.
+- **10H.5 (partial):** Require first-viewport image decoding before screenshot capture; add six selected section screenshots per tested width, mobile minimum cover-width checks, direct catalog, ordering, music access and default continuation regressions. The evidence is not a completed human review or a formal accessibility certification.
+
+**Not undertaken in this candidate:** 10H.4 professional appearances and retailer/publisher refresh pending source-backed verification; full post-change editorial acceptance and direct live-site verification. No new claims, media, source works, analytics, intake or architecture. No numerical category scores are promoted until the rendered candidate is reviewed.

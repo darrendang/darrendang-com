@@ -492,3 +492,16 @@ assert(privacyDiscovery.includes("Public reader submissions and feedback are cur
 // Phase 10H: repair literal Markdown emphasis without changing the authored words.
 const excerptEmphasis = await readFile("out/books/wisdom-has-no-rank/person-i-developed/index.html","utf8");
 assert(excerptEmphasis.includes("<strong>Chris showed me that my history with a person was not the same thing as that person’s ceiling.</strong>"), "Render approved excerpt emphasis as typography, not Markdown delimiters");
+
+// 10H reader-access refinement: keep the default invitations and bookmarks stable.
+for (const [from,to,optional] of [
+  ["/letters/bo-oi/","/letters/me-oi/","/papers/building-human-capacity/"],
+  ["/letters/the-way-is-not-my-way/","/letters/know-where-you-came-from-then-keep-going/","/ideas/leadership-is-not-indispensability/"],
+]) {
+  const html=await readFile("out"+from+"index.html","utf8");
+  const close=html.match(/<aside\\b[^>]*\\bdata-writing-close[^>]*>([\\s\\S]*?)<\\/aside>/)?.[1]??"";
+  const primary=close.match(/<a\\b[^>]*\\bdata-next-title[^>]*>/)?.[0]??"";
+  assert.equal(attribute(primary,"href"),to,"Natural family continuation: "+from);
+  const related=html.match(/<details\\b[^>]*\\bdata-further-reading[^>]*>([\\s\\S]*?)<\\/details>/)?.[1]??"";
+  assert(related.includes('href="'+optional+'"'),"Keep the original cross-domain connection optional: "+from);
+}

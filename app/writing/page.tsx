@@ -50,6 +50,24 @@ export default function WritingPage() {
             <ReadingFragmentLink href="#recent-writing">Recent writing <span aria-hidden="true">↓</span></ReadingFragmentLink>
             <ReadingFragmentLink href="#catalog">Search all writing <span aria-hidden="true">↓</span></ReadingFragmentLink>
           </nav>
+            <nav className={styles.collections} aria-label="Browse by format">
+              <span>Browse by format</span>
+              <Link href="/books/">Books</Link>
+              <Link href="/letters/">Letters</Link>
+              <Link href="/papers/">Papers</Link>
+              <Link href="/ideas/">Ideas</Link>
+              <Link href="/the-way/music/">Music</Link>
+            </nav>
+          <section className={styles.recent} aria-labelledby="recent-writing">
+            <h2 id="recent-writing" tabIndex={-1}>Recent writing</h2>
+            <ul role="list">
+              {recent.map(work => <li key={work.href}>
+                <WorkIcon href={work.href} />
+                <div>{work.publishedOn && <time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time>}{work.readingMinutes && <span> · About {work.readingMinutes} min read</span>}<h3><Link href={work.href}>{work.title}</Link></h3><p>{work.summary}</p></div>
+              </li>)}
+            </ul>
+          </section>
+
           <div className={styles.explorer} data-theme-explorer="">
             <style>{`${chosenEntries.join(", ")} { --choice-edge: var(--bronze); --choice-fill: var(--ivory); }`}</style>
             <nav aria-label="Writing themes" className={styles.themeNav}>
@@ -97,26 +115,10 @@ export default function WritingPage() {
             </div>
           </div>
 
-          <section className={styles.recent} aria-labelledby="recent-writing">
-            <h2 id="recent-writing" tabIndex={-1}>Recent writing</h2>
-            <ul role="list">
-              {recent.map(work => <li key={work.href}>
-                <WorkIcon href={work.href} />
-                <div>{work.publishedOn && <time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time>}{work.readingMinutes && <span> · About {work.readingMinutes} min read</span>}<h3><Link href={work.href}>{work.title}</Link></h3><p>{work.summary}</p></div>
-              </li>)}
-            </ul>
-          </section>
-
           <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading" tabIndex={-1}>
             <h2 id="catalog-heading">Find a particular work</h2>
             <WritingIndex works={catalog} compact />
-            <nav className={styles.collections} aria-label="Reading guides by collection">
-              <span>Browse by format</span>
-              <Link href="/books/">Books</Link>
-              <Link href="/letters/">Letters</Link>
-              <Link href="/papers/">Papers</Link>
-              <Link href="/ideas/">Ideas</Link>
-            </nav>
+
           </section>
           <aside className={styles.endnote} aria-label="How the writing fits together">
             <p>From a letter to a child to a paper on leadership, the question is what we can pass on that helps someone else find their own way.</p>

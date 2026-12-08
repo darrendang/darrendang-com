@@ -7,16 +7,16 @@ const connections: Record<string, { to: string; connection: string }> = {
     connection: "Darren keeps the letters he wrote in grief, then asks his children which of his beliefs their own lives might give them reason to change.",
   },
   "/letters/the-way-is-not-my-way/": {
-    to: "/ideas/leadership-is-not-indispensability/",
-    connection: "Who gets to decide when a father says “if,” or when a team faces a hard choice while its leader is away?",
+    to: "/letters/know-where-you-came-from-then-keep-going/",
+    connection: "Another letter returns to what my parents taught me and what my children may choose to carry forward or change.",
   },
   "/letters/why-these-letters/": {
     to: "/books/wisdom-has-no-rank/prologue-excerpt/",
     connection: "Madison’s account of the dinner rule shows what can happen when a father invites his children to question the story he remembers.",
   },
   "/letters/bo-oi/": {
-    to: "/papers/building-human-capacity/",
-    connection: "A father copying textbooks at night and a principal making time to tutor a fourth grader show what one adult can put within a child’s reach.",
+    to: "/letters/me-oi/",
+    connection: "After returning to the promise I made to my father, I return to the memories of my mother and the words she left with me.",
   },
   "/letters/me-oi/": {
     to: "/books/wisdom-has-no-rank/the-word-english-could-not-hold/",
