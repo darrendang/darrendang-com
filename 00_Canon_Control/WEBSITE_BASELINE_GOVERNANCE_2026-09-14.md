@@ -1,5 +1,7 @@
 # DarrenDang.com Website Baseline Governance
 
+**December 8 stabilization.** The [adopted stable editorial baseline](WEBSITE_READER_DISCOVERY_2026-12-07.md#adopted-stable-editorial-baseline--december-8-2026) now governs the current reader experience. The material-redesign approval guardrail below remains in force; older layout prescriptions remain historical.
+
 **Historical layout and navigation.** The [December 7 reader-discovery decision](WEBSITE_READER_DISCOVERY_2026-12-07.md) supersedes the sequence and navigation below. The structural approval guardrail continues to apply.
 
 Date: 2026-09-14

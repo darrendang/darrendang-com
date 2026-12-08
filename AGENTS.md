@@ -94,7 +94,7 @@ A newer website file is not automatically a newer source fact. A private canonic
 
 ## Reader-discovery baseline
 
-Follow [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md). Introduce Darren and offer leadership/business and personal-discovery reading paths, a browsable book shelf and a searchable writing library. Public reader feedback and submissions may be enabled only on Darren's explicit instruction. The structural approval guardrail still applies to future material redesigns.
+Follow [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md). Introduce Darren and offer leadership/business and personal-discovery reading paths, a browsable book shelf and a searchable writing library. Public reader feedback and submissions may be enabled only on Darren's explicit instruction. The structural approval guardrail still applies to future material redesigns. Darren adopted the [December 8 stable editorial baseline](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md#adopted-stable-editorial-baseline--december-8-2026) after Phase 10. Default to content stewardship and maintenance, preserve reader choice, and do not reopen the design without explicit approval.
 
 ## Public/private firewall
 
