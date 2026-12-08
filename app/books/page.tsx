@@ -33,7 +33,7 @@ export default function Books() {
               <li key={book.href} className={styles.book}>
                 <p className={styles.position}>Book {index + 1}</p>
                 <div className={styles.cover}>
-                  <Image src={book.cover} width={book.width} height={book.height} alt={book.alt} sizes="(max-width: 540px) 20vw, 132px" />
+                  <Image src={book.cover} width={book.width} height={book.height} alt={book.alt} unoptimized data-shelf-cover="" />
                 </div>
                 <div className={styles.details}>
                   <h3><Link href={book.href}>{book.title}</Link></h3>
