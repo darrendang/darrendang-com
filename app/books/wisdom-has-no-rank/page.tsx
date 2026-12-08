@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
-import Image from "next/image";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import { BookPurchase } from "@/components/BookPurchase";
@@ -64,7 +64,7 @@ export default function WisdomHasNoRank() {
       <WorkStructuredData kind="Book" name="Wisdom Has No Rank" path="/books/wisdom-has-no-rank/" description={metadata.description} image="/images/wisdom-has-no-rank-cover.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
-          <Image src="/images/wisdom-has-no-rank-cover.webp" width={480} height={720} alt="Current cover for Wisdom Has No Rank by Darren Dang." className="development-cover" sizes="(max-width: 900px) 76vw, 34vw" priority />
+          <DevelopmentBookCover src="/images/wisdom-has-no-rank-cover.webp" alt="Current cover for Wisdom Has No Rank by Darren Dang." />
         </div>
         <div className="development-copy">
           <div className="book-status">Hardcover and paperback on Amazon · Kindle orders open (release December 9, 2026)</div>

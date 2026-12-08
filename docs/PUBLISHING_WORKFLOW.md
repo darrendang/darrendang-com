@@ -40,7 +40,7 @@ npm run build
 npm run export:check
 ```
 
-The export gate checks public metadata, sitemap, catalog/theme membership, related-reading links, local destinations, HTML bookmarks and media. The contrast and protected-asset checks are separate. Review the page visually at narrow mobile and desktop widths, expand disclosures, navigate by keyboard, and inspect the page with JavaScript disabled. A static check is not a substitute for browser testing, source review or publication approval.
+The export gate checks public metadata, sitemap, catalog/theme membership, related-reading links, local destinations, HTML bookmarks and media. The contrast and protected-asset checks are separate. Review the page visually at narrow mobile and desktop widths, expand disclosures, navigate by keyboard, and inspect the page with JavaScript disabled. A static check is not a substitute for browser testing, source review or publication approval. The validation workflow runs `scripts/check-reader-browser.mjs` using isolated, pinned Playwright tooling to exercise the public export. Keep the single connected-reading invitation and optional theme links; do not optimize for compulsive continuation.
 
 ## 4. Publish deliberately
 

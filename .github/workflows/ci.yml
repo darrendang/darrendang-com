@@ -68,3 +68,13 @@ jobs:
           npm run export:check
           test -f out/audio/for-those-who-come-after-us.mp3
           test -f out/docs/From_AI_Experiments_to_Institutional_Capability_Darren_Dang.pdf
+
+      - name: Install isolated browser QA tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/darrendang-browser" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/darrendang-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Browser reader-experience regression checks
+        env:
+          QA_PLAYWRIGHT_MODULE: ${{ runner.temp }}/darrendang-browser/node_modules/playwright
+        run: node scripts/check-reader-browser.mjs
