@@ -19,6 +19,15 @@ export default function Speaking() {
 
       <section className={styles.section}>
         <h2>Selected talks and interviews</h2>
+        <h3>AI and the Future Evolution of Public Pensions Over the Next Few Years</h3>
+        <p>December 3, 2026 · CALAPRS Advanced Course in Retirement Plan Administration, San Jose. The published program lists this session on how AI, data, automation and cybersecurity may change public pension operations.</p>
+        <p><a className="text-link" href="https://members.calaprs.org/eventcalendar/Details/advanced-course-in-retirement-plan-administration-2026-1593578?sourceTypeId=Website">Course information</a></p>
+        <h3>Upskilling Staff through AI Tools</h3>
+        <p>September 24, 2026 · NCPERS Public Pension HR Summit, Phoenix. I spoke about helping employees use AI in their everyday work while retaining judgment and responsibility for the result.</p>
+        <p><a className="text-link" href="https://www.ncpers.org/2026-public-pension-hr-summit">Summit recap and program</a> · <Link className="text-link" href="/papers/building-human-capacity/">Read about building human capacity</Link></p>
+        <h3>AI for Pension Trustees</h3>
+        <p>September 2, 2026 · CalSTRS Board education. Steve Delaney and I discussed practical AI use, better questions and responsible oversight.</p>
+        <p><a className="text-link" href="https://www.calstrs.com/files/ff4a69492/TRB%2B2026-09%2BItem%2B11.00.pdf#page=2">CalSTRS public board report</a></p>
         <h3>From Experimentation to Enterprise: Building an AI Strategy for Public Pension Systems</h3>
         <p>July 30, 2026 · NCPERS webinar with OCERS CEO Steve Delaney. We discussed how pension systems can choose AI use cases, govern their adoption, prepare staff and protect public trust.</p>
         <p><a className="text-link" href="https://www.ncpers.org/events/from-experimentation-to-enterprise-building-an-ai-strategy-for-public-pension-systems">Event information</a></p>

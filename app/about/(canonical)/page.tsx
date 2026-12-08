@@ -41,6 +41,7 @@ export default function About() {
         <h2 id="professional-background">My work in public service</h2>
         <p>My education took me from engineering at Caltech and MIT to business at UCLA Anderson and executive education at Wharton. Over 25 years of leadership have brought technology, finance and governance together in my work.</p>
         <p>Before OCERS, I served as Deputy Court Executive Officer and Acting Chief Data Officer at Orange County Superior Court. My work there included data infrastructure, operational reporting and AI-assisted services. At OCERS my responsibilities include technology strategy, pension administration modernization, automation, analytics and cybersecurity.</p>
+        <p>At the Court, we brought information from separate case management systems into a shared view. During the pandemic, that helped us see which cases needed attention and what staff and resources were available to serve the public. I describe that experience in a <a className="text-link" href="https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/">2024 conversation about court modernization</a>.</p>
         <nav className={styles.links} aria-label="Professional background and work">
           <a className="text-link" href="https://www.ocers.org/post/darren-dang">Official OCERS biography</a>
           <Link className="text-link" href="/papers/">Read my papers</Link>
