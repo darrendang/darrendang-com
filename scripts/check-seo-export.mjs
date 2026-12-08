@@ -390,6 +390,10 @@ const languageNav = musicMain.match(/<nav\b[^>]*class="music-language-strip"[^>]
 assert.deepEqual([...languageNav.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), songs.map(tag => "#" + attribute(tag, "id")), "Every original song is reachable by language");
 assert.equal([...musicMain.matchAll(/<section\b[^>]*class="section music-movement"[^>]*>/g)].length, 4, "Retain the four approved musical movements");
 assert.equal([...musicMain.matchAll(/<audio\b[^>]*>/g)].length, 13, "Retain origin, eleven cultural songs and Nathan's song");
+const familyLinks = musicMain.match(/<nav\b[^>]*class="music-family-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+assert.deepEqual([...familyLinks.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), [
+  "/letters/bo-oi/#songs-for-bo", "/letters/me-oi/#songs-for-me", "/letters/the-way-was-us/", "#nathans-song", "/letters/the-watch-goes-on/"
+], "Connect the personal music to its approved letters without duplicating players");
 for (const tag of [...musicMain.matchAll(/<details\b[^>]*\bdata-music-context[^>]*>/g)].map(x => x[0])) assert(!/\sopen(?:\s|=|>)/.test(tag), "Background reading stays optional");
 const recording = await readFile("out/audio/Song-The-Way-You-See-Nathan.mp3");
 assert.equal(createHash("sha256").update(recording).digest("hex"), "7a53324183a6b5e42df7d5950f47ec980bbe85b0aecc6ccd8a2ba52944ae625d", "Publish only the exact selected Nathan recording.");
