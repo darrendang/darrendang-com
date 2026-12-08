@@ -18,7 +18,6 @@ export default function NorthStarIdeaPage() {
   "The same distinction applies at work. In public service, for instance, a new technology or a more efficient process is worthwhile insofar as it helps us serve people better. If the approach stops serving that purpose, we should be willing to reconsider it.",
   "A North Star can guide difficult tradeoffs without prescribing every step. It should be specific enough to make a difference to our choices and open enough for evidence to change our route. My own guiding purpose is to leave those who come after a stronger starting point and the freedom to go farther."
 ]}
-    quote="Change the route without losing the reason for the journey."
     example={{"title":"Read The Way Is Not My Way","href":"/letters/the-way-is-not-my-way/"}}
     connections={[
   {

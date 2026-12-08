@@ -505,3 +505,9 @@ for (const [from,to,optional] of [
   const related=html.match(/<details\b[^>]*\bdata-further-reading[^>]*>([\s\S]*?)<\/details>/)?.[1]??"";
   assert(related.includes('href="'+optional+'"'),"Keep the original cross-domain connection optional: "+from);
 }
+
+// 10H.4: source-backed public professional history, without implying sponsorship.
+const speakingRefresh = await readFile("out/speaking/index.html", "utf8");
+for (const text of ["December 3, 2026", "September 24, 2026", "September 2, 2026", "https://www.ncpers.org/2026-public-pension-hr-summit", "https://www.calstrs.com/files/ff4a69492/TRB%2B2026-09%2BItem%2B11.00.pdf", "The published program lists this session", "do not necessarily represent OCERS"]) assert(speakingRefresh.includes(text), "Preserve evidence-qualified speaking history: " + text);
+const aboutRefresh = await readFile("out/about/index.html", "utf8");
+assert(aboutRefresh.includes("2024 conversation about court modernization") && aboutRefresh.includes("Official OCERS biography"), "Keep the concrete professional example connected to public evidence");
