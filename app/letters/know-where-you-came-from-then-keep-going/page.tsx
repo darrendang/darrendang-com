@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 
 export const metadata: Metadata = pageMetadata("/letters/know-where-you-came-from-then-keep-going/", {
@@ -88,11 +88,11 @@ export default function Letter002() {
           <p>{"Know where you came from. Then keep going."}</p>
           <p>{"— Darren"}</p>
       </article>
-      <nav className="actions" aria-label="Continue reading" style={{ marginTop: "3rem" }}>
-        <Link className="button button-dark" href="/letters/">All Letters</Link>
-        <Link className="text-link" href="/letters/the-way-is-not-my-way/">Read Letter 001 →</Link>
-        <Link className="text-link" href="/books/wisdom-has-no-rank/">Discover Wisdom Has No Rank →</Link>
-      </nav>
+      <RelatedReading sourcePath="/letters/know-where-you-came-from-then-keep-going/" works={[
+        { title: "All letters", href: "/letters/" },
+        { title: "The Way Is Not My Way", href: "/letters/the-way-is-not-my-way/" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+      ]} />
     </InteriorPage>
   );
 }

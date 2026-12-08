@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "./page.module.css";
 
@@ -135,11 +135,11 @@ export default function ToNathanPage() {
         </details>
       </section>
 
-      <nav className={styles.links} aria-label="Continue exploring">
-        <Link className="text-link" href="/letters/">More Letters</Link>
-        <Link className="text-link" href="/the-way/music/#nathans-song">The Way in Music</Link>
-        <Link className="text-link" href="/books/wisdom-has-no-rank/">Wisdom Has No Rank</Link>
-      </nav>
+      <RelatedReading sourcePath="/letters/to-nathan-the-way-you-see/" works={[
+        { title: "More letters", href: "/letters/" },
+        { title: "The Way in Music", href: "/the-way/music/#nathans-song" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+      ]} />
     </InteriorPage>
   );
 }

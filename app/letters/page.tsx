@@ -16,11 +16,11 @@ export default function LettersPage() {
       path={path}
       title={title}
       description={description}
-      introduction="Some of these letters were written to my parents after they died. Others are for my children. I have returned to them over the years and found things I did not understand when I first put them on paper."
+      introduction="Some of these letters were written to my parents after they died. Others are for the people I love. I have returned to them over the years and found things I did not understand when I first put them on paper."
       format="Letter"
       takeaway="The stories a family passes down can help each generation decide what to keep and what to change."
       themeHref="/writing/#family-and-legacy"
-      themeLabel="Follow the family and legacy map"
+      themeLabel="More on family and legacy"
     >
       <CollectionGuide
         id="reading-guide"
@@ -28,9 +28,10 @@ export default function LettersPage() {
         steps={letterGuide}
       />
       <p className={styles.companion}>
-        The individual letters to Darren’s parents carry these memories into music. Hear the{" "}
-        <a href="/letters/bo-oi/#songs-for-bo">songs for his father</a> and the{" "}
-        <a href="/letters/me-oi/#songs-for-me">songs for his mother</a> in Vietnamese and English.
+        Some letters have music of their own. Listen to the{" "}
+        <a href="/letters/bo-oi/#songs-for-bo">songs for my father</a>, the{" "}
+        <a href="/letters/me-oi/#songs-for-me">songs for my mother</a>, or explore{" "}
+        <a href="/the-way/music/#nathans-song">The Way You See</a>.
       </p>
     </WritingCollection>
   );

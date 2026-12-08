@@ -47,18 +47,18 @@ export default function TheWayMusicPage() {
                 philosophy in its own language, imagery, rhythm, and sound?
               </p>
               <div className="music-journey-actions">
-                <a className="button button-gold" href="#journey">Begin the journey</a>
+                <a className="button button-gold" href="#journey">Browse songs by language</a>
                 <Link className="text-link light" href="/the-way/">Return to The Way</Link>
                 <a className="text-link light" href="#nathans-song">A song for Nathan</a>
               </div>
             </div>
-            <aside className="music-journey-manifesto" aria-label="Creative principle">
-              <span>Governing creative principle</span>
+            <details className="music-journey-manifesto" data-music-context="">
+              <summary>About these songs</summary>
               <strong>Modern first.</strong>
               <strong>Culturally unmistakable.</strong>
               <strong>Philosophically The Way.</strong>
               <p>Not translations. Original expressions of the same constitutional inheritance.</p>
-            </aside>
+            </details>
           </div>
         </section>
 
@@ -93,6 +93,8 @@ export default function TheWayMusicPage() {
 
         <section className="section navy music-method">
           <div className="container">
+            <details data-music-context="">
+              <summary>How the songs came together</summary>
             <div className="section-intro compact">
               <div className="eyebrow">What stayed. What changed.</div>
               <h2 className="type-editorial">The philosophy stayed underneath. The songs became their own.</h2>
@@ -119,6 +121,7 @@ export default function TheWayMusicPage() {
                 <p>Each culture is free to surface a different part of The Way.</p>
               </article>
             </div>
+            </details>
           </div>
         </section>
 
@@ -126,16 +129,14 @@ export default function TheWayMusicPage() {
           <div className="container">
             <div className="section-intro compact">
               <div className="eyebrow bronze">The cultural journey</div>
-              <h2 className="type-editorial">Listen in order—or enter where a language speaks to you.</h2>
+              <h2 className="type-editorial">Listen wherever a language speaks to you.</h2>
               <p className="lead">
-                The sequence below follows the discovery as it unfolded. Open any song to place its
-                original lyric beside the English companion translation.
+                Each is an original song. Listen in any order, and open the lyrics when you want to read along with the original and its English companion.
               </p>
             </div>
             <nav className="music-language-strip" aria-label="Jump to a song">
-              {culturalSongs.map((song, index) => (
+              {culturalSongs.map((song) => (
                 <a key={song.id} href={`#${song.id}`}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <strong>{song.languageLabel}</strong>
                 </a>
               ))}

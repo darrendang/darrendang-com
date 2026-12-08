@@ -1,8 +1,10 @@
 import { pageMetadata } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
+import { LetterJumpLinks } from "@/components/LetterExtras";
+import { LetterContext } from "@/components/LetterExtras";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "../bo-oi/page.module.css";
 
@@ -491,6 +493,13 @@ export default function MeOiPage() {
         I wrote to Bố because twenty-five years had passed. I write to Mẹ because in my memory, the two of you have never really been separable.
       </blockquote>
 
+      <LetterJumpLinks items={[
+        { href: "#letter", label: "Read the letter" },
+        { href: "#songs-for-me", label: "Listen to the songs" },
+        { href: "#original-letter", label: "Read the 2004 letter" },
+        { href: "#song-lyrics", label: "Song lyrics" },
+      ]} />
+      <LetterContext label="From the 2004 letter to today">
       <section className={styles.timeline} aria-label="From the 2004 letter to the 2026 reflection">
         <article>
           <span>2004 · Kỷ Niệm Về Mẹ</span>
@@ -505,6 +514,7 @@ export default function MeOiPage() {
           <strong>A son returning to what his mother gave him.</strong>
         </article>
       </section>
+      </LetterContext>
 
       <figure className={styles.photoPortrait}>
         <Image
@@ -551,7 +561,7 @@ export default function MeOiPage() {
         </article>
       </section>
 
-      <article className={styles.letter}>
+      <article className={styles.letter} id="letter" tabIndex={-1}>
         <div className="eyebrow bronze">Now · 2026</div>
         <h2>Twenty-two years later</h2>
 
@@ -699,7 +709,7 @@ export default function MeOiPage() {
         </div>
       </article>
 
-      <section className={styles.archive}>
+      <section className={styles.archive} id="original-letter">
         <div className="eyebrow bronze">Then · 2004</div>
         <h2>The letter I wrote when Mẹ died</h2>
         <p className={styles.archiveIntro}>
@@ -723,7 +733,7 @@ export default function MeOiPage() {
         </details>
       </section>
 
-      <section className={styles.songSection}>
+      <section className={styles.songSection} id="song-lyrics">
         <div className="eyebrow bronze">The songs</div>
         <h2>Lyrics · Expand when you want to read along</h2>
         <p className={styles.songIntro}>
@@ -776,18 +786,19 @@ export default function MeOiPage() {
         </details>
       </section>
 
-      <section className={styles.behind}>
+      <LetterContext label="A little more about this letter">
+
         <div className="eyebrow">What remains</div>
         <h2>The five words were only the beginning.</h2>
         <p>
           The 2004 letter tried to name what Mẹ and Bố had taught me. The 2026 letter asks what those lessons became after another twenty-two years of living. The two songs approach Mẹ from different directions: one through Vietnamese memory and family inheritance, the other through the understanding that came later after I became a parent myself. The answer is not a completed scorecard. It is a family still trying to care for one another and a son still trying to understand the people who gave him his starting point.
         </p>
-        <div className={styles.links}>
-          <Link className="text-link light" href="/letters/bo-oi/">Bố Ơi →</Link>
-          <Link className="text-link light" href="/letters/bo-me/">Bố Mẹ →</Link>
-          <Link className="text-link light" href="/letters/">More Letters →</Link>
-        </div>
-      </section>
+      </LetterContext>
+      <RelatedReading sourcePath="/letters/me-oi/" works={[
+        { title: "Bố Ơi", href: "/letters/bo-oi/" },
+        { title: "Bố Mẹ", href: "/letters/bo-me/" },
+        { title: "More letters", href: "/letters/" },
+      ]} />
     </InteriorPage>
   );
 }

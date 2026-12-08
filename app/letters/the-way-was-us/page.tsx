@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { LetterContext } from "@/components/LetterExtras";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -224,12 +225,13 @@ export default function TheWayWasUsPage() {
         <p>This song is my way of saying what ordinary language sometimes cannot: thank you for being my wife, my partner, my soulmate, and my way home.</p>
       </section>
 
-      <section className={styles.behind}>
+      <LetterContext label="A little more about this song">
+
         <div className="eyebrow">Behind this song</div>
         <h2>The family came before the philosophy.</h2>
         <p>Long before I had language for The Way, much of it was already being lived—in marriage, family, learning, sacrifice, partnership, correction, and the responsibility to leave the next generation a stronger starting point without choosing their destination for them.</p>
         <p>Chrystina is not an afterthought to that story. She is integral to the life from which so much of it emerged.</p>
-      </section>
+      </LetterContext>
 
       <RelatedReading sourcePath="/letters/the-way-was-us/" works={[
         { title: "Why These Letters", href: "/letters/why-these-letters/" },

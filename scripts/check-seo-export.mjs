@@ -344,6 +344,53 @@ const music = await readFile("out/the-way/music/index.html", "utf8");
 const familySong = music.match(/<section\b[^>]*id="nathans-song"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert(familySong?.includes('src="/audio/Song-The-Way-You-See-Nathan.mp3"'), "Nathan's approved song must remain reachable in its separate family section.");
 assert(!/\bauto[Pp]lay\b/.test(familySong), "Nathan's song must never autoplay.");
+// Phase 10E: protect authored endings, media identity and reader-directed access.
+for (const [slug, tracks, lyricIds] of [
+  ["bo-oi", ["/audio/Song-bo-oi.mp3", "/audio/Song-my-father-english.mp3"], ["bo-oi-lyrics", "i-miss-you-differently-now-lyrics"]],
+  ["me-oi", ["/audio/Song-me-oi.mp3", "/audio/Song-Mom-English-sept-2026.mp3"], ["me-oi-lyrics", "mom-i-know-now-lyrics"]],
+  ["the-way-was-us", ["/audio/Song-The-Way-Was-Us-v2-pop-opera.mp3", "/audio/Song-You-Are-My-Way1.mp3"], []],
+  ["to-nathan-the-way-you-see", ["/audio/Song-The-Way-You-See-Nathan.mp3"], ["lyrics"]],
+  ["the-watch-goes-on", ["/audio/Song-The-Watch-Goes-On-RADM-Nowakowski.mp3"], []],
+]) {
+  const html = (await readFile("out/letters/" + slug + "/index.html", "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  let last = -1;
+  for (const track of tracks) {
+    const index = main.indexOf('src="' + track + '"');
+    assert(index > last, "Keep approved recordings and their order: " + slug);
+    last = index;
+    await access("out" + track);
+  }
+  assert(!/<(?:audio|video)\b[^>]*\bautoplay\b/i.test(main), "Media must be reader-initiated: " + slug);
+  for (const id of lyricIds) {
+    const detail = [...main.matchAll(/<details\b[^>]*>/g)].map(x => x[0]).find(tag => attribute(tag, "id") === id);
+    assert(detail && !/\sopen(?:\s|=|>)/.test(detail), "Keep independently expandable lyrics: " + slug + "#" + id);
+  }
+  if (slug === "bo-oi" || slug === "me-oi") {
+    const jump = main.match(/<nav\b[^>]*\bdata-letter-jumps[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    const expected = ["#letter", slug === "bo-oi" ? "#songs-for-bo" : "#songs-for-me", "#original-letter", "#song-lyrics"];
+    assert.deepEqual([...jump.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), expected, "Direct access to the full letter and its companions: " + slug);
+    assert(main.includes("Provenance note:"), "Retain the historical source qualification: " + slug);
+  }
+  if (slug === "the-way-was-us") {
+    assert(main.includes("This recording ends before the complete written outro.") && main.includes("Read the original lyrics") && main.includes("Read the pop-opera lyrics"), "Preserve both Chrystina arrangements and their independent lyrics");
+  }
+  if (slug === "the-watch-goes-on") assert(main.includes('src="/videos/The-Watch-Goes-On-RADM-Nowakowski-Web_24mb.mp4"'), "Keep the tribute video");
+}
+for (const slug of ["bo-oi", "me-oi", "bo-me", "the-way-was-us", "to-nathan-the-way-you-see", "the-watch-goes-on", "the-way-is-not-my-way", "know-where-you-came-from-then-keep-going", "why-these-letters"]) {
+  const html = await readFile("out/letters/" + slug + "/index.html", "utf8");
+  const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert(closing && !/<p\b[^>]*class="[^"]*thought[^"]*"/.test(closing), "Let the letter's ending stand: " + slug);
+}
+const musicMain = music.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+assert(!/<audio\b[^>]*\bautoplay\b/i.test(musicMain), "No music autoplay");
+const songs = [...musicMain.matchAll(/<article\b[^>]*class="culture-song"[^>]*>/g)].map(x => x[0]);
+assert.equal(songs.length, 11, "Preserve the eleven original cultural expressions");
+const languageNav = musicMain.match(/<nav\b[^>]*class="music-language-strip"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+assert.deepEqual([...languageNav.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), songs.map(tag => "#" + attribute(tag, "id")), "Every original song is reachable by language");
+assert.equal([...musicMain.matchAll(/<section\b[^>]*class="section music-movement"[^>]*>/g)].length, 4, "Retain the four approved musical movements");
+assert.equal([...musicMain.matchAll(/<audio\b[^>]*>/g)].length, 13, "Retain origin, eleven cultural songs and Nathan's song");
+for (const tag of [...musicMain.matchAll(/<details\b[^>]*\bdata-music-context[^>]*>/g)].map(x => x[0])) assert(!/\sopen(?:\s|=|>)/.test(tag), "Background reading stays optional");
 const recording = await readFile("out/audio/Song-The-Way-You-See-Nathan.mp3");
 assert.equal(createHash("sha256").update(recording).digest("hex"), "7a53324183a6b5e42df7d5950f47ec980bbe85b0aecc6ccd8a2ba52944ae625d", "Publish only the exact selected Nathan recording.");
 const nathan = await readFile("out/letters/to-nathan-the-way-you-see/index.html", "utf8");
