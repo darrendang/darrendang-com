@@ -6,6 +6,8 @@ The homepage introduces Darren and offers two reading journeys, leadership and b
 
 ## Adding work
 
+Follow the [publishing workflow](docs/PUBLISHING_WORKFLOW.md) for source approval, catalog placement, reader connections, release checks and post-deployment verification.
+
 Add an approved public book or idea to `content/seed.ts`. Add a paper, letter or excerpt to `content/writing.ts` with its public address and a short description. Give each work a place in a reading map in `content/writing-themes.ts`. Use a short closing takeaway where the work would benefit from one. Each map references the existing catalog entry by public address. To feature a work in a reading path, reference its existing address in `content/reading-paths.ts`. See [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md) for the governing scope.
 
 The production source is `main`. GitHub Pages deployment and live readback establish what readers can see. Book status and publication permissions resolve through the applicable source project.
