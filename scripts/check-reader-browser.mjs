@@ -54,6 +54,35 @@ async function open(page, path) {
   await page.locator("h1").first().waitFor({ state: "visible" });
   await page.evaluate(async () => { await document.fonts.ready; });
 }
+async function checkShelfCovers(page) {
+  const images = page.locator("#book-journey img[data-shelf-cover]");
+  assert.equal(await images.count(), 5, "Five covers on the Books shelf");
+  const sizes = [];
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(img => img.decode());
+    const dims = await image.evaluate(img => {
+      const rect = img.getBoundingClientRect();
+      const frame = img.parentElement;
+      const style = getComputedStyle(frame);
+      return { src: img.getAttribute("src"), selected: new URL(img.currentSrc).pathname,
+        srcset: img.getAttribute("srcset"), width: rect.width, height: rect.height,
+        naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight,
+        frameWidth: frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) };
+    });
+    assert(dims.naturalWidth > 0 && dims.width > 0 && dims.height > 0, "Shelf cover loads");
+    assert.equal(dims.selected, dims.src, "Use exact fixed cover file");
+    assert(!dims.srcset, "No incorrect density descriptors for fixed cover");
+    assert(Math.abs(dims.width / dims.height - dims.naturalWidth / dims.naturalHeight) < .015,
+      "Preserve shelf cover proportions: " + dims.src);
+    assert(dims.width >= Math.min(dims.frameWidth, 112) - 2,
+      "Cover must fill its allotted width up to the desktop cap: " + JSON.stringify(dims));
+    sizes.push(dims.width);
+  }
+  assert(Math.max(...sizes) - Math.min(...sizes) <= 2,
+    "All five shelf covers have the same visual width: " + JSON.stringify(sizes));
+  console.log("Books shelf cover widths: " + JSON.stringify(sizes));
+}
 async function isolated(viewport, javaScriptEnabled) {
   const context = await browser.newContext({ viewport, javaScriptEnabled, reducedMotion: "reduce" });
   await context.route("**/*", route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
@@ -84,6 +113,7 @@ try {
           assert(await closing.locator("[data-theme-links] a").count(), "Offer a return to a theme");
           closings++;
         }
+        if (path === "/books/") await checkShelfCovers(page);
         if (coverPaths.includes(path)) {
           const image = page.locator("main img.development-cover");
           assert.equal(await image.count(), 1, "One detail-page front cover");
@@ -136,6 +166,10 @@ try {
   // With scripts enabled, exercise intentional navigation rather than an automatic feed.
   const context = await isolated({ width: 390, height: 844 }, true);
   const page = await context.newPage();
+  await record("390px Books shelf cover consistency", async () => {
+    await open(page, "/books/");
+    await checkShelfCovers(page);
+  });
   await record("Mobile keyboard menu", async () => {
     await open(page, "/");
     const menu = page.getByRole("navigation", { name: "Primary" }).locator("summary");

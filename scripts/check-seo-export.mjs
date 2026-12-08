@@ -322,6 +322,17 @@ for (const [path, src, width = 480, height = 720] of developmentCovers) {
   assert(attribute(cover, "alt"), "Cover alternative text: " + path);
   await access("out" + src);
 }
+// The collection shelf must also use the exact cover assets without a density-corrected
+// srcset of duplicate URLs. Explicit CSS sizes preserve their natural aspect ratios.
+const shelfHtml = await readFile("out/books/index.html", "utf8");
+const shelfCovers = [...shelfHtml.matchAll(/<img\b[^>]*\bdata-shelf-cover[^>]*>/g)].map(([tag]) => tag);
+assert.equal(shelfCovers.length, 5, "Keep five covers on the Books shelf");
+assert.deepEqual(shelfCovers.map(tag => attribute(tag, "src")), developmentCovers.map(([, src]) => src),
+  "Use the same approved front-cover delivery images on the shelf and detail pages");
+for (const tag of shelfCovers) {
+  assert(!/\bsrcset\s*=/i.test(tag), "Never generate duplicate responsive candidates for a fixed cover asset");
+  assert(attribute(tag, "alt"), "Keep meaningful cover alternative text");
+}
 // Keep exact public cover identity bytes across layout-only edits.
 for (const [asset, expected] of [
   ["for-those-who-come-after-us-front-book-v3.webp", "106b96a74945c729c9b5f4f94753261a6373b5e1"],
