@@ -65,6 +65,7 @@ const papers: WorkListing[] = [
   },
   {
     href: "/papers/from-ai-experiments-to-institutional-capability/",
+    readingMinutes: 9,
     title: "From AI Experiments to Institutional Capability",
     summary: "Questions for public pension boards and executive leaders deciding where AI can serve their members and earn their trust.",
     takeaway: "A pension board can judge an AI pilot by the service members receive and by who will answer for it when something goes wrong.",

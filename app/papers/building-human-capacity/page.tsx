@@ -24,10 +24,10 @@ export default function BuildingHumanCapacity(){
   <header className={styles.intro}>
    <p className={styles.subtitle}>{subtitle}</p>
    <p className={styles.byline}>Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.1 · About 33 min read</p>
-   <div className={styles.links}><a className="button button-dark" href={pdf} download>Download original PDF (v1.0)</a><Link href="/papers/">All papers</Link></div>
+   <div className={styles.links}><a className="button button-dark" href="#executive-summary">Read the executive summary</a><a href="#paper-contents">Contents</a><a href={pdf} download>Original PDF (v1.0)</a><Link href="/papers/">All papers</Link></div>
   </header>
   <p className={styles.byline}>Revised web edition (v1.1). The original PDF (v1.0) remains available for archival reference. Use the web edition for the current text.</p>
-  <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}<li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li></ul></nav>
+  <nav id="paper-contents" className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}<li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li></ul></nav>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
   <footer className={styles.footer}>
     <RelatedReading sourcePath="/papers/building-human-capacity/" works={[

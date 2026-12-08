@@ -58,9 +58,9 @@ export default function BuildingAgencyBeforeAgents() {
       <p className="agency-paper-subtitle">Why Human Judgment, Institutional Intelligence, and Responsible Governance Must Come Before Autonomous AI</p>
       <p className="agency-paper-deck">AI agents can act. The harder question is whether people and institutions are ready to govern what they do. This paper explores the conditions that make responsible delegation possible.</p>
       <div className="agency-paper-meta"><span>Darren Dang</span><span className="agency-paper-separator" aria-hidden="true">·</span><time dateTime="2026-10-14">October 14, 2026</time><span className="agency-paper-separator" aria-hidden="true">·</span><span>About 37 min read</span><span className="agency-paper-separator" aria-hidden="true">·</span><span>The Way Papers · Framework</span></div>
-      <div className="agency-paper-related"><a href="https://www.govciooutlookeurope.com/leadership-perspective/darren-dang-nid-2826.html">Gov CIO Outlook version</a><Link href="/papers/">← All papers</Link><Link href="/papers/from-ai-experiments-to-institutional-capability/">Related: From AI Experiments to Institutional Capability</Link></div>
+      <div className="agency-paper-related"><a href="#executive-summary">Read the executive summary</a><a href="#paper-contents">Contents</a><a href="https://www.govciooutlookeurope.com/leadership-perspective/darren-dang-nid-2826.html">Gov CIO Outlook version</a><Link href="/papers/">All papers</Link></div>
     </section>
-    <nav className="agency-paper-toc" aria-label="White paper table of contents">
+    <nav id="paper-contents" className="agency-paper-toc" aria-label="White paper table of contents">
       <h2>In this paper</h2>
       <ol>
           <li><a href="#abstract">Abstract</a></li>
@@ -88,6 +88,7 @@ export default function BuildingAgencyBeforeAgents() {
     <RelatedReading sourcePath="/papers/building-agency-before-agents/" works={[
       { title: "Staying in Sync", href: "/papers/staying-in-sync/" },
       { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },
+      { title: "From AI Experiments to Institutional Capability", href: "/papers/from-ai-experiments-to-institutional-capability/" },
       { title: "All papers", href: "/papers/" },
       { title: "Discover The Way", href: "/the-way/" },
     ]} />
