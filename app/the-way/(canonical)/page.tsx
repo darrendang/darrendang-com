@@ -29,22 +29,22 @@ export const metadata = pageMetadata(path, {
 
 export default function TheWayPage() {
   return (
-    <InteriorPage path={path} eyebrow="The Way" title="What is The Way?">
+    <InteriorPage path={path} eyebrow="The Way" title="A thought that grew out of my life">
       <p className={styles.lead}>I began with stories I wanted my children to have. As I wrote, I could see a pattern in how I learned from my parents, my work, my mistakes, and my children themselves. I call that pattern The Way.</p>
-      <p>Each generation inherits some hard-earned wisdom. What you receive can help you find your footing. You still get to decide what fits your life, what needs to change, and what you will add for the people who follow you.</p>
+      <p>My parents gave me more than I understood when I was young. Becoming a father made me appreciate that in a different way. I hope my children can draw on what I learned without feeling they have to make the same choices I did.</p>
       <PracticeMap path={path} question="What happens to a lesson as it passes through a family?" examples={[
         { href: "/letters/me-oi/", label: "From a mother to a son", connection: "After his mother died, Darren wrote down five Vietnamese words. Raising children of his own changed what he heard in them." },
         { href: "/books/wisdom-has-no-rank/prologue-excerpt/", label: "From a daughter to a father", connection: "Darren remembered honoring the family rule about phones at dinner. His daughter remembered him picking his phone back up." },
         { href: "/letters/know-where-you-came-from-then-keep-going/", label: "To the next generation", connection: "Rereading the letters he wrote in grief, Darren kept his younger self’s words and left his children room to decide what to carry forward." },
       ]} />
-      <section className={styles.section}>
-        <h2>Start with a question of your own</h2>
+      <details className={styles.more}>
+        <summary>Other ways to explore these ideas</summary>
         <ul className={styles.index}>
           {guides.map(({ href, title, question }) => (
             <li key={href}><h3><Link href={href}>{title}</Link></h3><p>{question}</p></li>
           ))}
         </ul>
-      </section>
+      </details>
       <details className={styles.more}>
         <summary>The learning cycle and the sources behind The Way</summary>
         <p>The learning cycle describes how an experience can become something another person can use.</p>

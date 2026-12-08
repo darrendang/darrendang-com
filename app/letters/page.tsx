@@ -16,7 +16,7 @@ export default function LettersPage() {
       path={path}
       title={title}
       description={description}
-      introduction="Darren writes as a son remembering his parents and as a father whose children have choices of their own."
+      introduction="Some of these letters were written to my parents after they died. Others are for my children. I have returned to them over the years and found things I did not understand when I first put them on paper."
       format="Letter"
       takeaway="The stories a family passes down can help each generation decide what to keep and what to change."
       themeHref="/writing/#family-and-legacy"
@@ -24,7 +24,7 @@ export default function LettersPage() {
     >
       <CollectionGuide
         id="reading-guide"
-        question="What changes when the child who received the advice becomes the parent giving it?"
+        question="Three letters across two generations"
         steps={letterGuide}
       />
       <p className={styles.companion}>

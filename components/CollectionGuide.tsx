@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteUrl } from "@/lib/seo";
 import styles from "./CollectionGuide.module.css";
 import { WorkIcon } from "./EditorialIcon";
+import { publicationDateLabel, writingWorks } from "@/content/writing";
 
 type WorkLink = { href: string; title: string };
 export type CollectionStep = WorkLink & { label: string; connection: string };
@@ -20,15 +21,17 @@ export function CollectionGuide({ id, question, introduction, steps }: GuideProp
       <h2>{question}</h2>
       {introduction && <p className={styles.intro}>{introduction}</p>}
       <ol className={styles.steps} data-layout={steps.length <= 3 ? "short" : "long"} role="list">
-        {steps.map(({ href, title, label, connection }) => (
-          <li key={href}>
+        {steps.map(({ href, title, label, connection }) => {
+          const work = writingWorks.find(item => item.href === href);
+          return <li key={href}>
             <div className={styles.stop}>
               <div className={styles.labelRow}><WorkIcon href={href} /><span className={styles.label}>{label}</span></div>
               <h3><Link href={href}>{title}</Link></h3>
+              {work?.readingMinutes && <div className={styles.readingMeta}>{work.publishedOn && <><time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time> · </>}About {work.readingMinutes} min read</div>}
             </div>
             <p>{connection}</p>
-          </li>
-        ))}
+          </li>;
+        })}
       </ol>
     </section>
   );

@@ -64,7 +64,7 @@ export default function DotsBook() {
           <p className="dots-line">Collect Dots. Connect Dots. Create Something New.</p>
           <p className="lead">What can I make from everything I have learned?</p>
           <p>For anyone facing a problem that familiar approaches have not solved, this book offers a method for finding useful connections in unexpected places and testing whether they hold up.</p>
-          <p>Book 1 begins with what life and the people before us can leave behind. Book 2 widens the circle of teachers. Book 3 asks what happens when we connect all of those dots—along with ideas from other disciplines, roles, cultures, and problems—and try to create something useful from them.</p>
+          <p>A marketing idea once helped me solve a preschool planning problem. It was an unlikely connection, but it changed where I looked for answers. Other stories in this book began the same way.</p>
           <p>D.O.T.S. is the name I eventually gave to a pattern I had been using for years: look past the label, find the underlying structure, search more widely than the obvious domain, transfer carefully, and make something new enough for reality to test.</p>
           <div className="development-actions">
             <Link className="button button-dark" href="#inside-book-3">Look Inside Book 3</Link>
@@ -76,7 +76,7 @@ export default function DotsBook() {
       <section className="book-samples" id="inside-book-3" aria-labelledby="inside-book-3-title">
         <div className="book-samples-intro">
           <div className="eyebrow bronze">Inside Book 3</div>
-          <h2 id="inside-book-3-title">Three glimpses at how a connection earns the right to travel.</h2>
+          <h2 id="inside-book-3-title">Three stories from the book</h2>
           <p className="lead">The book moves from discovering a useful connection outside the obvious field, to searching more deliberately, and then to letting evidence decide whether the possibility deserves to survive.</p>
         </div>
         <div className="sample-path">

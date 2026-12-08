@@ -95,3 +95,5 @@
 /* Meaningful, text-redundant visual cues; the timeline remains the reading order. */
 .labelRow { display: flex; align-items: center; gap: .55rem; }
 .labelRow svg { flex: none; color: var(--navy); }
+
+.readingMeta { margin-top: .4rem; color: var(--muted); font: 400 .9rem/1.4 var(--font-structural-family); }

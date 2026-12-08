@@ -25,7 +25,7 @@ export default function Books() {
 
       <section id="book-journey" aria-labelledby="shelf-heading" data-collection-guide="">
         <h2 className={styles.heading} id="shelf-heading">Which question would you start with?</h2>
-        <p className={styles.invitation}>Follow the books in order, or open the one that speaks to a choice in front of you.</p>
+        <p className={styles.invitation}>The books stand on their own. Start with whichever interests you.</p>
         <ol className={styles.shelf} role="list">
           {books.map((book, index) => {
             const offer = offers.get(book.href);

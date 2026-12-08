@@ -107,7 +107,7 @@ export default function WisdomHasNoRank() {
       <section className="development-themes book2-trilogy-section">
         <div className="eyebrow bronze">The hinge in the trilogy</div>
         <h2>Book 1 widens time. Book 2 widens the teacher. Book 3 widens the search.</h2>
-        <p className="lead">The trilogy progressively dismantles boundaries around where useful learning is allowed to come from. Book 2 is the hinge: inherited experience becomes more useful when we remain open to correction from sources we might otherwise dismiss too quickly.</p>
+        <p className="lead">The first book looks back at the people who shaped me. In this one, I look at the people I might once have overlooked. D.O.T.S. takes that curiosity into other fields.</p>
         <blockquote className="trilogy-map-quote">Wisdom itself may arrive unranked.</blockquote>
         <div className="book2-trilogy-flow" aria-label="Three-book progression across time, source, and domain">
           {trilogy.map(([number, movement, action, title, question]) => (
