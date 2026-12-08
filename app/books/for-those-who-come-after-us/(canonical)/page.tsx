@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import { ConnectedDots } from "@/components/ConnectedDots";
@@ -168,28 +168,10 @@ Then go a little farther than me.`;
 
 export default function Book() {
   return (
-    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us">
-      <div className="book-detail-grid">
-        <div>
-          <div className="book-covers" aria-label="Front and back covers of For Those Who Come After Us">
-            <Image
-              src="/images/for-those-who-come-after-us-front-book-v3.webp"
-              width={360}
-              height={576}
-              alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang."
-              className="book-page-cover"
-              sizes="(max-width: 900px) 47vw, 24vw"
-              priority
-            />
-            <Image
-              src="/images/for-those-who-come-after-us-back.webp"
-              width={300}
-              height={450}
-              alt="Back cover of For Those Who Come After Us: A Life in Lessons."
-              className="book-page-cover book-page-back"
-              sizes="(max-width: 900px) 42vw, 21vw"
-            />
-          </div>
+    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us" wide>
+      <div className="development-book-grid">
+        <div className="development-cover-wrap">
+          <DevelopmentBookCover src="/images/for-those-who-come-after-us-front-book-v3.webp" alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang." width={360} height={576} />
           <p className="book-caption">Published cover artwork for <em>For Those Who Come After Us — A Life in Lessons</em>.</p>
         </div>
 

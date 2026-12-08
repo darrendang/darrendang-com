@@ -256,25 +256,43 @@ for (const file of exportFiles) {
   }
 }
 assert(responsive > 0, "Responsive photo candidates must be exported.");
-// Books 3–5 use a shared cover layout. The image files are the governed
+// All five book detail pages use a shared cover layout. The image files are the governed
 // display assets; do not give one book a fixed thumbnail or a misleading srcset.
 const developmentCovers = [
+  ["/books/for-those-who-come-after-us/", "/images/for-those-who-come-after-us-front-book-v3.webp", 360, 576],
+  ["/books/wisdom-has-no-rank/", "/images/wisdom-has-no-rank-cover.webp"],
   ["/books/dots/", "/images/dots-cover.webp"],
   ["/books/the-making-of-the-way/", "/images/the-making-of-the-way-display.webp"],
   ["/the-way-forward/", "/images/the-way-forward-display.webp"],
 ];
-for (const [path, src] of developmentCovers) {
+for (const [path, src, width = 480, height = 720] of developmentCovers) {
   const html = await readFile("out" + path + "index.html", "utf8");
   const covers = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag)
     .filter(tag => attribute(tag, "class").split(/\s+/).includes("development-cover"));
   assert.equal(covers.length, 1, "One full-size hero cover: " + path);
   const [cover] = covers;
   assert.equal(attribute(cover, "src"), src, "Keep the approved display asset: " + path);
-  assert.equal(attribute(cover, "width"), "480", "Common cover geometry: " + path);
-  assert.equal(attribute(cover, "height"), "720", "Common cover geometry: " + path);
+  assert.equal(attribute(cover, "width"), String(width), "Approved cover geometry: " + path);
+  assert.equal(attribute(cover, "height"), String(height), "Approved cover geometry: " + path);
   assert(!attribute(cover, "srcSet"), "No duplicate-width srcset for an unchanged cover: " + path);
   assert(attribute(cover, "alt"), "Cover alternative text: " + path);
   await access("out" + src);
+}
+const book1Html = await readFile("out/books/for-those-who-come-after-us/index.html", "utf8");
+assert(![...book1Html.matchAll(/<img\b[^>]*>/g)].some(([tag]) =>
+  attribute(tag, "src") === "/images/for-those-who-come-after-us-back.webp"),
+  "Book 1 detail page displays only the approved front cover.");
+// Match the actual locked Git blob identities. Do not re-encode or recrop covers.
+for (const [asset, expected] of [
+  ["for-those-who-come-after-us-front-book-v3.webp", "106b96a74945c729c9b5f4f94753261a6373b5e1"],
+  ["wisdom-has-no-rank-cover.webp", "fa7916061ccc9bf470fa57f866e0fa5ae757194c"],
+  ["dots-cover.webp", "22b9efc6d29fd1e19f6e319aea08589e515a0124"],
+  ["the-making-of-the-way-cover.webp", "dbd11e61c516e3b73340eddf4e3fc7b82f9365f4"],
+  ["the-way-forward.webp", "d9bbb7da7321ea576d7c9b584fa2454bc4e247fa"],
+]) {
+  const bytes = await readFile("out/images/" + asset);
+  const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+  assert.equal(actual, expected, "Preserve exact locked public cover: " + asset);
 }
 const coverLayout = await readFile("app/trilogy.css", "utf8");
 assert(/\.development-cover\{[^}]*width:min\(100%,466px\);height:auto/.test(coverLayout),
