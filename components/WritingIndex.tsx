@@ -80,16 +80,20 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
   else if (!selectedFormat || (compact && !hasFilters)) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
   const remaining = matches.slice(visibleCount);
 
-  const results = compact && !hasFilters ? (
-    <details className={styles.more}>
-      <summary>Browse all {matches.length} {format ? `${format.toLowerCase()}s` : "works"} by title</summary>
-      <ul className={styles.titleIndex}>
+  const smallCollection = compact && Boolean(format) && works.length <= visibleCount;
+  const titles = (
+    <ul className={styles.titleIndex}>
         {matches.map((work) => (
           <li key={work.href}><Link href={work.href}>{work.title}</Link>{!format && <> <span>{work.format}</span></>}{work.publishedOn && <> <span><time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time></span></>}{work.readingMinutes && <> <span> · About {work.readingMinutes} min</span></>}</li>
         ))}
       </ul>
+  );
+  const results = compact && !hasFilters ? (smallCollection ? titles : (
+    <details className={styles.more}>
+      <summary>Browse all {matches.length} {format ? `${format.toLowerCase()}s` : "works"} by title</summary>
+      {titles}
     </details>
-  ) : (
+  )) : (
     <>
       <div className={styles.resultsBar}>
         <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? "work" : "works"}</span>
@@ -133,7 +137,7 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
         </label>
       </form>
       {newest && <p className={styles.itemLabel}>Works with known publication dates appear first. Undated works remain available below.</p>}
-      <noscript><p>{compact ? "Open the title index below and use your browser’s Find command to search it." : "Use your browser’s Find command to search these titles."}</p></noscript>
+      <noscript><p>{compact && !smallCollection ? "Open the title index below and use your browser’s Find command to search it." : "Use your browser’s Find command to search these titles."}</p></noscript>
       {results}
     </>
   );

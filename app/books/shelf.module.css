@@ -96,3 +96,13 @@ p.invitation { margin: .55rem 0 1.65rem; color: var(--muted); }
   .cover { height: 12.7rem; margin-bottom: .9rem; }
   .cover img { max-width: 7rem; }
 }
+
+@media (max-width: 640px) {
+  .introduction { margin-bottom: 1.5rem; }
+  .introduction p { font-size: 1.1rem; margin-block: 0 .65rem; }
+  p.invitation { margin-bottom: 1.25rem; }
+  .book { grid-template-columns: clamp(5.5rem, 24vw, 7.3rem) minmax(0, 1fr); column-gap: .8rem; padding-bottom: 1.65rem; }
+  .cover { padding: .25rem; }
+  .details h3 { font-size: clamp(1.3rem, 4.9vw, 1.65rem); }
+  .details .question { font-size: 1rem; }
+}

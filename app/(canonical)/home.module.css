@@ -138,7 +138,7 @@
 }
 @media (max-width: 640px) {
   .intro, .inner, .selections { width: calc(100% - 40px); }
-  .intro { grid-template-columns: minmax(0, 1fr) 88px; gap: 0 12px; padding-block: 29px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 104px; gap: 0 12px; padding-block: 29px; }
   .eyeline { font-size: .65rem; letter-spacing: .08em; }
   .eyeline::before { display: none; }
   .intro h1 { font-size: clamp(2.45rem, 8.4vw, 3.35rem); line-height: 1; margin: 9px 0 0; }
@@ -161,7 +161,7 @@
   .bookPick img { width: 84px; }
 }
 @media (max-width: 360px) {
-  .intro { grid-template-columns: minmax(0, 1fr) 52px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 76px; }
   .portrait { grid-row: 1; aspect-ratio: 1; }
   .eyeline { align-self: center; }
   .intro h1 { grid-column: 1 / -1; }

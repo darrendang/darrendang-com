@@ -31,11 +31,10 @@ for (const required of [
   '.navy .book-quote',
   '.progression',
   '.book-movement',
-  '.map-sequence article>span',
-  '.idea-canonical-intro .book-quote',
+  '[data-idea-reading] .book-quote',
   '.development-question .book-quote',
   '.development-principles .book-quote',
-  '.idea-canonical-intro .lead',
+  '[data-idea-reading] .lead',
   '-webkit-text-fill-color:var(--muted)',
 ]) {
   if (!siteContrast.includes(required)) fail(`site contrast guard is missing: ${required}`);

@@ -38,7 +38,7 @@ export default function Home() {
           </div>
           <div className={styles.portrait}>
             <Image src="/images/darren-headshot.webp" alt="Darren Dang" width={1200} height={1800}
-              sizes="(max-width: 640px) 100px, (max-width: 1000px) 33vw, 370px" priority />
+              sizes="(max-width: 360px) 76px, (max-width: 640px) 104px, (max-width: 1000px) 33vw, 370px" priority />
           </div>
         </section>
 

@@ -32,7 +32,7 @@ export default function PersonIDevelopedPage() {
       <p>Instead of shutting down, she took on more. She became more forward-looking. She contributed more than I had expected.</p>
       <p>The promotion decision was not the lesson. I may still have made the right selection.</p>
       <p>The mistake was allowing one difficult experience to become a forecast of what she would do next.</p>
-      <p>**Chris showed me that my history with a person was not the same thing as that person’s ceiling.**</p>
+      <p><strong>Chris showed me that my history with a person was not the same thing as that person’s ceiling.</strong></p>
       <p>That changed how I saw Chris too.</p>
       <p>In some situations, he was simply better with people than I was.</p>
       <p>I had once been the person developing him.</p>

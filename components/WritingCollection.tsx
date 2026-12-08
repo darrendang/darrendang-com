@@ -26,6 +26,12 @@ export function WritingCollection({
   const works = writingWorks.filter((work) => work.format === format);
   const orderedTitles = [...works].sort((a, b) => a.title.localeCompare(b.title, "en"));
   const plural = format === "Letter" ? "letters" : "papers";
+  const catalog = (
+    <section className={collection.catalog} id="catalog" aria-labelledby="catalog-heading" tabIndex={-1}>
+            <h2 id="catalog-heading">All {plural}</h2>
+            <WritingIndex works={works} format={format} compact />
+    </section>
+  );
 
   return (
     <>
@@ -38,13 +44,12 @@ export function WritingCollection({
             <p>{introduction}</p>
           </header>
           <ReadingFragmentLink className={collection.jump} href="#catalog">
-            Find a particular {format.toLowerCase()} <span aria-hidden="true">↓</span>
+            Browse all {plural} <span aria-hidden="true">↓</span>
           </ReadingFragmentLink>
+          {format === "Letter" && catalog}
           {children}
-          <section className={collection.catalog} id="catalog" aria-labelledby="catalog-heading" tabIndex={-1}>
-            <h2 id="catalog-heading">All {plural}</h2>
-            <WritingIndex works={works} format={format} compact />
-          </section>
+          {format !== "Letter" && catalog}
+
           <CollectionTakeaway href={themeHref} linkLabel={themeLabel}>{takeaway}</CollectionTakeaway>
         </div>
         <CollectionStructuredData path={path} title={title} description={description} works={orderedTitles} />

@@ -34,3 +34,11 @@
   scroll-margin-top: 1rem;
 }
 .catalog > h2 { margin: 0 0 1rem; }
+
+/* Small collections can be browsed directly rather than behind another disclosure. */
+.jump + .catalog { margin-top: .5rem; }
+@media (max-width: 600px) {
+  .jump { margin-bottom: .8rem; }
+  .catalog { margin-block: 1.75rem; }
+  .catalog > h2 { font-size: clamp(1.75rem,6vw,2.2rem); margin-bottom: .75rem; }
+}

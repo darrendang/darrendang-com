@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, stat, mkdir, writeFile } from "node:fs/promises";
 import { createReadStream } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve, extname, sep } from "node:path";
@@ -34,6 +34,8 @@ await new Promise((done, reject) => {
 });
 const base = "http://127.0.0.1:" + server.address().port;
 const failures = [];
+const editorialDir = process.env.QA_EDITORIAL_DIR;
+const editorialRecords = [];
 const record = async (label, fn) => {
   try { await fn(); console.log("PASS " + label); }
   catch (error) { failures.push(label + ": " + error.message); console.error("FAIL " + failures.at(-1)); }
@@ -53,6 +55,60 @@ async function open(page, path) {
   assert(response?.ok(), "Page did not return HTTP 200: " + path);
   await page.locator("h1").first().waitFor({ state: "visible" });
   await page.evaluate(async () => { await document.fonts.ready; });
+}
+async function captureEditorial(page, path, viewport) {
+  if (!editorialDir) return;
+  await page.evaluate(() => window.scrollTo(0,0));
+  // Force only images in the captured viewport to decode; preserve production
+  // lazy loading. An empty image frame is not acceptable review evidence.
+  const imageEvidence = await page.evaluate(async () => {
+    const images = [...document.images].filter(img => {
+      const rect = img.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > 0 &&
+        rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+    });
+    for (const img of images) img.loading = "eager";
+    const decoded = await Promise.all(images.map(async img => {
+      try { await img.decode(); return { src: img.currentSrc, width: img.naturalWidth }; }
+      catch { return { src: img.currentSrc || img.getAttribute("src"), width: 0 }; }
+    }));
+    return decoded;
+  });
+  assert(imageEvidence.every(img => img.width > 0), "All first-viewport images must decode: " + path);
+  const file = (path === "/" ? "home" : path.replace(/^\/+|\/+$/g,"").replaceAll("/","__")) + ".jpg";
+  const relative = viewport.width + "/" + file;
+  await mkdir(resolve(editorialDir,String(viewport.width)),{recursive:true});
+  const record = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const visible = el => Boolean(el.getClientRects().length) && getComputedStyle(el).visibility !== "hidden";
+    return {
+      title: document.title,
+      h1: [...document.querySelectorAll("h1")].filter(visible).map(el=>el.innerText.trim()),
+      mainCount: document.querySelectorAll("main").length,
+      headings: [...(main?.querySelectorAll("h2,h3,h4")??[])].filter(visible).map(el=>({level:el.tagName,text:el.innerText.trim()})),
+      firstScreen: (main?.innerText??"").slice(0,650),
+      visibleMainWords: (main?.innerText??"").trim().split(/\s+/).filter(Boolean).length,
+      imagesWithoutAlt: [...(main?.querySelectorAll("img:not([alt])")??[])].map(el=>el.getAttribute("src")),
+      nextReading: main?.querySelector("[data-next-title]")?.getAttribute("href")??null,
+      publicExternalLinks: [...new Set([...(main?.querySelectorAll("a[href]")??[])].map(el=>el.getAttribute("href")).filter(href=>/^https?:\/\//i.test(href??"")&&!href.startsWith("https://darrendang.com/")))].sort()
+    };
+  });
+  await page.screenshot({path:resolve(editorialDir,relative),type:"jpeg",quality:82,animations:"disabled",timeout:30000});
+  editorialRecords.push({path,viewport:viewport.width,screenshot:relative,decodedViewportImages:imageEvidence,...record});
+}
+async function captureReviewSection(page, path, selector, name, viewport) {
+  if (!editorialDir) return;
+  await open(page,path);
+  const section = page.locator(selector);
+  assert.equal(await section.count(),1,"One review section: " + path + " " + selector);
+  await section.evaluate(async el => {
+    const images = [...el.querySelectorAll("img")].filter(img=>img.getClientRects().length);
+    for (const img of images) img.loading="eager";
+    await Promise.all(images.map(img=>img.decode()));
+  });
+  const folder=resolve(editorialDir,String(viewport.width),"sections");
+  await mkdir(folder,{recursive:true});
+  await section.screenshot({path:resolve(folder,name+".jpg"),type:"jpeg",quality:82,animations:"disabled",timeout:30000});
 }
 async function checkShelfCovers(page) {
   const images = page.locator("#book-journey img[data-shelf-cover]");
@@ -81,6 +137,9 @@ async function checkShelfCovers(page) {
   }
   assert(Math.max(...sizes) - Math.min(...sizes) <= 2,
     "All five shelf covers have the same visual width: " + JSON.stringify(sizes));
+  if (page.viewportSize().width <= 640) {
+    assert(Math.min(...sizes) >= 76, "Mobile cover artwork must be meaningfully visible: " + JSON.stringify(sizes));
+  }
   console.log("Books shelf cover widths: " + JSON.stringify(sizes));
 }
 async function isolated(viewport, javaScriptEnabled) {
@@ -104,6 +163,7 @@ try {
         }));
         assert(dimensions.width <= dimensions.viewport + 2, "Horizontal overflow: " + dimensions.width + "px for " + dimensions.viewport + "px viewport");
         layouts++;
+        await captureEditorial(page,path,viewport);
         const closing = page.locator("[data-writing-close]");
         if (await closing.count()) {
           const next = closing.locator("[data-next-title]");
@@ -160,6 +220,18 @@ try {
         "Cover widths differ: " + JSON.stringify(widths));
     });
     console.log("Static browser pass " + viewport.width + "px: " + manifest.pages.length + " pages attempted; covers " + JSON.stringify(widths));
+    if (editorialDir) {
+      for (const [path,selector,name] of [
+        ["/books/","#book-journey","books-shelf"],
+        ["/letters/","#catalog","letters-catalog"],
+        ["/papers/","#short-essays","short-essays"],
+        ["/writing/","section[aria-labelledby=recent-writing]","recent-writing"],
+        ["/the-way/music/","#journey","music-languages"],
+        ["/letters/bo-oi/","#connected-reading","father-letter-continuation"],
+      ]) {
+        await record(viewport.width+"px review section "+name,()=>captureReviewSection(page,path,selector,name,viewport));
+      }
+    }
     await context.close();
   }
 
@@ -169,6 +241,33 @@ try {
   await record("390px Books shelf cover consistency", async () => {
     await open(page, "/books/");
     await checkShelfCovers(page);
+  });
+  await record("Direct publication discovery and music access", async () => {
+    await open(page, "/letters/");
+    const titles = page.locator("#catalog ul li a");
+    assert.equal(await titles.count(),9,"All nine letters directly visible in the default catalog");
+    for (const title of await titles.all()) assert(await title.isVisible(),"Letter title must not require disclosure");
+    assert(await page.locator('#catalog').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Letters catalog before optional guide");
+    await open(page, "/papers/");
+    assert(await page.locator('#short-essays').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Short essays before longer papers");
+    await open(page, "/writing/");
+    assert(await page.locator('#recent-writing').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("themes")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Recent writing before the thematic maps");
+    assert(await page.getByRole("navigation",{name:"Browse by format",exact:true}).locator('a[href="/the-way/music/"]').isVisible(),"Direct music entry in Writing");
+    assert(await page.locator('footer nav[aria-label="Publications"] a[href="/the-way/music/"]').isVisible(),"Music available in the shared footer");
+  });
+  await record("Natural default family-letter continuation", async () => {
+    for (const [from,to,optional] of [
+      ["/letters/bo-oi/","/letters/me-oi/","/papers/building-human-capacity/"],
+      ["/letters/the-way-is-not-my-way/","/letters/know-where-you-came-from-then-keep-going/","/ideas/leadership-is-not-indispensability/"],
+    ]) {
+      await open(page,from);
+      const next = page.locator("[data-writing-close] [data-next-title]");
+      assert.equal(await next.getAttribute("href"),to,"Preserve the natural default family transition");
+      const related = page.locator("details[data-further-reading]");
+      assert(!(await related.evaluate(el=>el.open)),"Cross-domain reading is optional");
+      await related.locator("summary").click();
+      assert(await related.locator('a[href='+JSON.stringify(optional)+']').isVisible(),"Retain the former intellectual connection");
+    }
   });
   await record("Mobile keyboard menu", async () => {
     await open(page, "/");
@@ -294,8 +393,16 @@ try {
   await staticContext.close();
 } finally {
   if (browser) await browser.close();
+  if (editorialDir) {
+    await mkdir(editorialDir,{recursive:true});
+    await writeFile(resolve(editorialDir,"review-index.json"),JSON.stringify({revision:manifest.revision,publicPages:manifest.pages.length,records:editorialRecords,failures},null,2)+"\n");
+  }
   await new Promise(done => server.close(done));
 }
 console.log("Browser QA: " + layouts + " responsive page layouts, " + closings + " connected-reading checks, " + coverChecks +
   " cover checks, " + contrastChecks + " computed contrast samples; " + failures.length + " findings.");
+if (editorialDir) {
+  console.log("Editorial review evidence: "+editorialRecords.length+" initial-viewport captures and page records.");
+  assert.equal(editorialRecords.length,manifest.pages.length*viewports.length,"Every public route needs a review record at both widths");
+}
 if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }

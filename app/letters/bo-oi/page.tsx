@@ -618,6 +618,7 @@ export default function BoOiPage() {
 
       <RelatedReading sourcePath="/letters/bo-oi/" works={[
         { title: "Mẹ Ơi", href: "/letters/me-oi/" },
+        { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/", copy: "A connection to the role education and encouragement play in developing people." },
         { title: "Bố Mẹ", href: "/letters/bo-me/" },
         { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
       ]} />

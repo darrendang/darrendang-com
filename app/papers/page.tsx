@@ -23,13 +23,10 @@ export default function PapersPage() {
       themeLabel="More on leadership and people"
     >
       <nav className={styles.companion} aria-label="Choose a paper by length">
-        <a href="#reading-guide">Longer papers</a> · <a href="#short-essays">Short essays</a> · <a href="#pension-boards">For public pension boards</a>
+        <a href="#short-essays">Short essays</a> · <a href="#reading-guide">Longer papers</a> · <a href="#pension-boards">For public pension boards</a>
       </nav>
-      <CollectionGuide
-        id="reading-guide"
-        question="Five readings on leadership and AI"
-        steps={[...paperGuide, ...foundationEssays.map((essay, index) => index === 0 ? { ...essay, id: "short-essays" } : essay)]}
-      />
+      <CollectionGuide id="short-essays" question="Short essays" steps={foundationEssays} />
+      <CollectionGuide id="reading-guide" question="Longer papers on leadership and AI" steps={paperGuide} />
       <section className={styles.related} aria-labelledby="pension-boards">
         <h2 id="pension-boards">{appliedPaper.label}</h2>
         <a href={appliedPaper.href}>{appliedPaper.title}</a>

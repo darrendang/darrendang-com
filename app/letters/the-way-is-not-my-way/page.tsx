@@ -96,6 +96,7 @@ export default function Letter001() {
       </article>
       <RelatedReading sourcePath="/letters/the-way-is-not-my-way/" works={[
         { title: "All letters", href: "/letters/" },
+        { title: "Leadership Is Not Indispensability", href: "/ideas/leadership-is-not-indispensability/" },
         { title: "Your Way", href: "/your-way/" },
         { title: "Why These Letters", href: "/letters/why-these-letters/" },
       ]} />
