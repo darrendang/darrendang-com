@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { siteUrl } from "@/lib/seo";
 import { readingPaths } from "@/content/reading-paths";
 import { writingWorks } from "@/content/writing";
@@ -54,9 +53,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
     <aside id="connected-reading" tabIndex={-1} className={styles.note} aria-label="Connected Reading" data-writing-close="">
       {thought && <p className={styles.thought}>{thought}</p>}
       {choices.length ? (
-        <Suspense fallback={direct}>
-          <ReadingPathContinuation choices={choices.map(({ slug, panel }) => ({ slug, panel }))}>{direct}</ReadingPathContinuation>
-        </Suspense>
+        <ReadingPathContinuation choices={choices.map(({ slug, panel }) => ({ slug, panel }))}>{direct}</ReadingPathContinuation>
       ) : direct}
       <div className={styles.trails} data-theme-links="">
         <span>{themes.length === 1 ? "More on this subject" : "More on these subjects"}</span>

@@ -225,7 +225,9 @@ try {
       await stops.first().click();
       await staticPage.waitForURL(base + expected[0]);
       for (let i=0;i<expected.length-1;i++) {
-        assert(await staticPage.locator('[data-next-reading="work"] [data-next-title]').isVisible(), "Direct reading remains available");
+        const direct = staticPage.locator('[data-next-reading="work"] [data-next-title]');
+        assert.equal(await direct.count(), 1, "One direct reading at " + staticPage.url());
+        assert(await direct.isVisible(), "Direct reading remains available");
         const summary = staticPage.locator("[data-writing-close] noscript details summary");
         await summary.focus();
         await staticPage.keyboard.press("Enter");
