@@ -78,3 +78,13 @@ jobs:
         env:
           QA_PLAYWRIGHT_MODULE: ${{ runner.temp }}/darrendang-browser/node_modules/playwright
         run: node scripts/check-reader-browser.mjs
+
+      - name: Record the consolidation inventory from the validated export
+        run: node scripts/export-editorial-inventory.mjs "$RUNNER_TEMP/editorial-inventory.json"
+
+      - name: Preserve editorial inventory evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-inventory
+          path: ${{ runner.temp }}/editorial-inventory.json
+          retention-days: 30

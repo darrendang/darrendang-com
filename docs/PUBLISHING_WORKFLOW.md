@@ -42,7 +42,7 @@ npm run build
 npm run export:check
 ```
 
-The export gate checks public metadata, sitemap, catalog/theme membership, related-reading links, local destinations, HTML bookmarks and media. The contrast and protected-asset checks are separate. Review the page visually at narrow mobile and desktop widths, expand disclosures, navigate by keyboard, and inspect the page with JavaScript disabled. A static check is not a substitute for browser testing, source review or publication approval.
+The export gate checks public metadata, sitemap, catalog/theme membership, related-reading links, local destinations, HTML bookmarks and media. The contrast and protected-asset checks are separate. Review the page visually at narrow mobile and desktop widths, expand disclosures, navigate by keyboard, and inspect the page with JavaScript disabled. A static check is not a substitute for browser testing, source review or publication approval. The browser regression suite now runs against the static export in both validation and production, including narrow/desktop layout, cover geometry, paper-panel contrast, intentional keyboard reading paths and no-script continuation. Consult the dated Phase 10A inventory during the staged consolidation; no legacy element is removed without verifying its dependencies and protected-content requirements.
 
 ## 4. Publish deliberately
 
