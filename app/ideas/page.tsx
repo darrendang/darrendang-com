@@ -56,7 +56,7 @@ const guides = [
 export default function IdeasPage() {
   return (
     <InteriorPage path={path} eyebrow="Ideas" title={title} wide>
-      <p className={styles.introduction}>Sometimes the person who sees what you missed is your child. Sometimes it’s the colleague who has to act on a decision after you leave. Choose the question closest to one you’re facing.</p>
+      <p className={styles.introduction}>Some of these ideas began at our dinner table. Others came from work, from people I learned alongside, and from decisions that made me reconsider what I thought I knew. Here are a few ways into those stories.</p>
       <nav className={styles.jumps} aria-label="Questions to explore">
         {guides.map((guide) => <ReadingFragmentLink key={guide.id} href={`#${guide.id}`}>{guide.label}</ReadingFragmentLink>)}
       </nav>

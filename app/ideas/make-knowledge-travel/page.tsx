@@ -12,36 +12,34 @@ export default function MakeKnowledgeTravelPage() {
   return <IdeaDetailPage path="/ideas/make-knowledge-travel/"
     eyebrow="Learning & Scale"
     title="Make Knowledge Travel."
-    thesis="Knowledge compounds when it can leave the mind, meeting, team, or generation where it originated and become useful somewhere else."
+    opening="In the prologue to Wisdom Has No Rank, I describe a conversation with my daughter about our family’s no-electronics dinner rule. Her memory of how well I followed it differed from mine. The book is more useful because both accounts remain visible."
+    paragraphs={[
+  "The lesson is not simply that I should listen to my children. Keeping the circumstances and the disagreement allows another reader to understand why I reconsidered my own account. A conclusion without that context is much harder to examine.",
+  "At work, the same distinction matters when someone inherits a decision. Knowing what was decided is helpful. Knowing what evidence was available, what alternatives were considered and what remains uncertain lets the next person judge whether the decision still fits.",
+  "Not everything that deserves preservation belongs in public. Attribution, consent and confidentiality travel with the knowledge. What we pass on should help someone else think for themselves, not require them to accept our conclusions."
+]}
     quote="What we learn becomes more valuable when another person can use it, test it, improve it, and pass it forward."
-    meaningTitle="Transmission is part of the work, not an afterthought."
-    meaning={[
-      "A lesson that exists only in one person's memory disappears when that person leaves the room. A useful idea becomes more durable when its context, reasoning, examples, limits, and provenance are preserved well enough for someone else to reconstruct why it mattered.",
-      "Making knowledge travel does not mean flattening everything into a template. Different forms carry different kinds of understanding: books preserve long arcs, letters preserve living reflection, papers develop ideas, cases preserve practice, and shared wisdom keeps other people's authorship visible."
-    ]}
-    principles={[
-      { title: "Preserve context", copy: "Do not save only the answer. Preserve enough of the situation, evidence, tension, and reasoning for someone else to understand how the conclusion was earned." },
-      { title: "Keep provenance", copy: "Who said it, where it came from, what changed, and what remains uncertain are part of the knowledge—not administrative debris." },
-      { title: "Design for reuse", copy: "A useful artifact should help another person act, question, compare, teach, or adapt rather than merely admire the original insight." },
-      { title: "Invite revision", copy: "Knowledge travels farther when the receiver is allowed to test it against new evidence and improve the map rather than simply inherit doctrine." }
-    ]}
-    boundaries={[
-      { title: "Not everything should travel publicly", copy: "Privacy, consent, family boundaries, confidential work, and unpublished intellectual property still matter. Transmission requires judgment." },
-      { title: "Not compression at any cost", copy: "Over-summarizing can destroy the context that made a lesson trustworthy or transferable." },
-      { title: "Not ownership erasure", copy: "A system that makes knowledge travel should preserve attribution and the lineage of ideas rather than absorb every contribution into one voice." }
-    ]}
-    applications={[
-      { title: "Families", copy: "Preserve stories, decisions, values, mistakes, and context so the next generation begins with more than isolated anecdotes." },
-      { title: "Organizations", copy: "Turn tacit operating knowledge into durable artifacts, decisions, cases, and practices that survive turnover." },
-      { title: "Teaching and mentoring", copy: "Give learners not only conclusions but the reasoning patterns and questions that help them navigate new situations." },
-      { title: "Publishing", copy: "Use different public forms for timeless principles, living ideas, demonstrated practice, and other people's wisdom." }
-    ]}
-    primary={{ title: "Explore The Dang Genome", label: "Explore The Dang Genome", href: "/genome/", copy: "The connected knowledge architecture for preserving relationships among ideas, people, experiences, works, and evidence." }}
+    example={{"title":"Read the conversation in the Wisdom Has No Rank prologue","href":"/books/wisdom-has-no-rank/prologue-excerpt/"}}
     connections={[
-      { title: "Living Legacy", href: "/ideas/living-legacy/", copy: "The stewardship principle behind preserving wisdom without turning inheritance into a cage." },
-      { title: "Letters from Darren", href: "/letters/", copy: "A lighter-weight form for preserving reflection while the learning is still moving." },
-      { title: "Books", href: "/books/", copy: "Long-form expressions that preserve larger arcs of experience, philosophy, and method." },
-      { title: "The Way Papers", href: "/papers/", copy: "A place for living ideas to develop in public while remaining open to evidence and revision." }
-    ]}
-  />;
+  {
+    "title": "A Living Legacy of Wisdom",
+    "href": "/ideas/living-legacy/"
+  },
+  {
+    "title": "Letters from Darren",
+    "href": "/letters/"
+  },
+  {
+    "title": "Books",
+    "href": "/books/"
+  },
+  {
+    "title": "Papers",
+    "href": "/papers/"
+  },
+  {
+    "title": "The Dang Genome",
+    "href": "/genome/"
+  }
+]} />;
 }

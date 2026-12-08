@@ -257,6 +257,16 @@ for (const file of exportFiles) {
     }
   }
 }
+// Phase 10C: keep Ideas readable and grounded in an existing public work.
+for (const path of libraryLinks) {
+  if (typeof path !== "string" || !path.startsWith("/ideas/") || path === "/ideas/") continue;
+  const html = await readFile("out" + path + "index.html", "utf8");
+  const article = html.match(/<article\b[^>]*\bdata-idea-reading[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert(article, "Use the narrative Idea layout: " + path);
+  const source = article.match(/<a\b[^>]*\bdata-idea-source[^>]*>/)?.[0];
+  assert(source && libraryLinks.has(attribute(source, "href")), "Link a published catalog example: " + path);
+  assert(!/<(?:h2|div)\b[^>]*class="[^"]*(?:principle-grid|theme-grid|map-sequence)/.test(article), "Do not duplicate a framework grid in the Idea reading: " + path);
+}
 assert(responsive > 0, "Responsive photo candidates must be exported.");
 // All five book detail pages use a shared cover layout. The image files are the governed
 // display assets; do not give one book a fixed thumbnail or a misleading srcset.
