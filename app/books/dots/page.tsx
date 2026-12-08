@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
-import Image from "next/image";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import { ConnectedDots } from "@/components/ConnectedDots";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { shapeBeneathLyrics } from "@/lib/songLyrics";
@@ -56,7 +56,7 @@ export default function DotsBook() {
       <WorkStructuredData kind="Book" name="D.O.T.S." path="/books/dots/" description={metadata.description} image="/images/dots-cover.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
-          <Image src="/images/dots-cover.webp" width={480} height={720} alt="Current cover for D.O.T.S. by Darren Dang." className="development-cover" sizes="(max-width: 900px) 76vw, 34vw" priority />
+          <DevelopmentBookCover src="/images/dots-cover.webp" alt="Current cover for D.O.T.S. by Darren Dang." />
           <p className="book-caption">Physical proof review is pending. The current v6.5.5 R2 print candidate has passed local QA and KDP Previewer; explicit physical-proof acceptance and Gold Master approval remain required before a publication decision.</p>
         </div>
         <div className="development-copy">

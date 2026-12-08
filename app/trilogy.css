@@ -24,9 +24,10 @@
 .book-system-strip{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:22px 24px;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);margin-bottom:74px;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:600;color:var(--bronze)}
 .book-system-strip b{color:var(--gold);font-size:18px;font-weight:400}
 .book-movement{color:var(--gold);margin-top:10px}
-.development-book-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:86px;align-items:center;margin-bottom:105px}
+.development-book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:86px;align-items:center;margin-bottom:105px}
 .development-cover-wrap{text-align:center}
-.development-cover{display:block;width:auto;max-width:100%;height:auto;max-height:700px;margin:0 auto;box-shadow:0 28px 72px rgba(13,31,49,.24)}
+/* Display the complete 2:3 front at the same width across Books 3–5. */
+.development-cover{display:block;width:min(100%,466px);height:auto;margin:0 auto;box-shadow:0 28px 72px rgba(13,31,49,.24)}
 .book-caption{font-size:14px;color:var(--muted);margin-top:14px}
 .development-copy .book-status{margin-bottom:21px}
 .development-copy .book-hook,.development-copy .dots-line{font-family:'Cormorant Garamond',serif;font-size:35px;line-height:1.17;color:var(--ink)!important;margin:0 0 28px}
@@ -50,8 +51,8 @@
   .system-movements article:last-child{border-bottom:0}
   .book-grid-reverse{grid-template-columns:1fr}
   .book-grid-reverse>.book-cover-wrap,.book-grid-reverse>div:not(.book-cover-wrap){order:initial}
-  .development-book-grid{grid-template-columns:1fr;gap:50px}
-  .development-cover{max-height:600px}
+  .development-book-grid{grid-template-columns:minmax(0,1fr);gap:50px}
+  .development-cover{width:min(100%,400px)}
   .theme-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){

@@ -55,6 +55,10 @@ Darren directed Phase 6 on December 7. The six existing Writing themes now have 
 
 Each theme has its own title, description, canonical URL, breadcrumbs and visible CollectionPage ItemList. The description matches the answer shown to readers; the list matches the linked public works. Static export verifies the theme pages, catalog membership, crosslinks, closing thought and sitemap inclusion. Clarify the hypothetical pension example in Staying in Sync's catalog description; do not change the authored paper. Maintain existing reader journeys, locked works, privacy boundaries, crawler settings and the closed reader-input setting.
 
+## December 7 cover display consistency
+
+Darren reported that the covers on the Book 4 and Book 5 detail pages appeared much smaller than the Book 3 cover. The three detail pages now share one cover component and responsive size rule. Display the full approved front at the same width for a given viewport, preserve its 2:3 aspect ratio, and use the existing approved web delivery assets. No cover artwork, source file, book status, or purchase link changes. Export checks guard the common image geometry and eliminate duplicate-width srcsets for these fixed delivery images.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.

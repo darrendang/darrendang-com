@@ -256,6 +256,32 @@ for (const file of exportFiles) {
   }
 }
 assert(responsive > 0, "Responsive photo candidates must be exported.");
+// Books 3–5 use a shared cover layout. The image files are the governed
+// display assets; do not give one book a fixed thumbnail or a misleading srcset.
+const developmentCovers = [
+  ["/books/dots/", "/images/dots-cover.webp"],
+  ["/books/the-making-of-the-way/", "/images/the-making-of-the-way-display.webp"],
+  ["/the-way-forward/", "/images/the-way-forward-display.webp"],
+];
+for (const [path, src] of developmentCovers) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  const covers = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag)
+    .filter(tag => attribute(tag, "class").split(/\s+/).includes("development-cover"));
+  assert.equal(covers.length, 1, "One full-size hero cover: " + path);
+  const [cover] = covers;
+  assert.equal(attribute(cover, "src"), src, "Keep the approved display asset: " + path);
+  assert.equal(attribute(cover, "width"), "480", "Common cover geometry: " + path);
+  assert.equal(attribute(cover, "height"), "720", "Common cover geometry: " + path);
+  assert(!attribute(cover, "srcSet"), "No duplicate-width srcset for an unchanged cover: " + path);
+  assert(attribute(cover, "alt"), "Cover alternative text: " + path);
+  await access("out" + src);
+}
+const coverLayout = await readFile("app/trilogy.css", "utf8");
+assert(/\.development-cover\{[^}]*width:min\(100%,466px\);height:auto/.test(coverLayout),
+  "Use a common responsive desktop cover width and preserve aspect ratio.");
+assert(/\.development-cover\{width:min\(100%,400px\)\}/.test(coverLayout),
+  "Use a common responsive mobile cover width.");
+
 const music = await readFile("out/the-way/music/index.html", "utf8");
 const familySong = music.match(/<section\b[^>]*id="nathans-song"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert(familySong?.includes('src="/audio/Song-The-Way-You-See-Nathan.mp3"'), "Nathan's approved song must remain reachable in its separate family section.");
