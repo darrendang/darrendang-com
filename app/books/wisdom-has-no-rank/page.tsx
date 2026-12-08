@@ -4,7 +4,7 @@ import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import { BookPurchase } from "@/components/BookPurchase";
-import { ConnectedDots } from "@/components/ConnectedDots";
+import { RelatedReading } from "@/components/RelatedReading";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { noRankLyrics } from "@/lib/songLyrics";
 
@@ -155,11 +155,7 @@ export default function WisdomHasNoRank() {
         <p className="lead">Book 2 expands possible teachers. Book 3 expands the search space itself.</p>
         <blockquote className="trilogy-map-quote">The map had become a script without my noticing.</blockquote>
         <p>The handoff is intentionally unfinished. Experience can provide landmarks without owning the next person&apos;s route. Book 3 takes that same discipline beyond family and asks what, exactly, should transfer when we borrow from another experience or domain.</p>
-        <div className="development-actions">
-          <Link className="button button-dark" href="/books/dots/">Continue to D.O.T.S.</Link>
-          <Link className="text-link" href="/books/wisdom-has-no-rank/test-child-map/">Read the map-to-script bridge →</Link>
-          <Link className="text-link" href="/books/">Explore the wider body of work →</Link>
-        </div>
+        
       </section>
 
       <MusicCompanion
@@ -177,15 +173,12 @@ export default function WisdomHasNoRank() {
         note="The song interprets the book’s ideas; the book remains the fuller source for the stories, distinctions, and argument."
       />
 
-      <ConnectedDots
-        intro="Book 2 is where the inherited map becomes explicitly revisable. Its stories connect the trilogy, the constitutional principle of teachability, other people's wisdom, and the reader's own willingness to change."
-        question="Who or what might be teaching you something that you have already decided not to count as a teacher?"
-        connections={[
-          { label: "IDEA", title: "Wisdom Has No Rank", copy: "Explore the durable idea beneath the book, including what the principle means and what it does not mean.", href: "/ideas/wisdom-has-no-rank/" },
-          { label: "BOOK 1", title: "For Those Who Come After Us", copy: "Book 1 widens learning across time. Book 2 widens it across source and relationship.", href: "/books/for-those-who-come-after-us/" },
-          { label: "BOOK 3", title: "D.O.T.S.", copy: "Book 2 widens who or what can teach us. Book 3 widens where useful possibilities can come from.", href: "/books/dots/" },
-        ]}
-      />
+      <RelatedReading works={[
+        { title: "Wisdom Has No Rank (the idea)", href: "/ideas/wisdom-has-no-rank/" },
+        { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
+        { title: "D.O.T.S.", href: "/books/dots/" },
+        { title: "When a map becomes a script", href: "/books/wisdom-has-no-rank/test-child-map/" },
+      ]} />
 
     </InteriorPage>
   );

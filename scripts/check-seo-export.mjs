@@ -230,6 +230,8 @@ for (const file of exportFiles) {
     const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
     assert(closing, `Give readers a way back to the theme from ${path}`);
     assert(fragmentTargets.get(path).has("connected-reading"), `Expose a shareable closing on ${path}`);
+    assert(closing.includes("Connected Reading"), `Use the shared Connected Reading label on ${path}`);
+    assert.equal([...html.matchAll(/<aside\b[^>]*\bdata-writing-close[^>]*>/g)].length, 1, `One primary reading invitation on ${path}`);
     const titleLinks = [...closing.matchAll(/<a\b([^>]*\bdata-next-title[^>]*)>([^<]+)<\/a>/g)];
     assert.equal(titleLinks.length, 1, `One direct next work in static HTML: ${path}`);
     const [, titleTag, title] = titleLinks[0];
@@ -323,3 +325,11 @@ const editorialBookThreeMain = editorialBookThree.match(/<main\b[^>]*>([\s\S]*?)
 assert(!/v6\.5\.5 R2 print candidate|KDP Previewer|Gold Master approval/.test(editorialBookThreeMain), "Keep internal production terminology off Book 3");
 const editorialBookOne = await readFile("out/books/for-those-who-come-after-us/index.html", "utf8");
 assert(!/<img\b[^>]*src="[^"]*for-those-who-come-after-us-back\.webp"/.test(editorialBookOne), "Use only the front cover on Book 1");
+
+// Phase 10B: do not reintroduce the retired recommendation and lesson blocks.
+for (const { url } of manifest.pages) {
+  const path = new URL(url).pathname;
+  const html = await readFile('out' + path + 'index.html', 'utf8');
+  const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  assert(!/\bid="(?:connected-dots-title|for-your-way-title)"|>Follow this dot\s*→|an artifact inside a wider graph/i.test(main), 'Retired recommendation/instruction block: ' + path);
+}

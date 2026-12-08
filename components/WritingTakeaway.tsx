@@ -33,7 +33,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
   if (!related) throw new Error(`Add a connected reading for ${path}`);
   const { work: next, connection } = related;
   const direct = (
-    <NextReading href={next.href} title={next.title} connection={connection} label={`You might also enjoy · ${next.format}`} />
+    <NextReading href={next.href} title={next.title} connection={connection} label={`Connected Reading · ${next.format}`} />
   );
   const choices = readingPaths.flatMap((guide) => {
     const index = guide.stops.findIndex((step) => step.href === path);
@@ -45,13 +45,13 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
     return [{
       slug: guide.slug, href, title, guideTitle: guide.title,
       panel: <NextReading href={href} title={title} connection={guide.stops[index].nextConnection}
-        guide={{ href: guideHref, title: guide.title }} label={nextStop ? `Next · Stop ${index + 2} of ${guide.stops.length}` : "After the final stop"} />,
+        guide={{ href: guideHref, title: guide.title }} label={nextStop ? `Connected Reading · ${index + 2} of ${guide.stops.length}` : "Connected Reading · Beyond this path"} />,
     }];
   });
   // A letter can end where the author left it; do not add a moral to it.
   const thought = closingLine ?? (work.format === "Letter" ? undefined : work.takeaway);
   return (
-    <aside id="connected-reading" tabIndex={-1} className={styles.note} aria-label="Connections in the writing" data-writing-close="">
+    <aside id="connected-reading" tabIndex={-1} className={styles.note} aria-label="Connected Reading" data-writing-close="">
       {thought && <p className={styles.thought}>{thought}</p>}
       {choices.length ? (
         <Suspense fallback={direct}>

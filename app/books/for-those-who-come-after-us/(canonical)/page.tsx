@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
-import { ConnectedDots } from "@/components/ConnectedDots";
+import { RelatedReading } from "@/components/RelatedReading";
 import { BookPurchase } from "@/components/BookPurchase";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { takeTheBestLyrics } from "@/lib/songLyrics";
@@ -248,16 +248,11 @@ export default function Book() {
         note="The songs are companion interpretations, not substitutes for the book. Nothing plays automatically."
       />
 
-      <ConnectedDots
-        intro="Book 1 is an artifact inside a wider graph. Its questions about inheritance, legacy, learning, and handoff continue in Letters, later books, and the constitutional agency of Your Way."
-        question="What have you inherited that you want to understand well enough to keep, change, or deliberately leave behind?"
-        connections={[
-          { label: "LETTER", title: "Why These Letters", copy: "The book began a handoff that continues through shorter reflections while the thinking is still moving.", href: "/letters/why-these-letters/" },
-          { label: "IDEA", title: "Living Legacy", copy: "The deeper architecture of preserving useful learning without turning it into a cage for the future.", href: "/ideas/living-legacy/" },
-          { label: "BOOK 2", title: "Wisdom Has No Rank", copy: "Inheritance becomes stronger when the person receiving the map remains free—and willing—to revise it.", href: "/books/wisdom-has-no-rank/" },
-          { label: "METHOD", title: "D.O.T.S.", copy: "The Connect the Dots chapter points toward the cross-domain way of seeing developed more fully in Book 3.", href: "/dots/" },
-        ]}
-      />
+      <RelatedReading works={[
+        { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+        { title: "The D.O.T.S. method", href: "/dots/" },
+      ]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookStructuredData) }}

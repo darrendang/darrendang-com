@@ -364,3 +364,7 @@ These are the existing public-tree files at the baseline. This is a retention/de
 10B: migrate legacy ConnectedDots blocks, retain one clear Connected Reading invitation, consolidate optional related links and remove repeated reflection instructions. 10C: narrative-led Ideas pages. 10D: independent book presentation and protected excerpt endings. 10E: protected letters and music. 10F: credible professional papers, About and Speaking. 10G: concise discovery and utility pages with supported dates. 10H: dependency-proven legacy cleanup, visual/user review, accessibility, search and final synchronization.
 
 Do not use this inventory to justify rewriting a locked work, exposing private records, removing protected media, or claiming an unverified release or reader outcome.
+
+### Phase 10B initial subtraction
+
+The legacy ConnectedDots component is removed from the active source. Three book pages use the existing collapsed RelatedReading component instead; Book 2/3 duplicate series actions are consolidated there. Why These Letters retains its signed article and drops the separate lesson and excess navigation. Book 5's final series invitation becomes optional links. Connected Reading is the primary shared label. Deeper framework sections, excerpt-ending review, other genre refinements and dependency-proven CSS retirement remain later stages. The original inventory remains a dated baseline, not a claim that each page is already fully consolidated.

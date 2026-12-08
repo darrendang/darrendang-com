@@ -3,7 +3,7 @@ import { WorkStructuredData } from "@/components/WorkStructuredData";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
-import { ConnectedDots } from "@/components/ConnectedDots";
+import { RelatedReading } from "@/components/RelatedReading";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { shapeBeneathLyrics } from "@/lib/songLyrics";
 
@@ -124,7 +124,7 @@ export default function DotsBook() {
         <div className="eyebrow bronze">The handoff</div>
         <h2>The point is not that you learn Darren&apos;s connections. It is that you begin seeing your own.</h2>
         <p className="lead">The late movement of the book shifts from explanation toward ownership. The reader becomes the one who notices the dots, widens the search, tests the transfer, and decides what deserves to be created.</p>
-        <div className="development-actions"><Link className="button button-dark" href="/books/the-making-of-the-way/">Continue to Book 4</Link><Link className="text-link" href="/books/">Explore the five-book journey →</Link></div>
+        
       </section>
 
       <MusicCompanion
@@ -142,16 +142,11 @@ export default function DotsBook() {
         note="The song intentionally compresses and interprets the method. For the canonical D.O.T.S. and CREATE definitions, use the book and method pages."
       />
 
-      <ConnectedDots
-        intro="Book 3 grows from dots collected across earlier life, unexpected teachers, applied work, other disciplines, and the reader's own context."
-        question="What problem in your life or work may be described too narrowly by the label you currently use for it?"
-        connections={[
-          { label: "METHOD", title: "D.O.T.S. — the public model", copy: "Go deeper into the reusable method beneath the book.", href: "/dots/" },
-          { label: "BOOK 1 CASE", title: "Connect the Dots", copy: "A real cross-domain planning case that shows the behavior before the larger method was fully named.", href: "/books/for-those-who-come-after-us/connect-the-dots/" },
-          { label: "BOOK 2", title: "Wisdom Has No Rank", copy: "Book 2 widens who or what can teach us. Book 3 asks what we can create from what we learn.", href: "/books/wisdom-has-no-rank/" },
-          { label: "BOOK 4", title: "The Making of The Way", copy: "The next book opens the workshop and shows how discovery itself emerged through sustained dialogue.", href: "/books/the-making-of-the-way/" },
-        ]}
-      />
+      <RelatedReading works={[
+        { title: "The D.O.T.S. method", href: "/dots/" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+        { title: "The Making of The Way", href: "/books/the-making-of-the-way/" },
+      ]} />
 
       <aside className="development-status-note">
         <strong>Publication status</strong>

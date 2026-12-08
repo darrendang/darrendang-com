@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { InteriorPage } from "@/components/InteriorPage";
 import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
+import { RelatedReading } from "@/components/RelatedReading";
 
 export const metadata = pageMetadata("/the-way-forward/", {
   title: "The Way Forward",
@@ -88,12 +89,10 @@ export default function TheWayForwardPage() {
         <p><em>The Way Forward</em> is forthcoming. The selected prologue introduces the work in progress. A publication date has not been announced.</p>
       </aside>
 
-      <section className="genome-invitation">
-        <div className="eyebrow bronze">The wider journey</div>
-        <h2>Want to see how the five books connect?</h2>
-        <p className="lead">The book journey begins with lived experience and gradually widens toward your own choices and what you may one day pass forward.</p>
-        <div className="actions"><Link className="button button-dark" href="/books/">Explore all five books</Link><Link className="text-link" href="/the-way/">Discover The Way →</Link></div>
-      </section>
+      <RelatedReading works={[
+        { title: "Explore the books", href: "/books/" },
+        { title: "The Way", href: "/the-way/" },
+      ]} />
     </InteriorPage>
   );
 }
