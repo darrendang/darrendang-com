@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, stat, mkdir, writeFile } from "node:fs/promises";
 import { createReadStream } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve, extname, sep } from "node:path";
@@ -34,6 +34,8 @@ await new Promise((done, reject) => {
 });
 const base = "http://127.0.0.1:" + server.address().port;
 const failures = [];
+const editorialDir = process.env.QA_EDITORIAL_DIR;
+const editorialRecords = [];
 const record = async (label, fn) => {
   try { await fn(); console.log("PASS " + label); }
   catch (error) { failures.push(label + ": " + error.message); console.error("FAIL " + failures.at(-1)); }
@@ -53,6 +55,30 @@ async function open(page, path) {
   assert(response?.ok(), "Page did not return HTTP 200: " + path);
   await page.locator("h1").first().waitFor({ state: "visible" });
   await page.evaluate(async () => { await document.fonts.ready; });
+}
+async function captureEditorial(page, path, viewport) {
+  if (!editorialDir) return;
+  await page.evaluate(() => window.scrollTo(0,0));
+  const file = (path === "/" ? "home" : path.replace(/^\/+|\/+$/g,"").replaceAll("/","__")) + ".jpg";
+  const relative = viewport.width + "/" + file;
+  await mkdir(resolve(editorialDir,String(viewport.width)),{recursive:true});
+  const record = await page.evaluate(() => {
+    const main = document.querySelector("main");
+    const visible = el => Boolean(el.getClientRects().length) && getComputedStyle(el).visibility !== "hidden";
+    return {
+      title: document.title,
+      h1: [...document.querySelectorAll("h1")].filter(visible).map(el=>el.innerText.trim()),
+      mainCount: document.querySelectorAll("main").length,
+      headings: [...(main?.querySelectorAll("h2,h3,h4")??[])].filter(visible).map(el=>({level:el.tagName,text:el.innerText.trim()})),
+      firstScreen: (main?.innerText??"").slice(0,650),
+      visibleMainWords: (main?.innerText??"").trim().split(/\s+/).filter(Boolean).length,
+      imagesWithoutAlt: [...(main?.querySelectorAll("img:not([alt])")??[])].map(el=>el.getAttribute("src")),
+      nextReading: main?.querySelector("[data-next-title]")?.getAttribute("href")??null,
+      publicExternalLinks: [...new Set([...(main?.querySelectorAll("a[href]")??[])].map(el=>el.getAttribute("href")).filter(href=>/^https?:\/\//i.test(href??"")&&!href.startsWith("https://darrendang.com/")))].sort()
+    };
+  });
+  await page.screenshot({path:resolve(editorialDir,relative),type:"jpeg",quality:82,animations:"disabled",timeout:30000});
+  editorialRecords.push({path,viewport:viewport.width,screenshot:relative,...record});
 }
 async function checkShelfCovers(page) {
   const images = page.locator("#book-journey img[data-shelf-cover]");
@@ -104,6 +130,7 @@ try {
         }));
         assert(dimensions.width <= dimensions.viewport + 2, "Horizontal overflow: " + dimensions.width + "px for " + dimensions.viewport + "px viewport");
         layouts++;
+        await captureEditorial(page,path,viewport);
         const closing = page.locator("[data-writing-close]");
         if (await closing.count()) {
           const next = closing.locator("[data-next-title]");
@@ -294,8 +321,16 @@ try {
   await staticContext.close();
 } finally {
   if (browser) await browser.close();
+  if (editorialDir) {
+    await mkdir(editorialDir,{recursive:true});
+    await writeFile(resolve(editorialDir,"review-index.json"),JSON.stringify({revision:manifest.revision,publicPages:manifest.pages.length,records:editorialRecords,failures},null,2)+"\n");
+  }
   await new Promise(done => server.close(done));
 }
 console.log("Browser QA: " + layouts + " responsive page layouts, " + closings + " connected-reading checks, " + coverChecks +
   " cover checks, " + contrastChecks + " computed contrast samples; " + failures.length + " findings.");
+if (editorialDir) {
+  console.log("Editorial review evidence: "+editorialRecords.length+" initial-viewport captures and page records.");
+  assert.equal(editorialRecords.length,manifest.pages.length*viewports.length,"Every public route needs a review record at both widths");
+}
 if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }

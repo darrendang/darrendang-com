@@ -27,6 +27,9 @@ jobs:
       - name: Verify audio review fingerprints
         run: node scripts/check-audio-review.mjs
 
+      - name: Check retired editorial dependencies
+        run: node scripts/check-retired-editorial-selectors.mjs
+
       - name: Check contrast regressions
         run: node scripts/check-contrast-regressions.mjs
 
@@ -77,7 +80,17 @@ jobs:
       - name: Browser reader-experience regression checks
         env:
           QA_PLAYWRIGHT_MODULE: ${{ runner.temp }}/darrendang-browser/node_modules/playwright
+          QA_EDITORIAL_DIR: ${{ runner.temp }}/editorial-review
         run: node scripts/check-reader-browser.mjs
+
+      - name: Preserve desktop and mobile editorial review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-review
+          path: ${{ runner.temp }}/editorial-review
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Record the consolidation inventory from the validated export
         run: node scripts/export-editorial-inventory.mjs "$RUNNER_TEMP/editorial-inventory.json"

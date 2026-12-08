@@ -488,3 +488,7 @@ for (const slug of ["leadership", "personal-discovery"]) {
 }
 const privacyDiscovery = await readFile("out/privacy/index.html", "utf8");
 assert(privacyDiscovery.includes("Public reader submissions and feedback are currently closed") && privacyDiscovery.includes("GitHub Pages") && privacyDiscovery.includes("in your browser"), "Explain current public browsing separately from former intake");
+
+// Phase 10H: repair literal Markdown emphasis without changing the authored words.
+const excerptEmphasis = await readFile("out/books/wisdom-has-no-rank/person-i-developed/index.html","utf8");
+assert(excerptEmphasis.includes("<strong>Chris showed me that my history with a person was not the same thing as that person’s ceiling.</strong>"), "Render approved excerpt emphasis as typography, not Markdown delimiters");

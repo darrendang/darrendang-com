@@ -23,7 +23,7 @@
 /* Idea pages are light-surface editorial pages. Protect both their pull quotes
    and lead paragraphs explicitly so browser text-fill/cascade effects cannot
    wash them into the paper background. */
-.idea-canonical-intro .book-quote,
+[data-idea-reading] .book-quote,
 .development-question .book-quote,
 .development-principles .book-quote,
 .development-themes .book-quote{
@@ -40,7 +40,7 @@
   text-shadow:none!important;
 }
 
-.idea-canonical-intro .lead,
+[data-idea-reading] .lead,
 .development-question .lead,
 .development-principles .lead,
 .development-themes .lead{
@@ -76,8 +76,6 @@
 .book-card .book-movement,
 .framework-sequence span,
 .system-arc>article>span,
-.map-sequence article>span,
-.book2-trilogy-flow article>span,
 .dual-return>span{
   color:var(--gold-text)!important;
   -webkit-text-fill-color:var(--gold-text)!important;
