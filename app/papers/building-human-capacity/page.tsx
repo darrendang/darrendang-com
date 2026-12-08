@@ -23,7 +23,7 @@ export default function BuildingHumanCapacity(){
  return <InteriorPage path={path} eyebrow="The Way Papers · Framework" title={title} wide>
   <header className={styles.intro}>
    <p className={styles.subtitle}>{subtitle}</p>
-   <p className={styles.byline}>Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.1</p>
+   <p className={styles.byline}>Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.1 · About 33 min read</p>
    <div className={styles.links}><a className="button button-dark" href={pdf} download>Download original PDF (v1.0)</a><Link href="/papers/">All papers</Link></div>
   </header>
   <p className={styles.byline}>Revised web edition (v1.1). The original PDF (v1.0) remains available for archival reference. Use the web edition for the current text.</p>

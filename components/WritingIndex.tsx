@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { writingFormats, type WritingFormat, type WritingWork } from "@/content/writing";
+import { publicationDateLabel, writingFormats, type WritingFormat, type WritingWork } from "@/content/writing";
 import styles from "./Discovery.module.css";
 
 const changeEvent = "writing-filter-change";
@@ -43,6 +43,7 @@ function WritingList({ works, nested = false }: { works: WritingWork[]; nested?:
           <div className={styles.itemLabel}>{work.format}{work.detail && <><span aria-hidden="true"> / </span>{work.detail}</>}</div>
           <Heading><Link href={work.href}>{work.title}</Link></Heading>
           <p>{work.summary}</p>
+          {(work.publishedOn || work.readingMinutes) && <div className={styles.itemLabel}>{work.publishedOn && <time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time>}{work.publishedOn && work.readingMinutes && <span aria-hidden="true"> · </span>}{work.readingMinutes && <span>About {work.readingMinutes} min read</span>}</div>}
         </li>
       ))}
     </ul>
@@ -56,13 +57,14 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
     // Older shared search URLs predate the theme map and have no fragment.
     if (!compact || window.location.hash) return;
     const query = new URLSearchParams(window.location.search);
-    if (query.get("q") || query.get("format")) {
+    if (query.get("q") || query.get("format") || query.get("sort")) {
       document.getElementById("catalog")?.scrollIntoView({ behavior: "instant" });
     }
   }, [compact]);
   const search = useSyncExternalStore(subscribe, browserQuery, serverQuery);
   const params = new URLSearchParams(search);
   const query = params.get("q") ?? "";
+  const newest = params.get("sort") === "newest";
   const requestedFormat = writingFormats.find((item) => item.toLowerCase() === params.get("format")?.toLowerCase());
   const selectedFormat = format ?? requestedFormat ?? "";
   const terms = searchable(query.trim()).split(/\s+/).filter(Boolean);
@@ -72,9 +74,10 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
     const words = text.split(/[^a-z0-9]+/);
     return terms.every((term) => term.length < 3 ? words.includes(term) : text.includes(term));
   });
-  const hasFilters = Boolean(query || (!format && requestedFormat));
+  const hasFilters = Boolean(query || (!format && requestedFormat) || newest);
   // Keep a title index alphabetical, but retain editorial order when filtering by format.
-  if (!selectedFormat || (compact && !hasFilters)) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
+  if (newest) matches.sort((a, b) => (b.publishedOn ?? "").localeCompare(a.publishedOn ?? "") || a.title.localeCompare(b.title, "en"));
+  else if (!selectedFormat || (compact && !hasFilters)) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
   const remaining = matches.slice(visibleCount);
 
   const results = compact && !hasFilters ? (
@@ -82,7 +85,7 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
       <summary>Browse all {matches.length} {format ? `${format.toLowerCase()}s` : "works"} by title</summary>
       <ul className={styles.titleIndex}>
         {matches.map((work) => (
-          <li key={work.href}><Link href={work.href}>{work.title}</Link>{!format && <> <span>{work.format}</span></>}</li>
+          <li key={work.href}><Link href={work.href}>{work.title}</Link>{!format && <> <span>{work.format}</span></>}{work.publishedOn && <> <span><time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time></span></>}{work.readingMinutes && <> <span> · About {work.readingMinutes} min</span></>}</li>
         ))}
       </ul>
     </details>
@@ -90,7 +93,7 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
     <>
       <div className={styles.resultsBar}>
         <span role="status" aria-live="polite">{matches.length} {matches.length === 1 ? "work" : "works"}</span>
-        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "" }, compact)}>Clear filters</button>}
+        {hasFilters && <button type="button" onClick={() => setFilters({ q: "", format: "", sort: "" }, compact)}>Clear filters</button>}
       </div>
       {matches.length === 0
         ? <p className={styles.empty}>No titles match. Try a shorter search or clear the filters.</p>
@@ -121,6 +124,13 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
             {writingFormats.map((option) => <option key={option} value={option}>{option === "Excerpt" ? "Book excerpts" : `${option}s`}</option>)}
           </select>
         </label>}
+        <label className={styles.formatLabel} htmlFor="sort">
+          Reading order
+          <select id="sort" name="sort" value={newest ? "newest" : ""} onChange={(event) => setFilters({ sort: event.target.value }, compact)}>
+            <option value="">Default order</option>
+            <option value="newest">Newest dated works first</option>
+          </select>
+        </label>
       </form>
       <noscript><p>{compact ? "Open the title index below and use your browser’s Find command to search it." : "Use your browser’s Find command to search these titles."}</p></noscript>
       {results}

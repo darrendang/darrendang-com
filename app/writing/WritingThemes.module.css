@@ -155,3 +155,14 @@
 .themeLink, .stepLabel { display: flex; align-items: center; gap: .45rem; }
 .themeLink svg, .stepLabel svg { flex: 0 0 auto; color: var(--navy); }
 .themeLink svg { width: 1.15rem; height: 1.15rem; }
+
+.recent { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.recent h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.1; }
+.recent ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.recent li { display: flex; align-items: flex-start; gap: .7rem; border-top: 1px solid var(--sand); padding: .9rem 0; min-width: 0; }
+.recent li > svg { flex: none; color: var(--navy); }
+.recent :is(time,span) { font-size: .85rem; color: var(--muted); }
+.recent h3 { font: 500 clamp(1.3rem, 2.1vw, 1.7rem)/1.15 var(--font-editorial-family); margin: .35rem 0; }
+.recent h3 a { text-decoration: underline; text-decoration-color: var(--bronze); text-underline-offset: .18em; }
+.recent li p { margin: 0; font-size: .97rem; line-height: 1.45; }
+@media (max-width: 850px) { .recent ul { grid-template-columns: 1fr; } }

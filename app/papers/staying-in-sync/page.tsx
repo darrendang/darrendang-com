@@ -46,7 +46,7 @@ export default function StayingInSync() {
     <InteriorPage path={path} eyebrow="The Way Papers · Framework" title={title} wide>
       <header className={styles.intro}>
         <p className={styles.subtitle}>{subtitle}</p>
-        <p className={styles.byline}>Darren Dang · <time dateTime={published}>November 15, 2026</time></p>
+        <p className={styles.byline}>Darren Dang · <time dateTime={published}>November 15, 2026</time> · About 11 min read</p>
         <div className={styles.links}>
           <a className="button button-dark" href={pdf} download>Download PDF</a>
           <Link href="/papers/building-agency-before-agents/">Companion paper · Building Agency Before Agents</Link>

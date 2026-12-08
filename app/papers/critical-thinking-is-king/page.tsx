@@ -20,7 +20,7 @@ export default function CriticalThinkingIsKing() {
  return <InteriorPage path={path} eyebrow="The Way Papers · Foundation" title={title} wide>
   <header className={styles.intro}>
    <p className={styles.subtitle}>{subtitle}</p>
-   <p className={styles.byline}>By Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.2</p>
+   <p className={styles.byline}>By Darren Dang · <time dateTime={published}>December 3, 2026</time> · Version 1.2 · About 5 min read</p>
    <div className={styles.links}><a className="button button-dark" href={pdf} download>Download PDF</a><Link href="/papers/">All papers</Link></div>
   </header>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />

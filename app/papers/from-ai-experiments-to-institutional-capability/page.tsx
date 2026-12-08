@@ -53,6 +53,7 @@ export default function PaperPage(){return <InteriorPage path="/papers/from-ai-e
   <WorkStructuredData kind="Article" name="From AI Experiments to Institutional Capability" path="/papers/from-ai-experiments-to-institutional-capability/" description={metadata.description} image="/images/site-social-preview.png" />
   <section className="paper-hero-copy">
     <p className="paper-subtitle">A Stewardship Agenda for Public Pension Boards and Executive Leaders</p>
+    <p>Darren Dang · September 2026 revision · Version 1.1</p>
     <div className="paper-governing-question"><small>Governing question</small><strong>How can a public pension system turn AI possibility into durable public value without outrunning trust?</strong></div>
     <div className="actions"><Link className="button button-dark" href="/dots/">See the D.O.T.S. connection</Link><Link className="text-link" href="/papers/">All Papers →</Link></div>
   </section>

@@ -40,7 +40,7 @@ export default function About() {
         <summary>Professional background and education</summary>
         <p>My education took me from engineering at Caltech and MIT to business at UCLA Anderson and executive education at Wharton. More than 25 years in public service have brought technology, finance and governance together in my work.</p>
         <p>Before joining OCERS, I served as Deputy Court Executive Officer and Acting Chief Data Officer at Orange County Superior Court. My work there included data infrastructure, operational reporting and the use of AI to improve access to services.</p>
-        <p><a className="text-link" href="https://www.ocers.org/post/darren-dang">Official OCERS biography</a> · <Link className="text-link" href="/speaking/">Selected talks and interviews</Link> · <Link className="text-link" href="/papers/">Papers on leadership and AI</Link></p>
+        <p><a className="text-link" href="https://www.ocers.org/post/darren-dang">Official OCERS biography</a> · <Link className="text-link" href="/speaking/">Selected talks and interviews</Link> · <Link className="text-link" href="/papers/">Papers on leadership and AI</Link> · <a className="text-link" href="https://www.govciooutlookeurope.com/leadership-perspective/darren-dang-nid-2826.html">Gov CIO Outlook contribution</a></p>
       </details>
       <PracticeMap
         path="/about/"
