@@ -267,6 +267,38 @@ for (const path of libraryLinks) {
   assert(source && libraryLinks.has(attribute(source, "href")), "Link a published catalog example: " + path);
   assert(!/<(?:h2|div)\b[^>]*class="[^"]*(?:principle-grid|theme-grid|map-sequence)/.test(article), "Do not duplicate a framework grid in the Idea reading: " + path);
 }
+// Phase 10D: preserve authored excerpts while letting their final lines stand.
+const excerptPaths = [
+  "/books/for-those-who-come-after-us/prologue/",
+  "/books/for-those-who-come-after-us/connect-the-dots/",
+  "/books/for-those-who-come-after-us/integrity-when-it-costs-something/",
+  "/books/for-those-who-come-after-us/chapter-29-excerpt/",
+  "/books/wisdom-has-no-rank/prologue-excerpt/",
+  "/books/wisdom-has-no-rank/person-i-developed/",
+  "/books/wisdom-has-no-rank/the-word-english-could-not-hold/",
+  "/books/dots/the-idea-that-did-not-belong/",
+  "/books/dots/who-has-no-choice-but-to-be-good-at-this/",
+  "/books/dots/what-did-reality-actually-say/",
+  "/the-way-forward/prologue/",
+];
+for (const path of excerptPaths) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  assert.equal([...html.matchAll(/<article\b[^>]*\bdata-book-excerpt[^>]*>/g)].length, 1, "Keep one authored excerpt: " + path);
+  const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert(closing && !/<p\b[^>]*class="[^"]*thought[^"]*"/.test(closing), "Do not append an editorial moral to an excerpt: " + path);
+}
+for (const [path, label] of [
+  ["/books/wisdom-has-no-rank/", "Explore the six parts of the book"],
+  ["/books/the-making-of-the-way/", "See how the work grew"],
+  ["/the-way-forward/", "Explore the learning cycle"],
+]) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  assert(html.includes("data-book-optional") && html.includes(label), "Retain optional book detail: " + path);
+}
+for (const path of ["/books/for-those-who-come-after-us/chapter-29-excerpt/", "/books/dots/the-idea-that-did-not-belong/"]) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  assert(html.includes("data-excerpt-source-note"), "Retain the necessary editorial source note: " + path);
+}
 assert(responsive > 0, "Responsive photo candidates must be exported.");
 // All five book detail pages use a shared cover layout. The image files are the governed
 // display assets; do not give one book a fixed thumbnail or a misleading srcset.

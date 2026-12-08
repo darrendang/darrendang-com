@@ -24,21 +24,21 @@ export default function Books() {
       </div>
 
       <section id="book-journey" aria-labelledby="shelf-heading" data-collection-guide="">
-        <h2 className={styles.heading} id="shelf-heading">Which question would you start with?</h2>
+        <h2 className={styles.heading} id="shelf-heading">Find your next book</h2>
         <p className={styles.invitation}>The books stand on their own. Start with whichever interests you.</p>
         <ol className={styles.shelf} role="list">
           {books.map((book, index) => {
             const offer = offers.get(book.href);
             return (
               <li key={book.href} className={styles.book}>
-                <p className={styles.position}>Book {index + 1} <span aria-hidden="true">·</span> {book.movement.toLowerCase()}</p>
+                <p className={styles.position}>Book {index + 1}</p>
                 <div className={styles.cover}>
                   <Image src={book.cover} width={book.width} height={book.height} alt={book.alt} sizes="(max-width: 540px) 20vw, 132px" />
                 </div>
                 <div className={styles.details}>
                   <h3><Link href={book.href}>{book.title}</Link></h3>
                   <p className={styles.question}>{book.question}</p>
-                  <p className={styles.bridge}>{book.takeaway}</p>
+                  <p className={styles.bridge}>{book.summary}</p>
                   <p className={styles.status}>{book.statusLabel}</p>
                   {offer && <Link className={styles.purchase} href={`/buy/?book=${offer.id}`} aria-label={`Buy available editions of ${book.title}`}>Buy available editions</Link>}
                 </div>

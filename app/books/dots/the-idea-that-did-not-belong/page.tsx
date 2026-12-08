@@ -13,6 +13,7 @@ export default function TheIdeaThatDidNotBelongPage() {
       title="The Idea That Did Not Belong"
       dek="A selected passage from the Prologue of D.O.T.S."
       ending="The outside idea mattered because the surface was different but the decision structure was similar. That distinction becomes the doorway into D.O.T.S."
+      sourceNote="Reference [7] refers to a personal conversation with Dr. Karen Hill Scott, used as retrospective oral-history perspective, not as sole verification of historical outcomes or chronology."
       bookHref="/books/dots/"
       bookLabel="D.O.T.S."
       secondaryHref="/books/for-those-who-come-after-us/connect-the-dots/"
