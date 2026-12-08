@@ -14,7 +14,7 @@ export const metadata = pageMetadata(path, {
 export default function Speaking() {
   return (
     <InteriorPage path={path} eyebrow="Speaking" title="Speaking on leadership, AI and public service" wide>
-      <p className={styles.lead}>Darren speaks with people who lead teams, build technology and serve on public boards. His talks return to a practical question. When the way we work changes, whose judgment do we need?</p>
+      <p className={styles.lead}>Darren speaks about leading people through change, using technology in public institutions and the decisions leaders face when new tools arrive.</p>
       <a className="text-link" href="mailto:dangphibang@gmail.com?subject=Speaking%20or%20professional%20inquiry">Email Darren about speaking</a>
 
       <PracticeMap path={path} question="What decision is your audience facing?" examples={[
@@ -36,11 +36,20 @@ export default function Speaking() {
       ]} />
 
       <section className={styles.section}>
-        <h2>Hear Darren in conversation</h2>
-        <p>On the <em>Data Driven Leadership</em> podcast, Darren discussed how Orange County Superior Court used data to make the case for resources. That part of the conversation begins at 13:20.</p>
+        <h2>Selected public appearances</h2>
+        <h3>From Experimentation to Enterprise: Building an AI Strategy for Public Pension Systems</h3>
+        <p>July 30, 2026 · NCPERS webinar with OCERS CEO Steve Delaney. The discussion covers use-case selection, governance, cybersecurity, staff readiness and public trust.</p>
+        <p><a className="text-link" href="https://www.ncpers.org/events/from-experimentation-to-enterprise-building-an-ai-strategy-for-public-pension-systems">Event information</a></p>
+        <h3>How Orange County Courts’ Data Modernization Became a Benchmark of Judicial Innovation</h3>
+        <p>October 2024 · On the <em>Data Driven Leadership</em> podcast, Darren discussed how Orange County Superior Court used data to make the case for resources. That part of the conversation begins at 13:20.</p>
         <a className="text-link" href="https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/">Listen to the October 2024 episode or read the transcript</a>
       </section>
 
+      <section className={styles.section}>
+        <h2>Published elsewhere</h2>
+        <p>Gov CIO Outlook published Darren’s article on why institutions need sound judgment and clear accountability before expanding the use of AI agents.</p>
+        <a className="text-link" href="https://www.govciooutlookeurope.com/leadership-perspective/darren-dang-nid-2826.html">Building Agency before Agents · Gov CIO Outlook</a>
+      </section>
       <details className={styles.more}>
         <summary>Two more topics for a workshop</summary>
         <p>For a group stuck on a familiar problem, the <Link href="/dots/">D.O.T.S. method</Link> shows how to look for someone in another field who has already had to solve it.</p>

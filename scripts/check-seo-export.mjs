@@ -298,3 +298,14 @@ assert(nathan.includes("You do not need to become a version of anyone else."), "
 const nathanSource = await readFile("app/letters/to-nathan-the-way-you-see/page.tsx", "utf8");
 assert(!nathanSource.includes("\u2014"), "Avoid em dash punctuation in Darren's new letter and lyrics source.");
 console.log(`SEO export passed: ${manifest.pages.length} public pages, unique metadata, correct sharing URLs/images, article/breadcrumb schemas, protected routes and ${responsive} responsive image instances.`);
+
+// Phase 9: text-redundant visuals and honest discovery are present in static HTML.
+const editorialWriting = await readFile("out/writing/index.html", "utf8");
+assert(editorialWriting.includes('id="recent-writing"'), "Provide a recent writing entry point");
+assert(editorialWriting.includes('id="sort"'), "Provide a chronological catalog option");
+assert(/<svg\b[^>]*aria-hidden="true"[^>]*focusable="false"/.test(editorialWriting), "Editorial icons must be hidden from assistive technology; adjacent text gives meaning");
+const editorialBookThree = await readFile("out/books/dots/index.html", "utf8");
+const editorialBookThreeMain = editorialBookThree.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+assert(!/v6\.5\.5 R2 print candidate|KDP Previewer|Gold Master approval/.test(editorialBookThreeMain), "Keep internal production terminology off Book 3");
+const editorialBookOne = await readFile("out/books/for-those-who-come-after-us/index.html", "utf8");
+assert(!/<img\b[^>]*src="[^"]*for-those-who-come-after-us-back\.webp"/.test(editorialBookOne), "Use only the front cover on Book 1");

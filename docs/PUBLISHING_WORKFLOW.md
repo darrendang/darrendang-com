@@ -2,6 +2,8 @@
 
 Use this workflow for the next approved book, public excerpt, letter, paper, or idea. The website is the public projection, not the authority for the source work. Do not create a second content database or open a private manuscript in the public repository.
 
+Read [the editorial standard](EDITORIAL_STANDARD.md) before preparing reader-facing copy. Preserve the literary voice; use visual cues only when they clarify relationships.
+
 ## 1. Resolve the release
 
 - Establish the current source-project authority, exact approved public expression, permission to publish, and actual release status.

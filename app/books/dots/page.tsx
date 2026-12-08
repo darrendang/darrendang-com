@@ -52,18 +52,19 @@ const samples = [
 
 export default function DotsBook() {
   return (
-    <InteriorPage path="/books/dots/" eyebrow="Book 3 · Physical Proof Ordered" title="D.O.T.S." wide>
+    <InteriorPage path="/books/dots/" eyebrow="Book 3 · Forthcoming" title="D.O.T.S." wide>
       <WorkStructuredData kind="Book" name="D.O.T.S." path="/books/dots/" description={metadata.description} image="/images/dots-cover.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
           <DevelopmentBookCover src="/images/dots-cover.webp" alt="Current cover for D.O.T.S. by Darren Dang." />
-          <p className="book-caption">Physical proof review is pending. The current v6.5.5 R2 print candidate has passed local QA and KDP Previewer; explicit physical-proof acceptance and Gold Master approval remain required before a publication decision.</p>
+          <p className="book-caption">Selected passages are available while the print edition undergoes final review.</p>
         </div>
         <div className="development-copy">
-          <div className="book-status">Physical Proof Ordered</div>
+          <div className="book-status">Forthcoming · Read selected passages</div>
           <p className="dots-line">Collect Dots. Connect Dots. Create Something New.</p>
           <p className="lead">What can I make from everything I have learned?</p>
-          <p>Book 1 begins with what life and the people before us can leave behind. Book 2 widens the circle of teachers. Book 3 asks what happens when we connect all of those dots—along with ideas from other disciplines, roles, cultures, and problems—and try to create something useful from them.</p>
+          <p>For anyone facing a problem that familiar approaches have not solved, this book offers a method for finding useful connections in unexpected places and testing whether they hold up.</p>
+          <p>A marketing idea once helped me solve a preschool planning problem. It was an unlikely connection, but it changed where I looked for answers. Other stories in this book began the same way.</p>
           <p>D.O.T.S. is the name I eventually gave to a pattern I had been using for years: look past the label, find the underlying structure, search more widely than the obvious domain, transfer carefully, and make something new enough for reality to test.</p>
           <div className="development-actions">
             <Link className="button button-dark" href="#inside-book-3">Look Inside Book 3</Link>
@@ -72,6 +73,27 @@ export default function DotsBook() {
         </div>
       </div>
 
+      <section className="book-samples" id="inside-book-3" aria-labelledby="inside-book-3-title">
+        <div className="book-samples-intro">
+          <div className="eyebrow bronze">Inside Book 3</div>
+          <h2 id="inside-book-3-title">Three stories from the book</h2>
+          <p className="lead">The book moves from discovering a useful connection outside the obvious field, to searching more deliberately, and then to letting evidence decide whether the possibility deserves to survive.</p>
+        </div>
+        <div className="sample-path">
+          {samples.map((sample) => (
+            <article className="sample-card" key={sample.number}>
+              <div className="sample-marker" aria-hidden="true"><span>{sample.number}</span></div>
+              <div className="sample-stage">{sample.stage}</div>
+              <div className="sample-type">{sample.type}</div>
+              <h3>{sample.title}</h3>
+              <p>{sample.copy}</p>
+              <Link className="text-link" href={sample.href}>{sample.cta}</Link>
+            </article>
+          ))}
+        </div>
+        <p className="sample-note">These are intentionally selective chapter glimpses. The fuller cases and final sequencing remain in the book.</p>
+      </section>
+
       <section className="development-question">
         <div className="eyebrow bronze">Why this book exists</div>
         <h2>Learning becomes more powerful when we can do something new with it.</h2>
@@ -79,21 +101,6 @@ export default function DotsBook() {
         <p>A familiar problem label can quietly limit where we look for answers. D.O.T.S. helps widen the search before narrowing toward a choice.</p>
         <blockquote className="trilogy-map-quote">D.O.T.S. finds possibility. CREATE earns a possibility.</blockquote>
       </section>
-
-      <MusicCompanion
-        eyebrow="Listen · Hear the pattern"
-        title="The Shape Beneath"
-        description="A musical interpretation of the Book 3 lens: look beneath the label, notice structural resemblance across different contexts, transfer carefully, and let reality answer back."
-        tracks={[
-          {
-            title: "The Shape Beneath",
-            src: "/audio/Song-The-Shape-Beneath.mp3",
-            description: "The song follows the movement from collected fragments to structure, transfer, synthesis, experimentation, and the next dot. It is an artistic interpretation; the adjacent Book 3 text remains the authority for the D.O.T.S. and CREATE methods.",
-            lyrics: shapeBeneathLyrics,
-          },
-        ]}
-        note="The song intentionally compresses and interprets the method. For the canonical D.O.T.S. and CREATE definitions, use the book and method pages."
-      />
 
       <section className="development-themes">
         <div className="eyebrow bronze">The journey</div>
@@ -113,33 +120,27 @@ export default function DotsBook() {
         </div>
       </section>
 
-      <section className="book-samples" id="inside-book-3" aria-labelledby="inside-book-3-title">
-        <div className="book-samples-intro">
-          <div className="eyebrow bronze">Inside Book 3</div>
-          <h2 id="inside-book-3-title">Three glimpses at how a connection earns the right to travel.</h2>
-          <p className="lead">The book moves from discovering a useful connection outside the obvious field, to searching more deliberately, and then to letting evidence decide whether the possibility deserves to survive.</p>
-        </div>
-        <div className="sample-path">
-          {samples.map((sample) => (
-            <article className="sample-card" key={sample.number}>
-              <div className="sample-marker" aria-hidden="true"><span>{sample.number}</span></div>
-              <div className="sample-stage">{sample.stage}</div>
-              <div className="sample-type">{sample.type}</div>
-              <h3>{sample.title}</h3>
-              <p>{sample.copy}</p>
-              <Link className="text-link" href={sample.href}>{sample.cta}</Link>
-            </article>
-          ))}
-        </div>
-        <p className="sample-note">These are intentionally selective chapter glimpses. The fuller cases and final sequencing remain in the book.</p>
-      </section>
-
       <section className="development-question">
         <div className="eyebrow bronze">The handoff</div>
         <h2>The point is not that you learn Darren&apos;s connections. It is that you begin seeing your own.</h2>
         <p className="lead">The late movement of the book shifts from explanation toward ownership. The reader becomes the one who notices the dots, widens the search, tests the transfer, and decides what deserves to be created.</p>
         <div className="development-actions"><Link className="button button-dark" href="/books/the-making-of-the-way/">Continue to Book 4</Link><Link className="text-link" href="/books/">Explore the five-book journey →</Link></div>
       </section>
+
+      <MusicCompanion
+        eyebrow="Listen · Hear the pattern"
+        title="The Shape Beneath"
+        description="A musical interpretation of the Book 3 lens: look beneath the label, notice structural resemblance across different contexts, transfer carefully, and let reality answer back."
+        tracks={[
+          {
+            title: "The Shape Beneath",
+            src: "/audio/Song-The-Shape-Beneath.mp3",
+            description: "The song follows the movement from collected fragments to structure, transfer, synthesis, experimentation, and the next dot. It is an artistic interpretation; the adjacent Book 3 text remains the authority for the D.O.T.S. and CREATE methods.",
+            lyrics: shapeBeneathLyrics,
+          },
+        ]}
+        note="The song intentionally compresses and interprets the method. For the canonical D.O.T.S. and CREATE definitions, use the book and method pages."
+      />
 
       <ConnectedDots
         intro="Book 3 grows from dots collected across earlier life, unexpected teachers, applied work, other disciplines, and the reader's own context."
@@ -153,8 +154,8 @@ export default function DotsBook() {
       />
 
       <aside className="development-status-note">
-        <strong>Development status</strong>
-        <p><em>D.O.T.S.</em> v6.5.5 is the current canonical manuscript. The v6.5.5 R2 print candidate has passed local QA and KDP Previewer for both bindings; physical-proof review is pending. The book is not yet a Gold Master, and publication remains a separate decision after physical-proof acceptance.</p>
+        <strong>Publication status</strong>
+        <p>The print proof is awaiting review. A publication date has not been announced.</p>
       </aside>
     </InteriorPage>
   );

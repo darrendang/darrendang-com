@@ -10,6 +10,8 @@ export type WritingWork = {
   takeaway?: string;
   format: WritingFormat;
   detail: string;
+  publishedOn?: string;
+  readingMinutes?: number;
 };
 
 type WorkListing = Omit<WritingWork, "format">;
@@ -18,6 +20,8 @@ type WorkListing = Omit<WritingWork, "format">;
 const papers: WorkListing[] = [
   {
     href: "/papers/leadership-as-an-anchor-amid-change/",
+    publishedOn: "2026-12-06",
+    readingMinutes: 5,
     title: "Leadership as an Anchor Amid Change",
     summary: "Two people can hear the same announcement about AI and imagine very different futures. What does each need from a leader?",
     takeaway: "When an AI announcement excites one employee and worries another, a leader can start by asking each what they think will change.",
@@ -25,6 +29,8 @@ const papers: WorkListing[] = [
   },
   {
     href: "/papers/critical-thinking-is-king/",
+    publishedOn: "2026-12-03",
+    readingMinutes: 5,
     title: "Critical Thinking Is King",
     summary: "A short essay on using AI to question assumptions, weigh evidence, and exercise independent judgment.",
     takeaway: "Before acting on an AI answer, ask what evidence supports it and what would make you change your mind.",
@@ -32,6 +38,8 @@ const papers: WorkListing[] = [
   },
   {
     href: "/papers/building-human-capacity/",
+    publishedOn: "2026-12-03",
+    readingMinutes: 33,
     title: "Building Human Capacity in the Age of AI",
     summary: "What could a team do with the time automation gives back? A framework for reinvesting that time in people and the work they do.",
     takeaway: "The hours an AI tool saves become valuable when someone gets the time and support to learn work they could not do before.",
@@ -39,6 +47,8 @@ const papers: WorkListing[] = [
   },
   {
     href: "/papers/staying-in-sync/",
+    publishedOn: "2026-11-15",
+    readingMinutes: 11,
     title: "Staying in Sync",
     summary: "A hypothetical public pension example illustrates what can happen when AI speeds up one step and the people receiving the work need more time.",
     takeaway: "To see whether automation helped, follow one case all the way to the person waiting for an answer.",
@@ -46,6 +56,8 @@ const papers: WorkListing[] = [
   },
   {
     href: "/papers/building-agency-before-agents/",
+    publishedOn: "2026-10-14",
+    readingMinutes: 37,
     title: "Building Agency Before Agents",
     summary: "What should an organization be ready to oversee before it gives an AI agent authority to act?",
     takeaway: "Before giving an AI agent permission to act, decide who can see what it did, stop it, and answer for the outcome.",
@@ -161,3 +173,11 @@ export const writingWorks: WritingWork[] = [
   })),
   ...excerpts.map((work) => ({ ...work, format: "Excerpt" as const })),
 ];
+
+// Only sourced publication dates enter chronological discovery.
+export function newestDatedWorks(works: readonly WritingWork[]) {
+  return works.filter(work => work.publishedOn).sort((a, b) => (b.publishedOn ?? "").localeCompare(a.publishedOn ?? "") || a.title.localeCompare(b.title, "en"));
+}
+export function publicationDateLabel(date: string) {
+  return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(date + "T00:00:00Z"));
+}

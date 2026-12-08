@@ -74,3 +74,7 @@ Public reader feedback, contribution prompts, submissions and public response fe
 ## Scope and history
 
 Darren waived any need to retain an old layout or page solely for historical continuity. The review identified repeated entry points and a growing body of professional writing that was difficult to discover. The new homepage gives up the full five-book showcase and comprehensive site directory in favor of a short choice. Books have their own shelf. Existing published works retain their own addresses where useful. The September controls document the earlier decision. Future material changes to the reader journey still require Darren’s approval. A normal Git revert and deployment can restore an earlier version. Any rollback must keep public reader submissions disabled.
+
+## Phase 9 editorial excellence and visual discovery
+
+On December 8 Darren requested improvements against every finding in the critical editorial review, targeting at least 9/10 in each category, with 10 as an aspiration. He also requested restrained icons and visual connectedness, natural human writing, and less focus on explaining or teaching The Way. See [the editorial standard](../docs/EDITORIAL_STANDARD.md). This is a refinement of the existing publication, not another architecture change. Preserve approved source works, canonical addresses, private boundaries and closed reader submissions. Publication accuracy, accessibility, visual QA, author voice, and actual reader evidence determine completion; a code change alone is not a score.

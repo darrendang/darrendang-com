@@ -10,7 +10,7 @@ import { noRankLyrics } from "@/lib/songLyrics";
 
 export const metadata = pageMetadata("/books/wisdom-has-no-rank/", {
   title: "Wisdom Has No Rank",
-  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback on Amazon. Kindle orders are open; release date December 9, 2026.",
+  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback. See the purchase guide for current Kindle ordering information.",
 });
 
 const parts = [
@@ -60,16 +60,17 @@ const samples = [
 
 export default function WisdomHasNoRank() {
   return (
-    <InteriorPage path="/books/wisdom-has-no-rank/" eyebrow="Book 2 · BECOME" title="Wisdom Has No Rank" wide>
+    <InteriorPage path="/books/wisdom-has-no-rank/" eyebrow="Book 2 · Published" title="Wisdom Has No Rank" wide>
       <WorkStructuredData kind="Book" name="Wisdom Has No Rank" path="/books/wisdom-has-no-rank/" description={metadata.description} image="/images/wisdom-has-no-rank-cover.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
           <Image src="/images/wisdom-has-no-rank-cover.webp" width={480} height={720} alt="Current cover for Wisdom Has No Rank by Darren Dang." className="development-cover" sizes="(max-width: 900px) 76vw, 34vw" priority />
         </div>
         <div className="development-copy">
-          <div className="book-status">Hardcover and paperback on Amazon · Kindle orders open (release December 9, 2026)</div>
+          <div className="book-status">Hardcover and paperback available · Kindle ordering information below</div>
           <p className="book-hook">Who or what might I still learn from?</p>
-          <p className="lead">Experience matters. Expertise matters. Responsibility matters. Rank can matter. But none gives us a monopoly on wisdom.</p>
+          <p className="lead">Experience matters. So do expertise and responsibility. But none gives us a monopoly on wisdom.</p>
+          <p>For parents, mentors and leaders, this book asks how to stay teachable when others look to you for answers. No prior reading is necessary.</p>
           <p><em>Wisdom Has No Rank</em> begins where <em>For Those Who Come After Us</em> leaves off. Book 1 asks what we can learn from the lives that came before us. Book 2 asks a wider question: what happens when we stop pre-ranking the source of learning before we have examined what it can teach?</p>
           <p>The book begins with familiar reversals—children teaching parents, teams teaching leaders, protégés becoming trusted advisers—but the deeper idea is broader. Wisdom can arrive through relationships, cultures, ordinary experiences, mistakes, unfamiliar practices, and other sources that do not announce themselves as teachers.</p>
           <div className="development-actions">
@@ -81,66 +82,6 @@ export default function WisdomHasNoRank() {
       </div>
 
       <BookPurchase bookId="book2" />
-
-      <MusicCompanion
-        eyebrow="Listen · The idea in music"
-        title="No Rank (Both Ways)"
-        description="A musical interpretation of Book 2’s central tension: authority, expertise, and responsibility still matter, but hierarchy should not decide in advance what truth is allowed to teach us."
-        tracks={[
-          {
-            title: "No Rank (Both Ways)",
-            src: "/audio/Song-No-Rank.mp3",
-            description: "The song moves through family correction, leadership, complementary strengths, expertise, and the moment a lesson returns improved by the next generation.",
-            lyrics: noRankLyrics,
-          },
-        ]}
-        note="The song interprets the book’s ideas; the book remains the fuller source for the stories, distinctions, and argument."
-      />
-
-      <section className="development-themes book2-trilogy-section">
-        <div className="eyebrow bronze">The hinge in the trilogy</div>
-        <h2>Book 1 widens time. Book 2 widens the teacher. Book 3 widens the search.</h2>
-        <p className="lead">The trilogy progressively dismantles boundaries around where useful learning is allowed to come from. Book 2 is the hinge: inherited experience becomes more useful when we remain open to correction from sources we might otherwise dismiss too quickly.</p>
-        <blockquote className="trilogy-map-quote">Wisdom itself may arrive unranked.</blockquote>
-        <div className="book2-trilogy-flow" aria-label="Three-book progression across time, source, and domain">
-          {trilogy.map(([number, movement, action, title, question]) => (
-            <article key={number} className={number === "02" ? "current" : ""}>
-              <span>{number}</span>
-              <small>{movement}</small>
-              <strong>{action}</strong>
-              <h3>{title}</h3>
-              <p>{question}</p>
-            </article>
-          ))}
-        </div>
-        <p className="map-not-script">Openness expands the pool. Discernment decides what is actually wise.</p>
-      </section>
-
-      <section className="development-themes">
-        <div className="eyebrow bronze">Inside the structure</div>
-        <h2>Six movements from seeing yourself more clearly to letting wisdom flow both ways.</h2>
-        <p className="lead">The six-part structure is complete. The broader lens is not a checklist; it is the posture underneath the stories.</p>
-        <div className="book2-part-grid">
-          {parts.map(([number, title, question]) => (
-            <article key={number}>
-              <span>PART {number}</span>
-              <h3>{title}</h3>
-              <p>{question}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="development-principles">
-        <div className="eyebrow bronze">Ideas emerging from the book</div>
-        <h2>Teachability is not the absence of judgment. It is keeping judgment open long enough to be tested.</h2>
-        <div className="principle-grid">
-          <article><blockquote>Wisdom has no rank.</blockquote><p>Do not let age, title, familiarity, status, culture, or category decide in advance whether a source is worth examining.</p></article>
-          <article><blockquote>The personal story is the doorway. The human pattern is the destination.</blockquote><p>A story becomes transferable when a reader can remove Darren from it and still recognize something true in their own life.</p></article>
-          <article><blockquote>Your default is not universal.</blockquote><p>Different relationships, cultures, and everyday practices can reveal assumptions that remain invisible from inside a single frame.</p></article>
-          <article><blockquote>Experience is context, not a script.</blockquote><p>What worked before can orient the next decision without predetermining it.</p></article>
-        </div>
-      </section>
 
       <section className="book-samples" id="inside-book-2" aria-labelledby="inside-book-2-title">
         <div className="book-samples-intro">
@@ -163,6 +104,51 @@ export default function WisdomHasNoRank() {
         <p className="sample-note">These are intentionally selective passages. The fuller stories, relationships, and emotional turns remain in the book.</p>
       </section>
 
+      <section className="development-themes book2-trilogy-section">
+        <div className="eyebrow bronze">The hinge in the trilogy</div>
+        <h2>Book 1 widens time. Book 2 widens the teacher. Book 3 widens the search.</h2>
+        <p className="lead">The first book looks back at the people who shaped me. In this one, I look at the people I might once have overlooked. D.O.T.S. takes that curiosity into other fields.</p>
+        <blockquote className="trilogy-map-quote">Wisdom itself may arrive unranked.</blockquote>
+        <div className="book2-trilogy-flow" aria-label="Three-book progression across time, source, and domain">
+          {trilogy.map(([number, movement, action, title, question]) => (
+            <article key={number} className={number === "02" ? "current" : ""}>
+              <span>{number}</span>
+              <small>{movement}</small>
+              <strong>{action}</strong>
+              <h3>{title}</h3>
+              <p>{question}</p>
+            </article>
+          ))}
+        </div>
+        <p className="map-not-script">Openness expands the pool. Discernment decides what is actually wise.</p>
+      </section>
+
+      <section className="development-themes">
+        <div className="eyebrow bronze">Inside the structure</div>
+        <h2>Six movements from seeing yourself more clearly to letting wisdom flow both ways.</h2>
+        <p className="lead">The six parts move from understanding ourselves to learning how others can change us.</p>
+        <div className="book2-part-grid">
+          {parts.map(([number, title, question]) => (
+            <article key={number}>
+              <span>PART {number}</span>
+              <h3>{title}</h3>
+              <p>{question}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="development-principles">
+        <div className="eyebrow bronze">Ideas emerging from the book</div>
+        <h2>Teachability is not the absence of judgment. It is keeping judgment open long enough to be tested.</h2>
+        <div className="principle-grid">
+          <article><blockquote>Wisdom has no rank.</blockquote><p>Do not let age, title, familiarity, status, culture, or category decide in advance whether a source is worth examining.</p></article>
+          <article><blockquote>The personal story is the doorway. The human pattern is the destination.</blockquote><p>A story becomes transferable when a reader can remove Darren from it and still recognize something true in their own life.</p></article>
+          <article><blockquote>Your default is not universal.</blockquote><p>Different relationships, cultures, and everyday practices can reveal assumptions that remain invisible from inside a single frame.</p></article>
+          <article><blockquote>Experience is context, not a script.</blockquote><p>What worked before can orient the next decision without predetermining it.</p></article>
+        </div>
+      </section>
+
       <section className="development-question book2-next-question">
         <div className="eyebrow bronze">The bridge to Book 3</div>
         <h2>Once we widen who or what can teach us, the next question is where else we should look.</h2>
@@ -175,6 +161,21 @@ export default function WisdomHasNoRank() {
           <Link className="text-link" href="/books/">Explore the wider body of work →</Link>
         </div>
       </section>
+
+      <MusicCompanion
+        eyebrow="Listen · The idea in music"
+        title="No Rank (Both Ways)"
+        description="A musical interpretation of Book 2’s central tension: authority, expertise, and responsibility still matter, but hierarchy should not decide in advance what truth is allowed to teach us."
+        tracks={[
+          {
+            title: "No Rank (Both Ways)",
+            src: "/audio/Song-No-Rank.mp3",
+            description: "The song moves through family correction, leadership, complementary strengths, expertise, and the moment a lesson returns improved by the next generation.",
+            lyrics: noRankLyrics,
+          },
+        ]}
+        note="The song interprets the book’s ideas; the book remains the fuller source for the stories, distinctions, and argument."
+      />
 
       <ConnectedDots
         intro="Book 2 is where the inherited map becomes explicitly revisable. Its stories connect the trilogy, the constitutional principle of teachability, other people's wisdom, and the reader's own willingness to change."

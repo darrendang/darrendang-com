@@ -7,9 +7,9 @@ import styles from "./home.module.css";
 
 const selections = [
   {
-    href: "/books/for-those-who-come-after-us/prologue/",
-    label: "Book prologue",
-    description: "The opening of For Those Who Come After Us, written for the day my children might wish we could sit down and talk.",
+    href: "/books/wisdom-has-no-rank/",
+    label: "New in print",
+    description: "My daughter corrected a story I was about to tell about myself. That moment opens a book about learning from people we least expect.",
   },
   {
     href: "/papers/leadership-as-an-anchor-amid-change/",
@@ -33,6 +33,7 @@ export default function Home() {
           <h1 id="home-title">What is worth <em>passing forward?</em></h1>
           <div className={styles.introBody}>
             <p>I’m Darren Dang. I began writing for my children. Someday they might want to know why I made a choice, what I got wrong, or who taught me to see it differently.</p>
+            <p>Those stories led me to questions I also face at work: how we learn, make difficult decisions, and help other people go farther than we have.</p>
             <Link className={styles.inlineLink} href="/about/">More about me <span aria-hidden="true">→</span></Link>
           </div>
           <div className={styles.portrait}>
@@ -69,8 +70,8 @@ export default function Home() {
               if (!work) throw new Error(`Unknown homepage selection: ${href}`);
               return (
                 <Link href={href} key={href} className={index === 0 ? styles.bookPick : styles.pick}>
-                  {index === 0 && <Image src="/images/for-those-who-come-after-us-front-home-v3.webp"
-                    width={360} height={576} sizes="128px" alt="" />}
+                  {index === 0 && <Image src="/images/wisdom-has-no-rank-cover.webp"
+                    width={360} height={540} sizes="128px" alt="" />}
                   <div>
                     <span className={styles.label}>{label}</span>
                     <h3>{work.title}</h3>

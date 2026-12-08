@@ -3,12 +3,13 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { WritingIndex } from "@/components/WritingIndex";
 import { themePagePath, themesForWork, writingThemes } from "@/content/writing-themes";
-import { writingWorks } from "@/content/writing";
+import { newestDatedWorks, publicationDateLabel, writingWorks } from "@/content/writing";
 import { pageMetadata } from "@/lib/seo";
 import { CollectionStructuredData } from "@/components/CollectionGuide";
 import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import discovery from "@/components/Discovery.module.css";
 import styles from "./WritingThemes.module.css";
+import { ThemeIcon, WorkIcon } from "@/components/EditorialIcon";
 
 const path = "/writing/";
 const featuredTheme = "judgment-and-agency";
@@ -31,6 +32,7 @@ const chosenEntries = writingThemes.map(({ id }) =>
 chosenEntries.push(`[data-theme-explorer]:not(:has([data-writing-theme]:target)) [data-theme-choice="${featuredTheme}"]`);
 
 const featuredWorks = writingThemes.map(({ steps }) => steps[0].work);
+const recent = newestDatedWorks(writingWorks).slice(0, 3);
 
 export default function WritingPage() {
   return (
@@ -55,7 +57,7 @@ export default function WritingPage() {
               <ul role="list">
                 {writingThemes.map(({ id, title, steps }) => (
                   <li key={id} data-theme-choice={id}>
-                    <ReadingFragmentLink className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></ReadingFragmentLink>
+                    <ReadingFragmentLink className={styles.themeLink} href={`#${id}`}><ThemeIcon theme={id} />{title}<span aria-hidden="true"> →</span></ReadingFragmentLink>
                     <Link className={styles.featureLink} href={steps[0].work.href}>{steps[0].work.title}</Link>
                   </li>
                 ))}
@@ -70,7 +72,7 @@ export default function WritingPage() {
                   <ol aria-label="Suggested reading order" className={styles.stops} role="list">
                     {steps.map(({ work, label, connection }) => (
                       <li key={work.href}>
-                        <p className={styles.stepLabel}>{label}</p>
+                        <p className={styles.stepLabel}><WorkIcon href={work.href} />{label}</p>
                         <h3><Link href={work.href}>{work.title}</Link></h3>
                         <span className={styles.format}>{work.format}</span>
                         <p className={styles.connection}>{connection}</p>
@@ -93,6 +95,16 @@ export default function WritingPage() {
               ))}
             </div>
           </div>
+
+          <section className={styles.recent} aria-labelledby="recent-writing">
+            <h2 id="recent-writing">Recent writing</h2>
+            <ul role="list">
+              {recent.map(work => <li key={work.href}>
+                <WorkIcon href={work.href} />
+                <div>{work.publishedOn && <time dateTime={work.publishedOn}>{publicationDateLabel(work.publishedOn)}</time>}{work.readingMinutes && <span> · About {work.readingMinutes} min read</span>}<h3><Link href={work.href}>{work.title}</Link></h3><p>{work.summary}</p></div>
+              </li>)}
+            </ul>
+          </section>
 
           <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading">
             <h2 id="catalog-heading">Find a particular work</h2>

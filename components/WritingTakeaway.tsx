@@ -33,7 +33,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
   if (!related) throw new Error(`Add a connected reading for ${path}`);
   const { work: next, connection } = related;
   const direct = (
-    <NextReading href={next.href} title={next.title} connection={connection} label={`Connected reading · ${next.format}`} />
+    <NextReading href={next.href} title={next.title} connection={connection} label={`You might also enjoy · ${next.format}`} />
   );
   const choices = readingPaths.flatMap((guide) => {
     const index = guide.stops.findIndex((step) => step.href === path);
@@ -48,7 +48,8 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
         guide={{ href: guideHref, title: guide.title }} label={nextStop ? `Next · Stop ${index + 2} of ${guide.stops.length}` : "After the final stop"} />,
     }];
   });
-  const thought = closingLine ?? work.takeaway;
+  // A letter can end where the author left it; do not add a moral to it.
+  const thought = closingLine ?? (work.format === "Letter" ? undefined : work.takeaway);
   return (
     <aside id="connected-reading" tabIndex={-1} className={styles.note} aria-label="Connections in the writing" data-writing-close="">
       {thought && <p className={styles.thought}>{thought}</p>}
@@ -58,7 +59,7 @@ export function WritingTakeaway({ path, closingLine }: { path: string; closingLi
         </Suspense>
       ) : direct}
       <div className={styles.trails} data-theme-links="">
-        <span>{themes.length === 1 ? "Follow this theme" : "Follow these themes"}</span>
+        <span>{themes.length === 1 ? "More on this subject" : "More on these subjects"}</span>
         <ul>
           {themes.map((theme) => (
             <li key={theme.id}><a href={themePagePath(theme.id)}>{theme.title}</a></li>

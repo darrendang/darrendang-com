@@ -40,6 +40,7 @@ export default function TheMakingOfTheWayPage() {
           <div className="book-status">Preparing for Publication</div>
           <p className="book-hook">How Conversation Becomes Discovery</p>
           <p className="lead">I had wanted to turn these experiences and lessons into books for years. What changed was not that AI suddenly had my story. It was that dialogue gave me a new way to work with the story I already carried.</p>
+          <p>For writers, researchers and anyone using AI to think through a difficult question, this is a firsthand account of what sustained dialogue can reveal and where it can mislead.</p>
           <p>Memories led to questions. Questions exposed patterns. Old stories looked different beside new ones. Corrections changed conclusions. Conversations with people who had been part of the original experiences widened the record again.</p>
           <p><em>The Making of The Way</em> opens that workshop. It tells the story of how the books—and eventually The Way—were made, while asking a larger question: what can become visible when a human and AI think together over time?</p>
           <div className="development-actions">
@@ -93,14 +94,14 @@ export default function TheMakingOfTheWayPage() {
         <p className="lead">Some conversations exchange what the participants already know. Others change what they are capable of seeing next.</p>
         <p>This book follows the second kind. It preserves the questions, reframing, discarded structures, corrections, remembered details, disagreements, and moments of connection that changed the work along the way.</p>
         <p>I use the term <strong>Generative Dialogue</strong> for disciplined conversation in which something new can emerge through the exchange—not because either participant began with the final answer, but because the dialogue changed the search space.</p>
-        <p>In the human–AI case documented here, AI can help widen that search space and test coherence. Human judgment remains responsible for purpose, truth, meaning, correction, privacy, authorship, canonization, publication, and final direction.</p>
+        <p>In the human–AI case documented here, AI can help widen that search space and test coherence. The human remains responsible for checking what is true, correcting mistakes, protecting privacy and deciding what belongs in the published work.</p>
         <blockquote className="trilogy-map-quote">The tool can widen the conversation. The human still has to live, judge, choose, and care.</blockquote>
         <p style={{ marginTop: "30px" }}><Link className="text-link" href="/ideas/generative-dialogue/">Read the public Generative Dialogue idea →</Link></p>
       </section>
 
       <aside className="development-status-note">
         <strong>Current state</strong>
-        <p><em>The Making of The Way</em> is being prepared for publication. The reader text is approved, and print and ebook preparation is underway. Final proofs and the publication date remain to be confirmed.</p>
+        <p><em>The Making of The Way</em> is being prepared for publication. Print and ebook preparation is underway. A publication date has not been announced.</p>
       </aside>
     </InteriorPage>
   );
