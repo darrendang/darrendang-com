@@ -36,7 +36,7 @@ export default function DotsPage() {
           {moves.map(([name, question]) => <Fragment key={name}><dt>{name}</dt><dd>{question}</dd></Fragment>)}
         </dl>
         <p><strong>CREATE</strong> follows the four moves. Put the adapted idea into a decision, a design or a practice, then see what happens when people use it.</p>
-        <p>The method can help with <em>Connect</em>, one of the <Link className="text-link" href="/use-the-way/">Five Movements</Link> in <Link className="text-link" href="/the-way/">The Way</Link>. The public introduction starts with <Link className="text-link" href="/ideas/collect-dots-connect-dots-create-something-new/">Collect Dots. Connect Dots. Create Something New.</Link> The <Link className="text-link" href="/books/dots/">D.O.T.S. book</Link> develops the method through stories.</p>
+        <p>For the fuller method and its examples, see <Link className="text-link" href="/books/dots/">the D.O.T.S. book</Link>. There is also a <Link className="text-link" href="/ideas/collect-dots-connect-dots-create-something-new/">short introduction to the idea</Link>.</p>
       </section>
 
       <PracticeTakeaway theme="connection-and-creation">An idea borrowed from another field earns its place when it helps the people who have to live with your decision.</PracticeTakeaway>

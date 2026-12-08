@@ -14,7 +14,7 @@ export const metadata = pageMetadata(path, {
 export default function GenomePage() {
   return (
     <InteriorPage path={path} eyebrow="Living family knowledge" title="The Dang Genome" titleRole="signature">
-      <p className={styles.lead}>The Dang Genome is a living record of family stories, ideas and decisions. It keeps what Darren Dang learned alongside the people and experiences he learned it from.</p>
+      <p className={styles.lead}>I want my children to be able to find not only what I learned, but who taught me and the experiences that changed my mind. The Dang Genome is where I preserve those connections.</p>
       <p>One thread begins with a Vietnamese word Darren wrote after his mother died. You can read the letter where he used it, the passage where he wrestled with its meaning in English, and a letter about the two people who taught it to him.</p>
 
       <PracticeMap path={path} question="What did Nghĩa mean in one family’s life?" examples={[
@@ -37,9 +37,9 @@ export default function GenomePage() {
 
       <section className={styles.section} aria-labelledby="genome-purpose-title">
         <h2 id="genome-purpose-title">Why keep a lesson with its source?</h2>
-        <p>Knowing who used a word, whom they were remembering and what they saw gives the next person room to form a judgment of their own. That freedom is central to <Link className="text-link" href="/the-way/">The Way</Link>, the philosophy behind the Genome.</p>
-        <p>Dang OS, the private system behind the Genome, keeps track of sources, corrections and permission to publish. This site shares the books, letters and other work selected for readers. Private family records stay with the family.</p>
-        <p>To see how a connection can help with a practical decision, <Link className="text-link" href="/dots/">follow an idea from marketing into preschool planning</Link>.</p>
+        <p>Knowing where a lesson came from helps someone decide whether it still applies to their own life.</p>
+        <p>The record itself is private. The books, letters and other work on this site are selected for public reading. The private records behind them are not part of this website.</p>
+        <p><Link className="text-link" href="/the-way/">The Way</Link> · <Link className="text-link" href="/dots/">An example from my work</Link></p>
       </section>
 
       <PracticeTakeaway theme="family-and-legacy">A word like Nghĩa carries more of a family’s life when the next person can still find the story behind it.</PracticeTakeaway>

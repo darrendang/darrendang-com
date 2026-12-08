@@ -22,7 +22,7 @@ export default function TheWayInMotionPage() {
   return (
     <InteriorPage path={path} eyebrow="The Way in Motion" title="What did the test actually show?">
       <p className={styles.lead}>A court tried software to recognize documents. It fell short of the threshold the team needed. How much does that tell us about the technology, the particular documents or the way the test was run?</p>
-      <p>The Way in Motion is where Darren examines what happens when people put an idea to work. No standalone case study has been published here.</p>
+      <p>These readings look at what happens when an idea meets real evidence. The court example is a published book excerpt; the pension example is hypothetical. No standalone case study has been published here.</p>
 
       <PracticeMap path={path} question="Where does the evidence end?" examples={[
         { href: "/books/dots/what-did-reality-actually-say/", label: "A book excerpt about a pilot", connection: "In the court pilot, the team could say how its particular setup performed on its documents. Read how Darren separates that finding from a broader claim about document recognition." },
@@ -30,7 +30,7 @@ export default function TheWayInMotionPage() {
       ]} />
 
       <section className={styles.section}>
-        <h2>Five questions for reading a case</h2>
+        <h2>When you want to look more closely</h2>
         <dl className={styles.cycle}>
           {questions.map(([name, question]) => <Fragment key={name}><dt>{name}</dt><dd>{question}</dd></Fragment>)}
         </dl>

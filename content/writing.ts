@@ -76,6 +76,8 @@ const papers: WorkListing[] = [
 const letters: WorkListing[] = [
   {
     href: "/letters/know-where-you-came-from-then-keep-going/",
+    publishedOn: "2026-11-12",
+    readingMinutes: 4,
     title: "Know Where You Came From. Then Keep Going.",
     summary: "Returning to letters written after losing both parents, and asking what it means to honor the past while leaving the future open.",
     takeaway: "Knowing what your parents carried can help you decide what belongs in the life you are building.",
@@ -83,6 +85,8 @@ const letters: WorkListing[] = [
   },
   {
     href: "/letters/the-way-is-not-my-way/",
+    publishedOn: "2026-10-14",
+    readingMinutes: 4,
     title: "The Way Is Not My Way",
     summary: "A father hears himself say “when” about a child’s future. Changing the word to “if” changes the question.",
     takeaway: "A father changes “when” to “if” and leaves his child room to choose a different future.",
@@ -97,10 +101,11 @@ const letters: WorkListing[] = [
   },
   {
     href: "/letters/bo-oi/",
+    readingMinutes: 6,
     title: "Bố Ơi",
-    summary: "A letter and a Vietnamese song for Darren’s father, revisiting a promise made twenty-five years earlier.",
+    summary: "A letter for Darren’s father, revisiting a promise made twenty-five years earlier, with original songs in Vietnamese and English.",
     takeaway: "Twenty-five years after making a promise to his father, a son asks how that promise shows up in the way he lives.",
-    detail: "Family letter and song",
+    detail: "Family letter and songs",
   },
   {
     href: "/letters/me-oi/",
@@ -140,7 +145,7 @@ const letters: WorkListing[] = [
 ];
 
 const excerpts: WorkListing[] = [
-  { href: "/books/for-those-who-come-after-us/prologue/", title: "When You Need Me", detail: "For Those Who Come After Us · Prologue", summary: "A father writes for the day his children have a question and he is no longer there to answer." },
+  { href: "/books/for-those-who-come-after-us/prologue/", readingMinutes: 1, title: "When You Need Me", detail: "For Those Who Come After Us · Prologue", summary: "A father writes for the day his children have a question and he is no longer there to answer." },
   { href: "/books/for-those-who-come-after-us/connect-the-dots/", title: "Connect the Dots", detail: "For Those Who Come After Us · Chapter 9", summary: "How a tool from a marketing class helped people choose between competing plans for a preschool system." },
   { href: "/books/for-those-who-come-after-us/integrity-when-it-costs-something/", title: "Integrity When It Costs Something", detail: "For Those Who Come After Us · Chapter 18", summary: "A chapter about integrity and the decisions that put it to the test." },
   { href: "/books/for-those-who-come-after-us/chapter-29-excerpt/", title: "What I Hope You Keep. What I Hope You Change.", detail: "For Those Who Come After Us · Chapter 29", summary: "What should children feel free to keep, question, or change in what they inherit?" },
@@ -149,7 +154,7 @@ const excerpts: WorkListing[] = [
   { href: "/books/wisdom-has-no-rank/the-word-english-could-not-hold/", title: "The Word English Could Not Hold", detail: "Wisdom Has No Rank · Part V", summary: "What the Vietnamese word Nghĩa can carry about family, language, and memory." },
   { href: "/books/dots/the-idea-that-did-not-belong/", title: "The Idea That Did Not Belong", detail: "D.O.T.S. · Prologue", summary: "A question about preschool planning leads to an unexpected idea from marketing." },
   { href: "/books/dots/who-has-no-choice-but-to-be-good-at-this/", title: "Who Has No Choice But to Be Good at This?", detail: "D.O.T.S. · Book excerpt", summary: "Looking outside your own field for people who have already had to solve a similar problem." },
-  { href: "/books/dots/what-did-reality-actually-say/", title: "What Did Reality Actually Say?", detail: "D.O.T.S. · Chapter 15", summary: "A court automation pilot fell short. What did the test actually establish, and what should change?" },
+  { href: "/books/dots/what-did-reality-actually-say/", readingMinutes: 1, title: "What Did Reality Actually Say?", detail: "D.O.T.S. · Chapter 15", summary: "A court automation pilot fell short. What did the test actually establish, and what should change?" },
   { href: "/the-way-forward/prologue/", title: "The Way Was Never the Destination", detail: "The Way Forward · Prologue", summary: "A compass, a stronger starting point, and the freedom to choose your direction." },
 ];
 
