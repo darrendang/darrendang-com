@@ -457,3 +457,19 @@ for (const { url } of manifest.pages) {
     }
   }
 }
+
+// Phase 10F: make professional evidence and long-paper entry points reachable.
+for (const path of ["/papers/building-agency-before-agents/", "/papers/staying-in-sync/", "/papers/building-human-capacity/"]) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  assert(html.includes('href="#executive-summary"') && html.includes('href="#paper-contents"'), "Provide a direct executive-summary and contents link: " + path);
+  assert(html.includes('id="executive-summary"') && html.includes('id="paper-contents"'), "Keep the paper's entry points reachable: " + path);
+}
+const professionalPapers = await readFile("out/papers/index.html", "utf8");
+assert(professionalPapers.includes('href="#short-essays"') && professionalPapers.includes('id="short-essays"'), "Offer direct access to shorter essays");
+const professionalAbout = await readFile("out/about/index.html", "utf8");
+assert(professionalAbout.includes("https://www.ocers.org/post/darren-dang") && professionalAbout.includes('id="professional-background"'), "Keep independently sourced professional biography visible");
+const professionalSpeaking = await readFile("out/speaking/index.html", "utf8");
+assert(professionalSpeaking.includes("https://www.ncpers.org/events/from-experimentation-to-enterprise-building-an-ai-strategy-for-public-pension-systems") && professionalSpeaking.includes("https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/"), "Keep organizer and recorded interview links");
+const appliedBoardPaper = await readFile("out/papers/from-ai-experiments-to-institutional-capability/index.html", "utf8");
+for (const id of ["paper-summary", "board-discussion", "paper-references"]) assert(appliedBoardPaper.includes('href="#' + id + '"') && appliedBoardPaper.includes('id="' + id + '"'), "Keep direct board-paper access: " + id);
+assert(appliedBoardPaper.includes("September 2026 revision") && appliedBoardPaper.includes("do not necessarily represent the official position of OCERS"), "Preserve revision precision and institutional independence");

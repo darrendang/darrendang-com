@@ -7,15 +7,10 @@ export const metadata = pageMetadata("/independence/", {
 });
 
 export default function Independence(){return <InteriorPage path="/independence/" eyebrow="Editorial independence" title="Ideas shared in Darren's own voice.">
-  <p className="lead">DarrenDang.com is an independent intellectual and publishing platform for Darren&apos;s personal ideas, writing, books, papers, talks, and reflections.</p>
-  <h2>Professional experience informs the thinking. It does not make the thinking an official institutional position.</h2>
-  <p>Darren currently serves as Chief Technology Officer at the Orange County Employees Retirement System. His work in public institutions, technology, data, cybersecurity, modernization, artificial intelligence, governance, and organizational capability naturally shapes the questions he thinks about.</p>
-  <p>Unless expressly stated otherwise, the views and ideas on this site are Darren&apos;s own and do not necessarily represent OCERS, NCPERS, or any other institution, employer, association, conference, or organization with which he is affiliated.</p>
-  <h2>Ideas first. Not a consulting-sales site.</h2>
-  <p>While Darren serves in public employment, this site is intended to share useful thinking—not to market a private consulting business, sell advisory services, generate commercial leads, or imply that Darren&apos;s public role endorses any private enterprise.</p>
-  <p>References to frameworks or institutional ideas are presented as thought leadership and public thesis. Detailed implementation methods, institution-specific practices, and proprietary tools are intentionally not published here.</p>
-  <h2>Public thesis. Private method.</h2>
-  <p>The purpose is to teach the logic generously while protecting implementation selectively. Readers should adapt ideas to their own laws, policies, duties, risk tolerances, governance structures, institutional context, and professional judgment.</p>
-  <h2>The standard</h2>
-  <p>The site should earn trust through the usefulness of the ideas, the clarity of the reasoning, the quality of the evidence, and an honest account of where Darren&apos;s perspective comes from—not through promotional claims or borrowed institutional authority.</p>
+  <p className="lead">The writing, books and personal reflections on DarrenDang.com are independent expressions of Darren Dang&apos;s views.</p>
+  <h2>Institutional independence</h2>
+  <p>Darren serves as Chief Technology Officer at the Orange County Employees Retirement System. His professional experience informs his writing. Unless explicitly identified as an official institutional presentation, the views here do not necessarily represent OCERS, NCPERS or any other affiliated institution, employer, association or organization.</p>
+  <h2>Public writing, not consulting sales</h2>
+  <p>While Darren serves in public employment, this website is for sharing ideas and writing, not marketing private consulting services, generating commercial leads or implying that his public role endorses a private enterprise.</p>
+  <p>Published frameworks and papers offer personal perspectives and public principles. Detailed proprietary methods and nonpublic institution-specific information are not published here. Readers remain responsible for applying the ideas in accordance with their own laws, policies, duties, risks and professional judgment.</p>
 </InteriorPage>}

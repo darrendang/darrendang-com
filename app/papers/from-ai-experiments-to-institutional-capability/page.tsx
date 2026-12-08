@@ -53,9 +53,9 @@ export default function PaperPage(){return <InteriorPage path="/papers/from-ai-e
   <WorkStructuredData kind="Article" name="From AI Experiments to Institutional Capability" path="/papers/from-ai-experiments-to-institutional-capability/" description={metadata.description} image="/images/site-social-preview.png" />
   <section className="paper-hero-copy">
     <p className="paper-subtitle">A Stewardship Agenda for Public Pension Boards and Executive Leaders</p>
-    <p>Darren Dang · September 2026 revision · Version 1.1</p>
+    <p>Darren Dang · September 2026 revision · Version 1.1 · About 9 min read</p>
     <div className="paper-governing-question"><small>Governing question</small><strong>How can a public pension system turn AI possibility into durable public value without outrunning trust?</strong></div>
-    <div className="actions"><Link className="button button-dark" href="/dots/">See the D.O.T.S. connection</Link><Link className="text-link" href="/papers/">All Papers →</Link></div>
+    <div className="actions"><a className="button button-dark" href="#paper-summary">Read the central argument</a><a className="text-link" href="#board-discussion">Board discussion questions</a><a className="text-link" href="#paper-references">References</a><Link className="text-link" href="/papers/">All papers</Link></div>
   </section>
 
   <section className="paper-independence-note">
@@ -67,7 +67,7 @@ export default function PaperPage(){return <InteriorPage path="/papers/from-ai-e
     <p><strong>Version 1.1.</strong> The September 2026 alignment preserves the original thesis and structure while making explicit three institutional-AI principles sharpened through subsequent work.</p>
   </section>
 
-  <section className="paper-section">
+  <section className="paper-section" id="paper-summary">
     <div className="eyebrow bronze">The answer first</div>
     <h2>Activity is not capability.</h2>
     <p className="lead">Public institutions do not need more AI activity. They need the institutional capability to decide what to explore, what to stop, what to scale, and when to rebalance—and to explain those decisions with evidence.</p>
@@ -162,17 +162,17 @@ export default function PaperPage(){return <InteriorPage path="/papers/from-ai-e
     <blockquote className="paper-pullquote">Make technology a force that elevates people and mission.</blockquote>
   </section>
 
-  <section className="paper-section">
+  <section className="paper-section" id="board-discussion">
     <div className="eyebrow bronze">Public discussion guide</div>
     <h2>Questions for the next board conversation.</h2>
     <div className="discussion-grid">{discussionQuestions.map(([title,copy])=><article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
   </section>
 
-  <section className="paper-section paper-sources">
+  <section className="paper-section paper-sources" id="paper-references">
     <div className="eyebrow bronze">Authoritative public references</div>
     <h2>Sources and further reading.</h2>
     <ol>
-      <li>National Conference on Public Employee Retirement Systems (NCPERS), <em>From Experimentation to Enterprise: Building an AI Strategy for Public Pension Systems</em>, July 30, 2026.</li>
+      <li>National Conference on Public Employee Retirement Systems (NCPERS), <em><a href="https://www.ncpers.org/events/from-experimentation-to-enterprise-building-an-ai-strategy-for-public-pension-systems">From Experimentation to Enterprise: Building an AI Strategy for Public Pension Systems</a></em>, July 30, 2026.</li>
       <li>Office of Management and Budget, Memorandum M-25-21, <em>Accelerating Federal Use of AI through Innovation, Governance, and Public Trust</em>, April 3, 2025.</li>
       <li>California State Teachers&apos; Retirement System, <em>CEO Report: Enterprise Technology Governance and Artificial Intelligence Oversight</em>, March 5, 2026.</li>
       <li>National Institute of Standards and Technology, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em> and associated resources.</li>

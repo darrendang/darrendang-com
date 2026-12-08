@@ -48,11 +48,13 @@ export default function StayingInSync() {
         <p className={styles.subtitle}>{subtitle}</p>
         <p className={styles.byline}>Darren Dang · <time dateTime={published}>November 15, 2026</time> · About 11 min read</p>
         <div className={styles.links}>
-          <a className="button button-dark" href={pdf} download>Download PDF</a>
-          <Link href="/papers/building-agency-before-agents/">Companion paper · Building Agency Before Agents</Link>
+          <a className="button button-dark" href="#executive-summary">Read the executive summary</a>
+          <a href="#paper-contents">Contents</a>
+          <a href={pdf} download>Download PDF</a>
+          <Link href="/papers/">All papers</Link>
         </div>
       </header>
-      <nav className={styles.contents} aria-label="On this page">
+      <nav id="paper-contents" className={styles.contents} aria-label="On this page">
         <h2>On this page</h2>
         <ul>
           <li><a href="#executive-summary">Executive Summary</a></li>

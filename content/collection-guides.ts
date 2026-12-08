@@ -27,17 +27,17 @@ export const letterGuide = [
 export const paperGuide = [
   readingStep(
     "/papers/building-agency-before-agents/",
-    "Before an agent acts",
+    "Longer paper · Delegation",
     "Start with a decision you might delegate. Who can authorize an AI agent to act, see what it did, and stop it if something goes wrong?",
   ),
   readingStep(
     "/papers/staying-in-sync/",
-    "When the work changes hands",
+    "Longer paper · Workflow",
     "An AI tool prepares a case in minutes. Now follow it to the reviewer. If the file joins a longer queue, what did the member waiting for an answer gain?",
   ),
   readingStep(
     "/papers/building-human-capacity/",
-    "When time comes back",
+    "Longer paper · Human development",
     "Suppose the team really does save those hours. Who gets time to learn a harder part of the job, coach a colleague, or make the service better?",
   ),
 ];
@@ -45,12 +45,12 @@ export const paperGuide = [
 export const foundationEssays = [
   readingStep(
     "/papers/critical-thinking-is-king/",
-    "Examine an answer",
+    "Short essay · Judgment",
     "Use some of that time to examine an AI answer together. Which assumption would change the decision if it turned out to be wrong?",
   ),
   readingStep(
     "/papers/leadership-as-an-anchor-amid-change/",
-    "Lead through the change",
+    "Short essay · Leadership",
     "A new tool gives one colleague room to try something harder and leaves another wondering whether their experience still counts. What does each need from a leader?",
   ),
 ];

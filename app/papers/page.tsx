@@ -16,16 +16,19 @@ export default function PapersPage() {
       path={path}
       title={title}
       description={description}
-      introduction="These five papers examine a shared problem: how can institutions use AI to improve public service without weakening the judgment of the people responsible for it? Follow the work from permission to act, through the handoff and the time saved, to the decisions people make and how leaders help them through change."
+      introduction="I write about questions I keep encountering at work: how to make better decisions, develop people and use technology to improve the service we provide. Some of these are short reflections. Others take a longer look at how institutions can put an idea into practice."
       format="Paper"
       takeaway="The value of AI shows up in the decisions people can make and the service someone actually receives."
       themeHref="/writing/#leadership-and-people"
-      themeLabel="Follow the leadership and people map"
+      themeLabel="More on leadership and people"
     >
+      <nav className={styles.companion} aria-label="Choose a paper by length">
+        <a href="#reading-guide">Longer papers</a> · <a href="#short-essays">Short essays</a> · <a href="#pension-boards">For public pension boards</a>
+      </nav>
       <CollectionGuide
         id="reading-guide"
-        question="Five questions for responsible AI adoption"
-        steps={[...paperGuide, ...foundationEssays]}
+        question="Five readings on leadership and AI"
+        steps={[...paperGuide, ...foundationEssays.map((essay, index) => index === 0 ? { ...essay, id: "short-essays" } : essay)]}
       />
       <section className={styles.related} aria-labelledby="pension-boards">
         <h2 id="pension-boards">{appliedPaper.label}</h2>
