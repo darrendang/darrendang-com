@@ -499,9 +499,9 @@ for (const [from,to,optional] of [
   ["/letters/the-way-is-not-my-way/","/letters/know-where-you-came-from-then-keep-going/","/ideas/leadership-is-not-indispensability/"],
 ]) {
   const html=await readFile("out"+from+"index.html","utf8");
-  const close=html.match(/<aside\\b[^>]*\\bdata-writing-close[^>]*>([\\s\\S]*?)<\\/aside>/)?.[1]??"";
-  const primary=close.match(/<a\\b[^>]*\\bdata-next-title[^>]*>/)?.[0]??"";
+  const close=html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1]??"";
+  const primary=close.match(/<a\b[^>]*\bdata-next-title[^>]*>/)?.[0]??"";
   assert.equal(attribute(primary,"href"),to,"Natural family continuation: "+from);
-  const related=html.match(/<details\\b[^>]*\\bdata-further-reading[^>]*>([\\s\\S]*?)<\\/details>/)?.[1]??"";
+  const related=html.match(/<details\b[^>]*\bdata-further-reading[^>]*>([\s\S]*?)<\/details>/)?.[1]??"";
   assert(related.includes('href="'+optional+'"'),"Keep the original cross-domain connection optional: "+from);
 }
