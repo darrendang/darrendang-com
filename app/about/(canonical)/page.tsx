@@ -36,6 +36,12 @@ export default function About() {
           <p>I began writing because I wanted some of the thinking behind my choices to remain available to my children after the conversation ended. That became my first book, <Link className="text-link" href="/books/for-those-who-come-after-us/">For Those Who Come After Us</Link>.</p>
         </div>
       </div>
+      <details className={styles.more}>
+        <summary>Professional background and education</summary>
+        <p>My education took me from engineering at Caltech and MIT to business at UCLA Anderson and executive education at Wharton. More than 25 years in public service have brought technology, finance and governance together in my work.</p>
+        <p>Before joining OCERS, I served as Deputy Court Executive Officer and Acting Chief Data Officer at Orange County Superior Court. My work there included data infrastructure, operational reporting and the use of AI to improve access to services.</p>
+        <p><a className="text-link" href="https://www.ocers.org/post/darren-dang">Official OCERS biography</a> · <Link className="text-link" href="/speaking/">Selected talks and interviews</Link> · <Link className="text-link" href="/papers/">Papers on leadership and AI</Link></p>
+      </details>
       <PracticeMap
         path="/about/"
         pageIdentity={profileIdentity}

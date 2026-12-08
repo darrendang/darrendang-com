@@ -169,32 +169,25 @@ Then go a little farther than me.`;
 export default function Book() {
   return (
     <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us">
-      <div className="book-detail-grid">
+      <div className="development-book-grid">
         <div>
-          <div className="book-covers" aria-label="Front and back covers of For Those Who Come After Us">
+          <div className="development-cover-wrap" aria-label="Front cover of For Those Who Come After Us">
             <Image
               src="/images/for-those-who-come-after-us-front-book-v3.webp"
               width={360}
               height={576}
               alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang."
-              className="book-page-cover"
-              sizes="(max-width: 900px) 47vw, 24vw"
+              className="development-cover"
+              sizes="(max-width: 900px) 76vw, 34vw"
               priority
-            />
-            <Image
-              src="/images/for-those-who-come-after-us-back.webp"
-              width={300}
-              height={450}
-              alt="Back cover of For Those Who Come After Us: A Life in Lessons."
-              className="book-page-cover book-page-back"
-              sizes="(max-width: 900px) 42vw, 21vw"
             />
           </div>
           <p className="book-caption">Published cover artwork for <em>For Those Who Come After Us — A Life in Lessons</em>.</p>
         </div>
 
-        <div className="book-detail-copy">
+        <div className="development-copy book-detail-copy">
           <p className="lead"><em>A Life in Lessons</em></p>
+          <p>For parents, mentors and anyone wondering what to leave behind beyond material things, these short chapters offer stories to think with rather than instructions to follow.</p>
           <p>No one can leave the next generation an answer for every situation. The next best thing is to leave behind some of the thinking that helped us find our way.</p>
 
           <blockquote className="book-quote">The road we walk today becomes the path for those who follow.</blockquote>
@@ -210,7 +203,7 @@ export default function Book() {
 
           <h2>Beyond the book</h2>
           <p>What we inherit is not a script. It is a starting map—routes others traveled, hazards they discovered, landmarks worth remembering, and questions they could not answer for us. The next generation still has to decide where to go.</p>
-          <p>The book is the first completed book-length expression in a larger body of work. DarrenDang.com connects its lessons to evolving ideas, later books, Letters, talks, Papers, and The Way in Motion.</p>
+          <p>You can read this book on its own. If a story raises a question you want to explore further, the other books, letters and essays offer different places to continue.</p>
           <div className="book-detail-actions">
             <Link className="button button-light" href="#inside-the-book">Read Inside the Book</Link>
             <Link className="text-link" href="/books/">Explore the wider body of work →</Link>
@@ -219,27 +212,6 @@ export default function Book() {
       </div>
 
       <BookPurchase bookId="book1" />
-
-      <MusicCompanion
-        eyebrow="Listen · Songs from Book 1"
-        title="Hear the book another way."
-        description="The book carries the full stories and arguments. These songs are musical interpretations of two related movements: what one generation hopes to leave, and what the next generation must make its own."
-        tracks={[
-          {
-            title: "For Those Who Come After Us",
-            src: "/audio/for-those-who-come-after-us.mp3",
-            description: "The emotional signature of Book 1: what we hope can remain useful after the conversation ends.",
-            lyrics: forThoseWhoComeAfterUsLyrics,
-          },
-          {
-            title: "Take the Best",
-            src: "/audio/Song-Take-The-Best.mp3",
-            description: "A parent-and-child conversation about inheritance with agency: keep your roots, choose your steps, and leave a little light for whoever comes next.",
-            lyrics: takeTheBestLyrics,
-          },
-        ]}
-        note="The songs are companion interpretations, not substitutes for the book. Nothing plays automatically."
-      />
 
       <section className="book-samples" id="inside-the-book" aria-labelledby="inside-the-book-title">
         <div className="book-samples-intro">
@@ -262,6 +234,27 @@ export default function Book() {
         </div>
         <p className="sample-note">The final handoff remains in the book. These selections are meant to open the door, not replace the journey.</p>
       </section>
+
+      <MusicCompanion
+        eyebrow="Listen · Songs from Book 1"
+        title="Hear the book another way."
+        description="The book carries the full stories and arguments. These songs are musical interpretations of two related movements: what one generation hopes to leave, and what the next generation must make its own."
+        tracks={[
+          {
+            title: "For Those Who Come After Us",
+            src: "/audio/for-those-who-come-after-us.mp3",
+            description: "The emotional signature of Book 1: what we hope can remain useful after the conversation ends.",
+            lyrics: forThoseWhoComeAfterUsLyrics,
+          },
+          {
+            title: "Take the Best",
+            src: "/audio/Song-Take-The-Best.mp3",
+            description: "A parent-and-child conversation about inheritance with agency: keep your roots, choose your steps, and leave a little light for whoever comes next.",
+            lyrics: takeTheBestLyrics,
+          },
+        ]}
+        note="The songs are companion interpretations, not substitutes for the book. Nothing plays automatically."
+      />
 
       <ConnectedDots
         intro="Book 1 is an artifact inside a wider graph. Its questions about inheritance, legacy, learning, and handoff continue in Letters, later books, and the constitutional agency of Your Way."

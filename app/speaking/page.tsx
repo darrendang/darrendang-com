@@ -36,8 +36,12 @@ export default function Speaking() {
       ]} />
 
       <section className={styles.section}>
-        <h2>Hear Darren in conversation</h2>
-        <p>On the <em>Data Driven Leadership</em> podcast, Darren discussed how Orange County Superior Court used data to make the case for resources. That part of the conversation begins at 13:20.</p>
+        <h2>Selected public appearances</h2>
+        <h3>From Experimentation to Enterprise: Building an AI Strategy for Public Pension Systems</h3>
+        <p>July 30, 2026 · NCPERS webinar with OCERS CEO Steve Delaney. The discussion covers use-case selection, governance, cybersecurity, staff readiness and public trust.</p>
+        <p><a className="text-link" href="https://www.ncpers.org/events/from-experimentation-to-enterprise-building-an-ai-strategy-for-public-pension-systems">Event information</a> · <a className="text-link" href="https://www.youtube.com/watch?v=L1b0H6-DXS0">Watch the recorded webinar</a></p>
+        <h3>How Orange County Courts’ Data Modernization Became a Benchmark of Judicial Innovation</h3>
+        <p>October 2024 · On the <em>Data Driven Leadership</em> podcast, Darren discussed how Orange County Superior Court used data to make the case for resources. That part of the conversation begins at 13:20.</p>
         <a className="text-link" href="https://resultant.com/podcasts/how-orange-county-courts-data-modernization-became-a-benchmark-of-judicial-innovation/">Listen to the October 2024 episode or read the transcript</a>
       </section>
 

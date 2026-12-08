@@ -16,7 +16,7 @@ export default function PapersPage() {
       path={path}
       title={title}
       description={description}
-      introduction="The Way Papers follow AI into a working organization. A leader gives a tool permission to act. Someone else receives the work. What changes for the people doing the job and the people they serve?"
+      introduction="These five papers examine a shared problem: how can institutions use AI to improve public service without weakening the judgment of the people responsible for it? Follow the work from permission to act, through the handoff and the time saved, to the decisions people make and how leaders help them through change."
       format="Paper"
       takeaway="The value of AI shows up in the decisions people can make and the service someone actually receives."
       themeHref="/writing/#leadership-and-people"
@@ -24,16 +24,9 @@ export default function PapersPage() {
     >
       <CollectionGuide
         id="reading-guide"
-        question="What happens after a team gives AI a job?"
-        steps={paperGuide}
+        question="Five questions for responsible AI adoption"
+        steps={[...paperGuide, ...foundationEssays]}
       />
-      <details className={styles.essays}>
-        <summary>Continue with two short essays on judgment and leadership</summary>
-        <CollectionGuide
-          question="What do people need from their leader as the work changes?"
-          steps={foundationEssays}
-        />
-      </details>
       <section className={styles.related} aria-labelledby="pension-boards">
         <h2 id="pension-boards">{appliedPaper.label}</h2>
         <a href={appliedPaper.href}>{appliedPaper.title}</a>

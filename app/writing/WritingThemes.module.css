@@ -151,3 +151,7 @@
 .collections a { padding-block: .25rem; text-underline-offset: .2em; text-decoration: underline; }
 
 .mapLinks { display: flex; flex-wrap: wrap; column-gap: 1.5rem; align-items: baseline; }
+
+.themeLink, .stepLabel { display: flex; align-items: center; gap: .45rem; }
+.themeLink svg, .stepLabel svg { flex: 0 0 auto; color: var(--navy); }
+.themeLink svg { width: 1.15rem; height: 1.15rem; }

@@ -22,7 +22,7 @@ export default function TheWayForwardPage() {
           <p className="book-hook">Learning, Discovering, Creating, and Passing It On</p>
           <h2>What will you do with all of this?</h2>
           <p className="lead">What we inherit becomes a starting point. What we learn, question, create, and choose to pass forward gives it new possibility.</p>
-          <p>This book brings the earlier journeys together as a compass for the reader. Fifteen chapters, five Compass Checks, and four diagrams connect reflection with choices that must meet real life.</p>
+          <p>For anyone at a crossroads, or wondering what to do with the lessons of a lifetime, this book offers a way to reflect before making a choice. Fifteen chapters, five Compass Checks and four diagrams connect that reflection with everyday decisions.</p>
           <Link className="button button-dark" href="/the-way-forward/prologue/">Read a prologue excerpt</Link>
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function TheWayForwardPage() {
 
       <aside className="development-status-note">
         <strong>Current state</strong>
-        <p><em>The Way Forward</em> is in developmental review. This selected preview introduces the work in progress; final publication timing remains to be confirmed.</p>
+        <p><em>The Way Forward</em> is forthcoming. The selected prologue introduces the work in progress. A publication date has not been announced.</p>
       </aside>
 
       <section className="genome-invitation">

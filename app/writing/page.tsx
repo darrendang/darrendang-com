@@ -9,6 +9,7 @@ import { CollectionStructuredData } from "@/components/CollectionGuide";
 import { ReadingFragmentLink } from "@/components/ReadingFragmentLink";
 import discovery from "@/components/Discovery.module.css";
 import styles from "./WritingThemes.module.css";
+import { ThemeIcon, WorkIcon } from "@/components/EditorialIcon";
 
 const path = "/writing/";
 const featuredTheme = "judgment-and-agency";
@@ -55,7 +56,7 @@ export default function WritingPage() {
               <ul role="list">
                 {writingThemes.map(({ id, title, steps }) => (
                   <li key={id} data-theme-choice={id}>
-                    <ReadingFragmentLink className={styles.themeLink} href={`#${id}`}>{title}<span aria-hidden="true"> →</span></ReadingFragmentLink>
+                    <ReadingFragmentLink className={styles.themeLink} href={`#${id}`}><ThemeIcon theme={id} />{title}<span aria-hidden="true"> →</span></ReadingFragmentLink>
                     <Link className={styles.featureLink} href={steps[0].work.href}>{steps[0].work.title}</Link>
                   </li>
                 ))}
@@ -70,7 +71,7 @@ export default function WritingPage() {
                   <ol aria-label="Suggested reading order" className={styles.stops} role="list">
                     {steps.map(({ work, label, connection }) => (
                       <li key={work.href}>
-                        <p className={styles.stepLabel}>{label}</p>
+                        <p className={styles.stepLabel}><WorkIcon href={work.href} />{label}</p>
                         <h3><Link href={work.href}>{work.title}</Link></h3>
                         <span className={styles.format}>{work.format}</span>
                         <p className={styles.connection}>{connection}</p>

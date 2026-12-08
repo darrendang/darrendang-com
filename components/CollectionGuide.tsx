@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { siteUrl } from "@/lib/seo";
 import styles from "./CollectionGuide.module.css";
+import { WorkIcon } from "./EditorialIcon";
 
 type WorkLink = { href: string; title: string };
 export type CollectionStep = WorkLink & { label: string; connection: string };
@@ -22,7 +23,7 @@ export function CollectionGuide({ id, question, introduction, steps }: GuideProp
         {steps.map(({ href, title, label, connection }) => (
           <li key={href}>
             <div className={styles.stop}>
-              <span className={styles.label}>{label}</span>
+              <div className={styles.labelRow}><WorkIcon href={href} /><span className={styles.label}>{label}</span></div>
               <h3><Link href={href}>{title}</Link></h3>
             </div>
             <p>{connection}</p>
