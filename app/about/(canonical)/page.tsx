@@ -33,7 +33,7 @@ export default function About() {
         <div className={styles.prose}>
           <p className={styles.lead}>Much of my life has taken me between Vietnam and America, engineering and business, technology and public service. Becoming a husband and father changed how I understood what my parents had given me.</p>
           <p>My work has taken me through private technology, consulting, education, courts and public pensions. I now serve as Chief Technology Officer at the Orange County Employees Retirement System (OCERS). What interests me most is how we can help people do their work better and serve others more effectively.</p>
-          <p>For much of my career that has meant making information easier to use. AI has widened that question: how can technology help us build people's judgment and capability, rather than simply do more work for them?</p>
+          <p>For much of my career that has meant making information easier to use. AI has widened that question: how can technology help us build people&apos;s judgment and capability, rather than simply do more work for them?</p>
           <p>I began writing because I wanted some of the thinking behind my choices to remain available to my children after the conversation ended. That became my first book, <Link className="text-link" href="/books/for-those-who-come-after-us/">For Those Who Come After Us</Link>.</p>
         </div>
       </div>
