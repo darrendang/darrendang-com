@@ -71,7 +71,7 @@ export default function Home() {
               return (
                 <Link href={href} key={href} className={index === 0 ? styles.bookPick : styles.pick}>
                   {index === 0 && <Image src="/images/wisdom-has-no-rank-cover.webp"
-                    width={360} height={540} sizes="128px" alt="" />}
+                    width={360} height={540} unoptimized alt="" />}
                   <div>
                     <span className={styles.label}>{label}</span>
                     <h3>{work.title}</h3>

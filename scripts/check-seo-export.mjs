@@ -473,3 +473,18 @@ assert(professionalSpeaking.includes("https://www.ncpers.org/events/from-experim
 const appliedBoardPaper = await readFile("out/papers/from-ai-experiments-to-institutional-capability/index.html", "utf8");
 for (const id of ["paper-summary", "board-discussion", "paper-references"]) assert(appliedBoardPaper.includes('href="#' + id + '"') && appliedBoardPaper.includes('id="' + id + '"'), "Keep direct board-paper access: " + id);
 assert(appliedBoardPaper.includes("September 2026 revision") && appliedBoardPaper.includes("do not necessarily represent the official position of OCERS"), "Preserve revision precision and institutional independence");
+
+// Phase 10G: direct discovery, exact public dates and unchanged privacy boundaries.
+const writingDiscovery = await readFile("out/writing/index.html", "utf8");
+assert(writingDiscovery.includes('href="#recent-writing"') && writingDiscovery.includes('id="recent-writing"'), "Recent writing is reachable from the Writing page shortcuts");
+for (const [path, day] of [["/letters/the-way-is-not-my-way/", "2026-10-14"], ["/letters/know-where-you-came-from-then-keep-going/", "2026-11-12"]]) {
+  const html = await readFile("out" + path + "index.html", "utf8");
+  assert(schemaObjects(html).some(item => item["@type"] === "Article" && item.datePublished === day), "Catalog date matches the letter's public article date: " + path);
+  assert(writingDiscovery.includes('dateTime="' + day + '"') || writingDiscovery.includes('datetime="' + day + '"'), "Expose the supported date in the writing catalog: " + path);
+}
+for (const slug of ["leadership", "personal-discovery"]) {
+  const html = await readFile("out/reading-paths/" + slug + "/index.html", "utf8");
+  assert(html.includes("Three suggested readings") && html.includes("min read"), "Preserve optional reading paths and provide known reading estimates");
+}
+const privacyDiscovery = await readFile("out/privacy/index.html", "utf8");
+assert(privacyDiscovery.includes("Public reader submissions and feedback are currently closed") && privacyDiscovery.includes("GitHub Pages") && privacyDiscovery.includes("in your browser"), "Explain current public browsing separately from former intake");

@@ -74,7 +74,7 @@ export const writingThemes: WritingTheme[] = [
     id: "wisdom-and-learning",
     searchTitle: "Wisdom, Teachability and Lifelong Learning",
     answer: "Wisdom has no rank. A child, a colleague or a former mentee can notice something an experienced person has missed. Listening to a correction makes learning possible at every stage of life.",
-    context: "In the first story a daughter remembers something her father would rather have forgotten. In the second, a mentor realizes how much he has learned from someone he once taught.",
+    context: "A daughter remembers the family dinner rule differently from her father. In another story, a mentor learns from someone he once taught.",
     bridge: { themeId: "leadership-and-people", explanation: "The Person I Developed Developed Me also belongs to the leadership theme. The story asks what a leader can learn when someone else takes responsibility." },
     title: "Wisdom & learning",
     question: "Who sees something you have missed?",
@@ -175,7 +175,7 @@ export const writingThemes: WritingTheme[] = [
     id: "leadership-and-people",
     searchTitle: "Leadership, Change and Human Capacity",
     answer: "Leadership through change means helping people develop the judgment and skills to act responsibly. Time recovered through technology can be reinvested in learning rather than treated only as a productivity gain.",
-    context: "An announcement about AI may mean opportunity to one employee and uncertainty to another. The readings connect listening to those concerns, making room for development and sharing the reasoning behind the work so that colleagues can use it.",
+    context: "The readings consider how employees may experience the same AI change differently, how time saved could support learning, and how colleagues can share the reasoning behind their work.",
     bridge: { themeId: "wisdom-and-learning", explanation: "The Person I Developed Developed Me connects leadership with teachability. A leader can learn from the people they have helped develop." },
     title: "Leadership & people",
     question: "How can a team grow more capable as its work changes?",
@@ -184,7 +184,7 @@ export const writingThemes: WritingTheme[] = [
       {
         label: "Listen to the team",
         work: work("/papers/leadership-as-an-anchor-amid-change/"),
-        connection: "Two employees hear about the same AI tool. One sees a chance to learn, while the other wonders whether twenty years of experience still counts.",
+        connection: "Imagine two employees hearing about the same AI tool. One sees a chance to learn; the other wonders whether twenty years of experience still counts.",
       },
       {
         label: "Give learning time",
@@ -216,7 +216,7 @@ export const writingThemes: WritingTheme[] = [
       {
         label: "Follow the handoff",
         work: work("/papers/staying-in-sync/"),
-        connection: "An AI tool can prepare cases faster than a reviewer can check them. Follow a case to the person who gets it next.",
+        connection: "In the hypothetical pension example, the tool drafts replies faster than staff can check them. The next handoff determines whether the member benefits.",
       },
       {
         label: "Locate the decision",

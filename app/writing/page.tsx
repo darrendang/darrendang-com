@@ -43,10 +43,11 @@ export default function WritingPage() {
           <Breadcrumbs path={path} title="Writing" tone="paper" />
           <header className={discovery.intro}>
             <h1>Writing</h1>
-            <p>A correction at the dinner table has something to teach a leader. An idea from marketing can help plan a preschool. Explore the questions that connect Darren Dang’s books, letters and papers.</p>
+            <p>I write about family, learning, leadership and technology. Some stories connect across those subjects in ways I did not expect. Explore one of those connections, browse recent work or find something by title.</p>
           </header>
           <nav className={styles.shortcuts} aria-label="On this page">
-            <ReadingFragmentLink href={`#${featuredTheme}`}>See a reading map <span aria-hidden="true">↓</span></ReadingFragmentLink>
+            <ReadingFragmentLink href="#themes">Explore by theme <span aria-hidden="true">↓</span></ReadingFragmentLink>
+            <ReadingFragmentLink href="#recent-writing">Recent writing <span aria-hidden="true">↓</span></ReadingFragmentLink>
             <ReadingFragmentLink href="#catalog">Search all writing <span aria-hidden="true">↓</span></ReadingFragmentLink>
           </nav>
           <div className={styles.explorer} data-theme-explorer="">
@@ -88,7 +89,7 @@ export default function WritingPage() {
                     <ul>{furtherWorks.map((work) => <li key={work.href}><Link href={work.href}>{work.title}</Link> <span>{work.format}</span></li>)}</ul>
                   </details>
                   <div className={styles.mapLinks}>
-                    <Link className={styles.back} data-theme-detail="" href={themePagePath(id)}>Explore {title.toLowerCase()} in depth <span aria-hidden="true">→</span></Link>
+                    <Link className={styles.back} data-theme-detail="" href={themePagePath(id)}>More on {title.toLowerCase()} <span aria-hidden="true">→</span></Link>
                     <ReadingFragmentLink className={styles.back} href="#themes">Choose another theme <span aria-hidden="true">↑</span></ReadingFragmentLink>
                   </div>
                 </section>
@@ -97,7 +98,7 @@ export default function WritingPage() {
           </div>
 
           <section className={styles.recent} aria-labelledby="recent-writing">
-            <h2 id="recent-writing">Recent writing</h2>
+            <h2 id="recent-writing" tabIndex={-1}>Recent writing</h2>
             <ul role="list">
               {recent.map(work => <li key={work.href}>
                 <WorkIcon href={work.href} />
@@ -106,11 +107,11 @@ export default function WritingPage() {
             </ul>
           </section>
 
-          <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading">
+          <section className={styles.catalog} id="catalog" aria-labelledby="catalog-heading" tabIndex={-1}>
             <h2 id="catalog-heading">Find a particular work</h2>
             <WritingIndex works={catalog} compact />
             <nav className={styles.collections} aria-label="Reading guides by collection">
-              <span>Collection guides</span>
+              <span>Browse by format</span>
               <Link href="/books/">Books</Link>
               <Link href="/letters/">Letters</Link>
               <Link href="/papers/">Papers</Link>

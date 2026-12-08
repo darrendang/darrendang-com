@@ -23,7 +23,7 @@ const movements = [
 export default function UseTheWayPage() {
   return (
     <InteriorPage path={path} eyebrow="Use The Way" title="Five questions to bring to a decision">
-      <p className={styles.lead}>The Five Movements help you draw on what you know, hear another perspective and decide what to do. Start with the question that matters to you. A new detail can send you back to an earlier one.</p>
+      <p className={styles.lead}>When I am working through a difficult choice, I find it useful to revisit what I know, what I might have missed and who else can help me see it differently. These five questions are an optional way to do that, not a prescribed sequence.</p>
       <section className={styles.section}>
         <h2>One dinner, two memories</h2>
         <p>Darren remembered following his daughter’s rule about phones at dinner. Madison remembered him putting his phone down and picking it up again. Imagine you are writing a family story and someone remembers it differently. What belongs on the page?</p>

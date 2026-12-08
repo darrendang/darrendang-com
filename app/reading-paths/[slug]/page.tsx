@@ -36,6 +36,7 @@ export default async function ReadingPathPage({ params }: Props) {
             <p className={styles.sectionLabel}>Reading path</p>
             <h1>{path.title}</h1>
             <p>{path.introduction}</p>
+            <p className={styles.itemLabel}>Three suggested readings. Start anywhere, stop whenever you like. Reading times exclude optional audio and related material.</p>
           </header>
           <ol className={styles.stops} aria-label="Suggested reading order">
             {path.stops.map(({ prompt, href, work }, index) => (
@@ -45,7 +46,7 @@ export default async function ReadingPathPage({ params }: Props) {
                     <p className={styles.prompt}>{prompt}</p>
                     <h2><a href={`${href}?path=${path.slug}`}>{work.title}</a></h2>
                     <p className={styles.stopDescription}>{work.summary}</p>
-                    <span className={styles.itemLabel}>{work.format}{work.detail && ` / ${work.detail}`}</span>
+                    <span className={styles.itemLabel}>{work.format}{work.detail && ` / ${work.detail}`}{work.readingMinutes && ` · About ${work.readingMinutes} min read`}</span>
                   </div>
                 </li>
             ))}

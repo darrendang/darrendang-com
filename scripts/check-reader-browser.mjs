@@ -200,6 +200,20 @@ try {
     await page.waitForURL(base + url);
     assert(await page.locator("h1").isVisible());
   });
+  await record("Recent writing and direct catalog discovery", async () => {
+    await open(page, "/writing/");
+    const shortcuts = page.getByRole("navigation", {name: "On this page"});
+    await shortcuts.locator('a[href="#recent-writing"]').click();
+    await page.waitForURL("**/writing/#recent-writing");
+    assert(await page.locator("#recent-writing").isVisible());
+    await shortcuts.locator('a[href="#catalog"]').click();
+    await page.waitForURL("**/writing/#catalog");
+    await page.locator("#sort").selectOption("newest");
+    await page.waitForURL(url => url.searchParams.get("sort") === "newest");
+    const dates = await page.locator("#catalog time").evaluateAll(times => times.filter(el => el.getClientRects().length).map(el => el.getAttribute("datetime")));
+    assert(dates.includes("2026-11-12") && dates.includes("2026-10-14"), "Show supported letter dates");
+    assert.deepEqual(dates, [...dates].sort().reverse(), "Dated titles sorted newest first");
+  });
   await record("Accent-insensitive writing search", async () => {
     await open(page, "/writing/#catalog");
     await page.locator("#search").fill("Bo Oi");

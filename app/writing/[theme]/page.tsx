@@ -41,7 +41,7 @@ export default async function ThemePage({ params }: Props) {
       <p>{theme.context}</p>
       <CollectionGuide id="reading-map" question={theme.question} steps={steps} />
       <section className={styles.section} aria-labelledby="more-reading">
-        <h2 id="more-reading">Continue exploring {theme.title.toLowerCase()}</h2>
+        <h2 id="more-reading">More on {theme.title.toLowerCase()}</h2>
         <ul className={styles.index} data-theme-catalog="">
           {theme.furtherWorks.map((work) => (
             <li key={work.href}>
@@ -55,11 +55,11 @@ export default async function ThemePage({ params }: Props) {
         </ul>
       </section>
       <section className={styles.section} aria-labelledby="another-theme">
-        <h2 id="another-theme">Where this thinking connects</h2>
+        <h2 id="another-theme">Another connection</h2>
         <p>{theme.bridge.explanation}</p>
         <Link className="text-link" data-theme-bridge="" href={themePagePath(bridge.id)}>{bridge.searchTitle}</Link>
       </section>
-      <CollectionTakeaway id="takeaway" href={`/writing/#${theme.id}`} linkLabel="Return to the Writing map">
+      <CollectionTakeaway id="takeaway" href={`/writing/#${theme.id}`} linkLabel="All writing themes">
         {theme.takeaway}
       </CollectionTakeaway>
       <CollectionStructuredData path={path} title={theme.searchTitle} description={theme.answer}

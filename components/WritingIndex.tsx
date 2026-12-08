@@ -125,13 +125,14 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
           </select>
         </label>}
         <label className={styles.formatLabel} htmlFor="sort">
-          Reading order
+          Sort by
           <select id="sort" name="sort" value={newest ? "newest" : ""} onChange={(event) => setFilters({ sort: event.target.value }, compact)}>
             <option value="">Default order</option>
             <option value="newest">Newest dated works first</option>
           </select>
         </label>
       </form>
+      {newest && <p className={styles.itemLabel}>Works with known publication dates appear first. Undated works remain available below.</p>}
       <noscript><p>{compact ? "Open the title index below and use your browser’s Find command to search it." : "Use your browser’s Find command to search these titles."}</p></noscript>
       {results}
     </>
