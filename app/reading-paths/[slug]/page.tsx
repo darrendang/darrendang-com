@@ -43,7 +43,7 @@ export default async function ReadingPathPage({ params }: Props) {
                   <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <p className={styles.prompt}>{prompt}</p>
-                    <h2><Link href={`${href}?path=${path.slug}`}>{work.title}</Link></h2>
+                    <h2><a href={`${href}?path=${path.slug}`}>{work.title}</a></h2>
                     <p className={styles.stopDescription}>{work.summary}</p>
                     <span className={styles.itemLabel}>{work.format}{work.detail && ` / ${work.detail}`}</span>
                   </div>

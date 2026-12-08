@@ -174,7 +174,7 @@ export default function StayingInSync() {
       </article>
       <footer className={styles.footer}>
         <p>Darren Dang writes in a personal capacity. The pension example is hypothetical.</p>
-        <RelatedReading works={[
+        <RelatedReading sourcePath="/papers/staying-in-sync/" works={[
           { title: "All papers", href: "/papers/" },
           { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
           { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },

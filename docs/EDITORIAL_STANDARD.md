@@ -12,6 +12,12 @@ December 8, 2026. Phase 9 follows Darren's request to address the critical edito
 - Make each book understandable on its own: audience, subject, sample, availability. Music is optional and follows the reading experience.
 - Keep the existing reader-first architecture, privacy boundaries, and closed submissions. No analytics changes, mailing lists, or new canonical philosophy.
 
+The consolidation direction is to make the site feel like a conversation with Darren rather than a presentation about him. Remove duplicated explanation and legacy navigation before adding anything. Let the existing stories carry the philosophy. Keep one prominent optional Connected Reading invitation and a short grounded explanation; avoid automatic continuation, extra recommendation systems and a required curriculum. Preserve authored endings and protected works. The [Phase 10A inventory](EDITORIAL_CONSOLIDATION_INVENTORY.md) routes the staged work; it is not a new voice canon.
+
+## Connected Reading
+
+Use the single shared closing invitation labeled Connected Reading. Give one work and a sentence explaining its actual relationship. Additional useful references may appear in one collapsed More related reading disclosure, not another grid or mandatory lesson. Do not repeat the current work, the primary destination or another optional link in that disclosure. Keep a complete authored work complete; the reading invitation belongs outside its text. Preserve existing approved conclusions and do not append a moral to a letter. The old Connected Dots component and repeated For Your Way instruction are retired. The reader can continue or stop without losing anything.
+
 ## Visual editorial language
 
 Use small, consistent line icons in the existing palette. Icons distinguish the six writing themes and the subject or type of each work. Connect related works in reading maps; don't imply dependencies, proof of causation or required reading order. Every icon is decorative (aria-hidden) because the adjacent text supplies the meaning. Keep keyboard paths, readable contrast, and narrow-screen flow. Preserve quiet typography on authored letters, manuscripts and paper bodies. No new icon dependency, decorative stock imagery or animation.

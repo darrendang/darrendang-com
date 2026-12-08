@@ -230,6 +230,8 @@ for (const file of exportFiles) {
     const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
     assert(closing, `Give readers a way back to the theme from ${path}`);
     assert(fragmentTargets.get(path).has("connected-reading"), `Expose a shareable closing on ${path}`);
+    assert(closing.includes("Connected Reading"), `Use the shared Connected Reading label on ${path}`);
+    assert.equal([...html.matchAll(/<aside\b[^>]*\bdata-writing-close[^>]*>/g)].length, 1, `One primary reading invitation on ${path}`);
     const titleLinks = [...closing.matchAll(/<a\b([^>]*\bdata-next-title[^>]*)>([^<]+)<\/a>/g)];
     assert.equal(titleLinks.length, 1, `One direct next work in static HTML: ${path}`);
     const [, titleTag, title] = titleLinks[0];
@@ -256,25 +258,39 @@ for (const file of exportFiles) {
   }
 }
 assert(responsive > 0, "Responsive photo candidates must be exported.");
-// Books 3–5 use a shared cover layout. The image files are the governed
+// All five book detail pages use a shared cover layout. The image files are the governed
 // display assets; do not give one book a fixed thumbnail or a misleading srcset.
 const developmentCovers = [
+  ["/books/for-those-who-come-after-us/", "/images/for-those-who-come-after-us-front-book-v3.webp", 360, 576],
+  ["/books/wisdom-has-no-rank/", "/images/wisdom-has-no-rank-cover.webp"],
   ["/books/dots/", "/images/dots-cover.webp"],
   ["/books/the-making-of-the-way/", "/images/the-making-of-the-way-display.webp"],
   ["/the-way-forward/", "/images/the-way-forward-display.webp"],
 ];
-for (const [path, src] of developmentCovers) {
+for (const [path, src, width = 480, height = 720] of developmentCovers) {
   const html = await readFile("out" + path + "index.html", "utf8");
   const covers = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag)
     .filter(tag => attribute(tag, "class").split(/\s+/).includes("development-cover"));
   assert.equal(covers.length, 1, "One full-size hero cover: " + path);
   const [cover] = covers;
   assert.equal(attribute(cover, "src"), src, "Keep the approved display asset: " + path);
-  assert.equal(attribute(cover, "width"), "480", "Common cover geometry: " + path);
-  assert.equal(attribute(cover, "height"), "720", "Common cover geometry: " + path);
+  assert.equal(attribute(cover, "width"), String(width), "Approved cover geometry: " + path);
+  assert.equal(attribute(cover, "height"), String(height), "Approved cover geometry: " + path);
   assert(!attribute(cover, "srcSet"), "No duplicate-width srcset for an unchanged cover: " + path);
   assert(attribute(cover, "alt"), "Cover alternative text: " + path);
   await access("out" + src);
+}
+// Keep exact public cover identity bytes across layout-only edits.
+for (const [asset, expected] of [
+  ["for-those-who-come-after-us-front-book-v3.webp", "106b96a74945c729c9b5f4f94753261a6373b5e1"],
+  ["wisdom-has-no-rank-cover.webp", "fa7916061ccc9bf470fa57f866e0fa5ae757194c"],
+  ["dots-cover.webp", "22b9efc6d29fd1e19f6e319aea08589e515a0124"],
+  ["the-making-of-the-way-cover.webp", "dbd11e61c516e3b73340eddf4e3fc7b82f9365f4"],
+  ["the-way-forward.webp", "d9bbb7da7321ea576d7c9b584fa2454bc4e247fa"],
+]) {
+  const bytes = await readFile("out/images/" + asset);
+  const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+  assert.equal(actual, expected, "Preserve exact locked public cover: " + asset);
 }
 const coverLayout = await readFile("app/trilogy.css", "utf8");
 assert(/\.development-cover\{[^}]*width:min\(100%,466px\);height:auto/.test(coverLayout),
@@ -309,3 +325,31 @@ const editorialBookThreeMain = editorialBookThree.match(/<main\b[^>]*>([\s\S]*?)
 assert(!/v6\.5\.5 R2 print candidate|KDP Previewer|Gold Master approval/.test(editorialBookThreeMain), "Keep internal production terminology off Book 3");
 const editorialBookOne = await readFile("out/books/for-those-who-come-after-us/index.html", "utf8");
 assert(!/<img\b[^>]*src="[^"]*for-those-who-come-after-us-back\.webp"/.test(editorialBookOne), "Use only the front cover on Book 1");
+
+// Phase 10B: do not reintroduce the retired recommendation and lesson blocks.
+for (const { url } of manifest.pages) {
+  const path = new URL(url).pathname;
+  const html = await readFile('out' + path + 'index.html', 'utf8');
+  const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  assert(!/\bid="(?:connected-dots-title|for-your-way-title)"|>Follow this dot\s*→|an artifact inside a wider graph/i.test(main), 'Retired recommendation/instruction block: ' + path);
+}
+
+// Optional references should neither compete with nor repeat the one primary suggestion.
+for (const { url } of manifest.pages) {
+  const path = new URL(url).pathname;
+  const html = (await readFile('out' + path + 'index.html', 'utf8'))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const primary = [...html.matchAll(/<a\b[^>]*\bdata-next-title[^>]*>/g)];
+  const further = [...html.matchAll(/<details\b[^>]*\bdata-further-reading[^>]*>([\s\S]*?)<\/details>/g)];
+  assert(further.length <= 1, 'One optional further-reading disclosure: ' + path);
+  if (primary.length) {
+    assert.equal(primary.length, 1, 'Exactly one statically rendered primary invitation: ' + path);
+    const primaryHref = attribute(primary[0][0], 'href');
+    for (const [, body] of further) {
+      const links = [...body.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attribute(tag, 'href'));
+      assert(!links.includes(primaryHref), 'Do not repeat the primary connection: ' + path);
+      assert(!links.includes(path), 'Do not recommend the current page: ' + path);
+      assert.equal(new Set(links).size, links.length, 'Unique optional references: ' + path);
+    }
+  }
+}

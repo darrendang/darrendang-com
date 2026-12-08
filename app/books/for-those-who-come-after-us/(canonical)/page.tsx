@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
-import { ConnectedDots } from "@/components/ConnectedDots";
+import { RelatedReading } from "@/components/RelatedReading";
 import { BookPurchase } from "@/components/BookPurchase";
 import { MusicCompanion } from "@/components/MusicCompanion";
 import { takeTheBestLyrics } from "@/lib/songLyrics";
@@ -168,19 +168,11 @@ Then go a little farther than me.`;
 
 export default function Book() {
   return (
-    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us">
+    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us" wide>
       <div className="development-book-grid">
         <div>
           <div className="development-cover-wrap" aria-label="Front cover of For Those Who Come After Us">
-            <Image
-              src="/images/for-those-who-come-after-us-front-book-v3.webp"
-              width={360}
-              height={576}
-              alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang."
-              className="development-cover"
-              sizes="(max-width: 900px) 76vw, 34vw"
-              priority
-            />
+            <DevelopmentBookCover src="/images/for-those-who-come-after-us-front-book-v3.webp" alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang." width={360} height={576} />
           </div>
           <p className="book-caption">Published cover artwork for <em>For Those Who Come After Us — A Life in Lessons</em>.</p>
         </div>
@@ -256,16 +248,11 @@ export default function Book() {
         note="The songs are companion interpretations, not substitutes for the book. Nothing plays automatically."
       />
 
-      <ConnectedDots
-        intro="Book 1 is an artifact inside a wider graph. Its questions about inheritance, legacy, learning, and handoff continue in Letters, later books, and the constitutional agency of Your Way."
-        question="What have you inherited that you want to understand well enough to keep, change, or deliberately leave behind?"
-        connections={[
-          { label: "LETTER", title: "Why These Letters", copy: "The book began a handoff that continues through shorter reflections while the thinking is still moving.", href: "/letters/why-these-letters/" },
-          { label: "IDEA", title: "Living Legacy", copy: "The deeper architecture of preserving useful learning without turning it into a cage for the future.", href: "/ideas/living-legacy/" },
-          { label: "BOOK 2", title: "Wisdom Has No Rank", copy: "Inheritance becomes stronger when the person receiving the map remains free—and willing—to revise it.", href: "/books/wisdom-has-no-rank/" },
-          { label: "METHOD", title: "D.O.T.S.", copy: "The Connect the Dots chapter points toward the cross-domain way of seeing developed more fully in Book 3.", href: "/dots/" },
-        ]}
-      />
+      <RelatedReading sourcePath="/books/for-those-who-come-after-us/" works={[
+        { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
+        { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
+        { title: "The D.O.T.S. method", href: "/dots/" },
+      ]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookStructuredData) }}

@@ -54,23 +54,11 @@ export default function WhyTheseLettersPage() {
               <p>— Darren</p>
             </article>
 
-            <section className="genome-boundary" aria-labelledby="for-your-way-title">
-              <div className="eyebrow bronze">For Your Way</div>
-              <h2 id="for-your-way-title">What belief, lesson, or story in your own life deserves to stay revisable rather than becoming a finished answer?</h2>
-              <p>The point is not to inherit the conclusion unchanged. Use the question to test the idea against your own evidence, relationships, responsibilities, and lived experience.</p>
-            </section>
-
-            <div id="connected-dots-title">
-              <RelatedReading works={[
-                { title: "The Way", href: "/the-way/" },
-                { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
-                { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
-                { title: "Wisdom Has No Rank", href: "/ideas/wisdom-has-no-rank/" },
-                { title: "Use the Five Movements", href: "/use-the-way/" },
-                { title: "Reflect through Your Way", href: "/your-way/" },
-                { title: "Choose a reading path", href: "/explore/" },
-              ]} />
-            </div>
+            <RelatedReading sourcePath="/letters/why-these-letters/" works={[
+              { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
+              { title: "A Living Legacy of Wisdom", href: "/ideas/living-legacy/" },
+              { title: "The Way", href: "/the-way/" },
+            ]} />
             <WritingTakeaway path="/letters/why-these-letters/" />
           </div>
         </section>

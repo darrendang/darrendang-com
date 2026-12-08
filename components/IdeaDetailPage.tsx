@@ -80,7 +80,7 @@ export function IdeaDetailPage({
         </div>
       </section>
 
-      <RelatedReading works={connections} />
+      <RelatedReading sourcePath={path} works={connections} />
     </InteriorPage>
   );
 }

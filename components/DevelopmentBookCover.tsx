@@ -4,7 +4,9 @@ import Image from "next/image";
  * These cover assets have no registered width-specific variants.
  * Do not attach a generated srcset of identical files with different width descriptors.
  */
-export function DevelopmentBookCover({ src, alt }: { src: string; alt: string }) {
-  return <Image src={src} alt={alt} width={480} height={720}
+export function DevelopmentBookCover({ src, alt, width = 480, height = 720 }: {
+  src: string; alt: string; width?: number; height?: number;
+}) {
+  return <Image src={src} alt={alt} width={width} height={height}
     className="development-cover" unoptimized priority />;
 }

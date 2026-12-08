@@ -85,7 +85,7 @@ export default function BuildingAgencyBeforeAgents() {
     </nav>
     <article className="agency-paper-body" dangerouslySetInnerHTML={{ __html: articleHtml }} />
     <aside className="agency-paper-independence"><strong>Author&apos;s perspective.</strong> This paper presents Darren Dang&apos;s independent views and does not represent the official position of OCERS or any other affiliated institution. It is not legal, fiduciary, investment, security, or regulatory advice.</aside>
-    <RelatedReading works={[
+    <RelatedReading sourcePath="/papers/building-agency-before-agents/" works={[
       { title: "Staying in Sync", href: "/papers/staying-in-sync/" },
       { title: "Building Human Capacity in the Age of AI", href: "/papers/building-human-capacity/" },
       { title: "All papers", href: "/papers/" },

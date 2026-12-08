@@ -30,7 +30,7 @@ export default function BuildingHumanCapacity(){
   <nav className={styles.contents} aria-label="On this page"><h2>On this page</h2><ul>{contents.map(({id,h})=><li key={id}><a href={'#'+id}>{h}</a></li>)}<li><ReadingFragmentLink href="#connected-reading">Takeaway and connected reading</ReadingFragmentLink></li></ul></nav>
   <article id="article" aria-label={title} className={styles.article+' '+local.article} dangerouslySetInnerHTML={{__html:articleHtml}} />
   <footer className={styles.footer}>
-    <RelatedReading works={[
+    <RelatedReading sourcePath="/papers/building-human-capacity/" works={[
       { title: "Critical Thinking Is King", href: "/papers/critical-thinking-is-king/" },
       { title: "Building Agency Before Agents", href: "/papers/building-agency-before-agents/" },
       { title: "Staying in Sync", href: "/papers/staying-in-sync/" },

@@ -105,7 +105,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
           <p>The purpose of passing wisdom forward is not to hand the next generation a script. It is to give them context, perspective, tested lessons, unanswered questions, and enough room to decide where the map is incomplete.</p>
         </section>
 
-        <RelatedReading works={[
+        <RelatedReading sourcePath={`/ideas/${idea.slug}/`} works={[
           { href: "/ideas/wisdom-has-no-rank/", title: "Wisdom Has No Rank.", copy: "A living legacy has to remain open to wisdom from unexpected directions." },
           { href: "/ideas/make-knowledge-travel/", title: "Make Knowledge Travel.", copy: "Preserved wisdom becomes more valuable when another person can use and improve it." },
           { href: "/ideas/have-a-north-star/", title: "Have a North Star.", copy: "Direction can remain stable even when the route changes." },
@@ -174,7 +174,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        <RelatedReading works={[
+        <RelatedReading sourcePath={`/ideas/${idea.slug}/`} works={[
           { href: "/ideas/have-a-north-star/", title: "Have a North Star.", copy: "Direction matters even when the route changes." },
           { href: "/ideas/make-knowledge-travel/", title: "Make Knowledge Travel.", copy: "What we learn becomes more valuable when someone else can use and improve it." },
           { href: "/ideas/leadership-is-not-indispensability/", title: "Leadership Is Not Indispensability.", copy: "Strong leaders build judgment beyond themselves." },

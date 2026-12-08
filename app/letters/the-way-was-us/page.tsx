@@ -231,7 +231,7 @@ export default function TheWayWasUsPage() {
         <p>Chrystina is not an afterthought to that story. She is integral to the life from which so much of it emerged.</p>
       </section>
 
-      <RelatedReading works={[
+      <RelatedReading sourcePath="/letters/the-way-was-us/" works={[
         { title: "Why These Letters", href: "/letters/why-these-letters/" },
         { title: "For Those Who Come After Us", href: "/books/for-those-who-come-after-us/" },
         { title: "Wisdom Has No Rank", href: "/books/wisdom-has-no-rank/" },
