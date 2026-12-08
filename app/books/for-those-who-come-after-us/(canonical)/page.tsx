@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import { ConnectedDots } from "@/components/ConnectedDots";
@@ -168,19 +168,11 @@ Then go a little farther than me.`;
 
 export default function Book() {
   return (
-    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us">
+    <InteriorPage path="/books/for-those-who-come-after-us/" eyebrow="Book 1 · Published" title="For Those Who Come After Us" wide>
       <div className="development-book-grid">
         <div>
           <div className="development-cover-wrap" aria-label="Front cover of For Those Who Come After Us">
-            <Image
-              src="/images/for-those-who-come-after-us-front-book-v3.webp"
-              width={360}
-              height={576}
-              alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang."
-              className="development-cover"
-              sizes="(max-width: 900px) 76vw, 34vw"
-              priority
-            />
+            <DevelopmentBookCover src="/images/for-those-who-come-after-us-front-book-v3.webp" alt="Front cover of For Those Who Come After Us: A Life in Lessons by Darren Dang." width={360} height={576} />
           </div>
           <p className="book-caption">Published cover artwork for <em>For Those Who Come After Us — A Life in Lessons</em>.</p>
         </div>
