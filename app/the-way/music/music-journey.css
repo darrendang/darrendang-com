@@ -89,3 +89,17 @@
   .lyrics-compare>section{padding:24px 20px}
   .music-coda-quote{padding-left:25px}
 }
+
+/* Phase 10E: background explanation is optional; music remains immediately accessible. */
+.music-journey-manifesto summary,.music-method summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600;color:var(--ivory)}
+.music-journey-manifesto summary:focus-visible,.music-method summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.music-method{padding:clamp(20px,4vw,44px) 0}
+.music-method details[open] .section-intro{margin-top:24px}
+.music-language-strip a{min-height:52px;justify-content:center}
+
+/* The personal introduction and family links use the existing editorial palette. */
+.music-journey-personal{max-width:760px;color:#D8D3CB;font-size:18px;line-height:1.6;margin:20px 0 0}
+.music-family{padding-bottom:clamp(24px,4vw,48px)}
+.music-family-links{display:flex;flex-wrap:wrap;gap:10px 28px;border-top:1px solid var(--sand);padding-top:18px}
+.music-family-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+.music-family-links a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}

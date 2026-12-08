@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "./page.module.css";
 
@@ -396,10 +396,10 @@ export default function TheWatchGoesOnPage() {
         <p className={styles.signoff}>Fair winds and following seas, Admiral.<br />— Darren</p>
       </section>
 
-      <section className={styles.links}>
-        <Link className="text-link" href="/letters/">More Letters →</Link>
-        <Link className="text-link" href="/the-way/">The Way →</Link>
-      </section>
+      <RelatedReading sourcePath="/letters/the-watch-goes-on/" works={[
+        { title: "More letters", href: "/letters/" },
+        { title: "The Way", href: "/the-way/" },
+      ]} />
     </InteriorPage>
   );
 }

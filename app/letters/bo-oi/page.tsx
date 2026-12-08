@@ -1,4 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
+import { LetterJumpLinks } from "@/components/LetterExtras";
+import { LetterContext } from "@/components/LetterExtras";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -262,6 +264,13 @@ export default function BoOiPage() {
         I made you a promise when you died. Twenty-five years later, I want to tell you what I did with it.
       </blockquote>
 
+      <LetterJumpLinks items={[
+        { href: "#letter", label: "Read the letter" },
+        { href: "#songs-for-bo", label: "Listen to the songs" },
+        { href: "#original-letter", label: "Read the 2001 letter" },
+        { href: "#song-lyrics", label: "Song lyrics" },
+      ]} />
+      <LetterContext label="From the 2001 letter to today">
       <section className={styles.timeline} aria-label="From the 2001 letter to the 2026 reflection">
         <article>
           <span>2001 · Con Nhớ Bố</span>
@@ -276,6 +285,7 @@ export default function BoOiPage() {
           <strong>An accounting—and a promise still being kept.</strong>
         </article>
       </section>
+      </LetterContext>
 
       <figure className={styles.photoFigure}>
         <Image
@@ -322,7 +332,7 @@ export default function BoOiPage() {
         </article>
       </section>
 
-      <article className={styles.letter}>
+      <article className={styles.letter} id="letter" tabIndex={-1}>
         <div className="eyebrow bronze">Now · 2026</div>
         <h2>Twenty-five years later</h2>
 
@@ -517,7 +527,7 @@ export default function BoOiPage() {
         <figcaption>Bố as chair of Khoa IV Thủ Đức.</figcaption>
       </figure>
 
-      <section className={styles.archive}>
+      <section className={styles.archive} id="original-letter">
         <div className="eyebrow bronze">Then · 2001</div>
         <h2>The letter that made the promise</h2>
         <p className={styles.archiveIntro}>
@@ -541,7 +551,7 @@ export default function BoOiPage() {
         </details>
       </section>
 
-      <section className={styles.songSection}>
+      <section className={styles.songSection} id="song-lyrics">
         <div className="eyebrow bronze">The songs</div>
         <h2>Lyrics · Expand when you want to read along</h2>
         <p className={styles.songIntro}>
@@ -594,7 +604,8 @@ export default function BoOiPage() {
         </details>
       </section>
 
-      <section className={styles.behind}>
+      <LetterContext label="A little more about this letter">
+
         <div className="eyebrow">What remains</div>
         <h2>The promise did not end in 2001.</h2>
         <p>
@@ -603,7 +614,7 @@ export default function BoOiPage() {
         <p>
           I do not think honoring Bố means becoming him. It means carrying forward what was worthy in the way he lived, translating it into a different life, and leaving the next generation room to do the same.
         </p>
-      </section>
+      </LetterContext>
 
       <RelatedReading sourcePath="/letters/bo-oi/" works={[
         { title: "Mẹ Ơi", href: "/letters/me-oi/" },

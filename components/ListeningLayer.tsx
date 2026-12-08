@@ -46,7 +46,7 @@ const audioByRoute: Record<string, AudioConfig> = {
     items: [{ title: "A Life Between Worlds", src: "/audio/about-darren-a-life-between-worlds.mp3" }],
   },
   "/letters/why-these-letters": {
-    summary: "Hear this Letter",
+    summary: "Listen to this letter",
     title: "Why These Letters",
     note: "The introduction to Letters from Darren, read by Darren.",
     items: [{ title: "Why These Letters", src: "/audio/letters-why-these-letters.mp3" }],

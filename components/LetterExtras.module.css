@@ -1,0 +1,28 @@
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  padding-block: 12px;
+  border-block: 1px solid var(--sand);
+}
+.jumps a { display: inline-flex; align-items: center; min-height: 44px; }
+.context {
+  max-width: 47rem;
+  margin: 24px auto;
+  border-block: 1px solid var(--sand);
+  color: var(--navy);
+  padding: 0 16px;
+}
+.context summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 16px 0;
+  min-height: 44px;
+}
+.context summary:focus-visible, .jumps a:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 4px;
+}
+.body { padding: 0 0 20px; }
+.body h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }

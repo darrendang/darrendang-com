@@ -9,9 +9,9 @@ import { culturalSongs, musicMovements } from "@/lib/theWayMusicJourney";
 import "./music-journey.css";
 
 export const metadata: Metadata = pageMetadata("/the-way/music/", {
-  title: "The Way in Music — One Philosophy, Many Cultures",
+  title: "The Way in Music | Celebrating Culture and Connection",
   description:
-    "A cultural music journey through original expressions of The Way: modern first, culturally unmistakable, philosophically The Way.",
+    "Darren Dang shares his love of music through original songs across eleven cultural and linguistic traditions, alongside personal songs for family and people who shaped his life.",
 });
 
 const languageBySong: Record<string, string> = {
@@ -40,25 +40,30 @@ export default function TheWayMusicPage() {
             <div>
               <Breadcrumbs path="/the-way/music/" title="The Way in Music" />
               <div className="eyebrow">The Way · In music</div>
-              <h1 className="type-editorial">One philosophy. Many cultures. Many ways forward.</h1>
+              <h1 className="type-editorial">Different voices. Something shared.</h1>
               <p className="music-journey-lead">
-                This began with a song called <em>Carry It Forward</em>. Then the question changed:
-                what if we stopped translating the song and let each culture answer the same
-                philosophy in its own language, imagery, rhythm, and sound?
+                I love music because it can express things that words alone sometimes cannot.
+                I love hearing how a language, a rhythm or an instrument can carry the memories of
+                a place and its people. And I find something beautiful in recognizing a familiar
+                feeling in music that sounds nothing like what I grew up with.
+              </p>
+              <p className="music-journey-personal">
+                These songs are my way of celebrating what makes us unique and what connects us.
+                I wanted each song to have a life of its own, not to be a translation of another.
               </p>
               <div className="music-journey-actions">
-                <a className="button button-gold" href="#journey">Begin the journey</a>
+                <a className="button button-gold" href="#journey">Browse songs by language</a>
+                <a className="text-link light" href="#family-songs">Songs for the people I love</a>
                 <Link className="text-link light" href="/the-way/">Return to The Way</Link>
-                <a className="text-link light" href="#nathans-song">A song for Nathan</a>
               </div>
             </div>
-            <aside className="music-journey-manifesto" aria-label="Creative principle">
-              <span>Governing creative principle</span>
+            <details className="music-journey-manifesto" data-music-context="">
+              <summary>About these songs</summary>
               <strong>Modern first.</strong>
               <strong>Culturally unmistakable.</strong>
               <strong>Philosophically The Way.</strong>
               <p>Not translations. Original expressions of the same constitutional inheritance.</p>
-            </aside>
+            </details>
           </div>
         </section>
 
@@ -68,13 +73,14 @@ export default function TheWayMusicPage() {
               <div className="eyebrow bronze">Prologue · The originating song</div>
               <h2 className="type-editorial">Carry It Forward</h2>
               <p className="lead">
-                The original song tried to hold the whole idea at once: receive what came before,
-                examine it, make it your own, and leave greater possibility behind.
+                It began with a song about receiving what came before us, making it our own,
+                and leaving something for the people who follow.
               </p>
               <p>
-                But The Way itself says difference is information, not a defect to erase. So rather
-                than translate one English song eleven times, the project became an experiment:
-                keep the philosophical core and let the cultural expression change.
+                I wondered how that thought might sound in another language. Instead of translating
+                the English song, I wanted to explore what different musical traditions, imagery
+                and rhythms might bring to it. The traditions are living ones, and no single song
+                can speak for an entire culture.
               </p>
             </div>
             <article className="music-origin-player">
@@ -93,6 +99,8 @@ export default function TheWayMusicPage() {
 
         <section className="section navy music-method">
           <div className="container">
+            <details data-music-context="">
+              <summary>How the songs came together</summary>
             <div className="section-intro compact">
               <div className="eyebrow">What stayed. What changed.</div>
               <h2 className="type-editorial">The philosophy stayed underneath. The songs became their own.</h2>
@@ -119,6 +127,7 @@ export default function TheWayMusicPage() {
                 <p>Each culture is free to surface a different part of The Way.</p>
               </article>
             </div>
+            </details>
           </div>
         </section>
 
@@ -126,16 +135,14 @@ export default function TheWayMusicPage() {
           <div className="container">
             <div className="section-intro compact">
               <div className="eyebrow bronze">The cultural journey</div>
-              <h2 className="type-editorial">Listen in order—or enter where a language speaks to you.</h2>
+              <h2 className="type-editorial">Listen wherever a language speaks to you.</h2>
               <p className="lead">
-                The sequence below follows the discovery as it unfolded. Open any song to place its
-                original lyric beside the English companion translation.
+                Each is an original song. Listen in any order, and open the lyrics when you want to read along with the original and its English companion.
               </p>
             </div>
             <nav className="music-language-strip" aria-label="Jump to a song">
-              {culturalSongs.map((song, index) => (
+              {culturalSongs.map((song) => (
                 <a key={song.id} href={`#${song.id}`}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <strong>{song.languageLabel}</strong>
                 </a>
               ))}
@@ -220,13 +227,15 @@ export default function TheWayMusicPage() {
         <section className="section music-coda">
           <div className="container music-coda-grid">
             <div>
-              <div className="eyebrow">What the journey revealed</div>
-              <h2 className="type-editorial">None of the songs says exactly the same thing.</h2>
-              <p className="lead">That is the point.</p>
+              <div className="eyebrow">What I love about music</div>
+              <h2 className="type-editorial">We can be connected without becoming the same.</h2>
+              <p className="lead">
+                Each of these songs began with something in common, yet each found its own way to express it.
+                That is what I wanted to celebrate.
+              </p>
               <p>
-                Each began with the same philosophical inheritance. Each language and culture found a
-                different emphasis inside it: roots, release, conversation, revision, possibility,
-                responsibility, and room for another person to add what we could not.
+                I hope you find a song you enjoy, perhaps even one in a language you do not understand.
+                There is something wonderful about discovering a feeling we share in a sound that is new to us.
               </p>
             </div>
             <blockquote className="music-coda-quote">
@@ -239,6 +248,23 @@ export default function TheWayMusicPage() {
             <Link className="text-link light" href="/the-way/constitution/">Read the Constitution →</Link>
           </div>
         </section>
+        <section className="section music-family" id="family-songs" aria-labelledby="family-songs-title">
+          <div className="container">
+            <div className="section-intro compact">
+              <div className="eyebrow bronze">Music and the people in my life</div>
+              <h2 id="family-songs-title" className="type-editorial">Some things are easier to say in a song.</h2>
+              <p className="lead">Some of the music closest to my heart is for the people I love and the people whose lives have touched mine.</p>
+            </div>
+            <nav className="music-family-links" aria-label="Personal songs and letters">
+              <Link href="/letters/bo-oi/#songs-for-bo">For my father</Link>
+              <Link href="/letters/me-oi/#songs-for-me">For my mother</Link>
+              <Link href="/letters/the-way-was-us/">For Chrystina</Link>
+              <a href="#nathans-song">For Nathan</a>
+              <Link href="/letters/the-watch-goes-on/">A tribute to Admiral Nowakowski</Link>
+            </nav>
+          </div>
+        </section>
+
         <section className="section" id="nathans-song">
           <div className="container">
             <MusicCompanion

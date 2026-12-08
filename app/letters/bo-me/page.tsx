@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
+import { RelatedReading } from "@/components/RelatedReading";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
 import styles from "../bo-oi/page.module.css";
 
@@ -268,27 +268,10 @@ export default function BoMePage() {
         </div>
       </article>
 
-      <section className={styles.behind}>
-        <div className="eyebrow">Two voices · one family story</div>
-        <h2>Read the letters to Bố and Mẹ separately.</h2>
-        <p>
-          The individual letters preserve what each parent gave me. This letter preserves something different: the life they built together and the family that continued after them.
-        </p>
-        <div className={styles.companionGrid}>
-          <div className={styles.companionCard}>
-            <span>Letter + Song</span>
-            <strong>Bố Ơi</strong>
-            <p>A twenty-five-year accounting of a promise made after my father died.</p>
-            <Link className="text-link light" href="/letters/bo-oi/">Listen &amp; read →</Link>
-          </div>
-          <div className={styles.companionCard}>
-            <span>Letter + Song</span>
-            <strong>Mẹ Ơi</strong>
-            <p>A return to the memories and five words I wrote after my mother died in 2004.</p>
-            <Link className="text-link light" href="/letters/me-oi/">Listen &amp; read →</Link>
-          </div>
-        </div>
-      </section>
+      <RelatedReading sourcePath="/letters/bo-me/" works={[
+        { title: "Bố Ơi", href: "/letters/bo-oi/", copy: "A twenty-five-year accounting of a promise made after my father died." },
+        { title: "Mẹ Ơi", href: "/letters/me-oi/", copy: "A return to the memories and five words I wrote after my mother died in 2004." },
+      ]} />
     </InteriorPage>
   );
 }
