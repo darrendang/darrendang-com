@@ -64,6 +64,30 @@ for (const bg of lightSurfaces) {
   if (mutedRatio < 4.5) fail(`--muted contrast is ${mutedRatio.toFixed(2)}:1 on ${bg}; expected >= 4.5:1.`);
 }
 
+// An article footer must not inherit the global site's dark footer.
+const paper = read('app/papers/staying-in-sync/paper.module.css');
+const articleFooter = [...paper.matchAll(/(?:^|\n)\.footer\s*\{([^}]*)\}/g)].at(-1)?.[1] ?? '';
+const relatedReading = read('components/RelatedReading.module.css');
+if (!/background:\s*var\(--ivory\)/.test(articleFooter) || !/color:\s*var\(--ink\)/.test(articleFooter)) {
+  fail('Paper closing panels require explicit light background and readable foreground.');
+}
+if (!/\.footer p\s*\{[^}]*color:\s*var\(--muted\)/.test(paper)) {
+  fail('Paper disclaimer text must use the readable muted token.');
+}
+if (!/\.reading\s*\{[^}]*color:\s*var\(--navy\)/.test(relatedReading) ||
+    !/\.reading a\s*\{[^}]*color:\s*var\(--navy\)/.test(relatedReading)) {
+  fail('Related-reading summary and links must use the readable navy token.');
+}
+const palette = read('app/globals.css');
+const token = (name) => palette.match(new RegExp('--' + name + ':\\s*(#[0-9a-fA-F]{6})(?![0-9a-fA-F])'))?.[1];
+for (const name of ['ink', 'muted', 'navy']) {
+  const fg = token(name), bg = token('ivory');
+  if (!fg || !bg) { fail('Missing paper closing panel palette token: ' + name); continue; }
+  const ratio = contrast(fg, bg);
+  if (ratio < 4.5) fail('Paper closing panel ' + name + ' contrast is ' + ratio.toFixed(2) + ':1; expected >= 4.5:1.');
+  else console.log('Paper closing panel ' + name + ': ' + ratio.toFixed(2) + ':1.');
+}
+
 if (!process.exitCode) {
-  console.log('Contrast guard passed: readable gold, Idea-page leads, and shared quote protections are intact.');
+  console.log('Contrast guard passed: readable gold, Idea-page leads, and shared quote and paper closing-panel protections are intact.');
 }

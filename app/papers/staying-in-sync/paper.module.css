@@ -104,10 +104,15 @@
   margin-block: 0.6rem;
 }
 
+/* An article's closing note belongs to the reading surface, not the
+   dark global site footer. Set both colors explicitly. */
 .footer {
   margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--sand);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--sand);
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: inherit;
 }
 
 @media (max-width: 620px) {

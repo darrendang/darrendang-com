@@ -59,6 +59,10 @@ Each theme has its own title, description, canonical URL, breadcrumbs and visibl
 
 Darren reported that the covers on the Book 4 and Book 5 detail pages appeared much smaller than the Book 3 cover. The three detail pages now share one cover component and responsive size rule. Display the full approved front at the same width for a given viewport, preserve its 2:3 aspect ratio, and use the existing approved web delivery assets. No cover artwork, source file, book status, or purchase link changes. Export checks guard the common image geometry and eliminate duplicate-width srcsets for these fixed delivery images.
 
+## December 7 paper closing-panel contrast repair
+
+Darren reported unreadable disclaimer text and expanded related-reading links below Further Reading on Leadership as an Anchor Amid Change. The shared article footer inherited the global dark footer background. Explicit ivory background and ink foreground restore the light reading surface for all four papers using this stylesheet. The muted disclaimer, navy disclosure label and navy links retain their existing readable colors. The global site footer remains unchanged. The contrast regression guard checks these declarations and their palette contrast ratios against the 4.5:1 minimum for normal text. This is an accessibility repair only; original articles, links and publication boundaries remain unchanged.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.
