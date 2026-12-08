@@ -63,6 +63,10 @@ Darren reported that the covers on the Book 4 and Book 5 detail pages appeared m
 
 Darren reported unreadable disclaimer text and expanded related-reading links below Further Reading on Leadership as an Anchor Amid Change. The shared article footer inherited the global dark footer background. Explicit ivory background and ink foreground restore the light reading surface for all four papers using this stylesheet. The muted disclaimer, navy disclosure label and navy links retain their existing readable colors. The global site footer remains unchanged. The contrast regression guard checks these declarations and their palette contrast ratios against the 4.5:1 minimum for normal text. This is an accessibility repair only; original articles, links and publication boundaries remain unchanged.
 
+## Phase 8 publishing and release safeguards
+
+Darren directed Phase 8 on December 8. The implementation focuses on sustaining the approved reader experience as new works arrive. Follow [the publishing workflow](../docs/PUBLISHING_WORKFLOW.md) for source approval, catalog and theme placement, a specific connected reading, takeaway, search metadata, protected media, and release verification. The static export gate now audits local references, HTML bookmarks, media and sitemap completeness in addition to the existing semantic discovery checks. Production also runs the contrast regression guard before deployment. No new navigation, data store, paid service or intake surface is introduced. Source review, browser QA, actual search measurement, and live verification remain separate from deterministic checks. Phase 7 comprehensive QA is not declared complete by this bounded work.
+
 ## Reader submissions
 
 Public reader feedback, contribution prompts, submissions and public response feeds are off until Darren gives explicit instructions to turn them on. This applies to direct forms, public routes, links and third-party embeds. Ordinary professional contact and on-device library search remain available. Steward previously received records through existing private editorial controls.
