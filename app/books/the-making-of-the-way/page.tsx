@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { InteriorPage } from "@/components/InteriorPage";
+import { DevelopmentBookCover } from "@/components/DevelopmentBookCover";
 
 export const metadata: Metadata = pageMetadata("/books/the-making-of-the-way/", {
   title: "The Making of The Way",
@@ -31,15 +32,7 @@ export default function TheMakingOfTheWayPage() {
       <WorkStructuredData kind="Book" name="The Making of The Way" path="/books/the-making-of-the-way/" description={metadata.description} image="/images/the-making-of-the-way-display.webp" />
       <div className="development-book-grid">
         <div className="development-cover-wrap">
-          <Image
-            src="/images/the-making-of-the-way-display.webp"
-            width={200}
-            height={300}
-            alt="Cover of The Making of The Way: How Conversation Becomes Discovery by Darren Dang."
-            className="development-cover"
-            sizes="200px"
-            priority
-          />
+          <DevelopmentBookCover src="/images/the-making-of-the-way-display.webp" alt="Cover of The Making of The Way: How Conversation Becomes Discovery by Darren Dang." />
           <p className="book-caption">Current approved cover for <em>The Making of The Way — How Conversation Becomes Discovery</em>.</p>
         </div>
 
