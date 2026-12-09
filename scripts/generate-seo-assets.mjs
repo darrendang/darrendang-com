@@ -1,3 +1,4 @@
+import "./prepare-phi-tam-audio.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 

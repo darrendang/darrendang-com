@@ -81,7 +81,7 @@ const letters: WorkListing[] = [
     readingMinutes: 3,
     summary: "A father writes to his firstborn son about a name that honors two generations and a life that belongs to him.",
     takeaway: "A name carries an inheritance; the life lived in that name belongs to the person who received it.",
-    detail: "Family letter",
+    detail: "Family letter and song",
   },
   {
     href: "/letters/know-where-you-came-from-then-keep-going/",

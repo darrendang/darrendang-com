@@ -31,7 +31,8 @@ export default function LettersPage() {
         Some letters have music of their own. Listen to the{" "}
         <a href="/letters/bo-oi/#songs-for-bo">songs for my father</a>, the{" "}
         <a href="/letters/me-oi/#songs-for-me">songs for my mother</a>, or explore{" "}
-        <a href="/the-way/music/#nathans-song">The Way You See</a>.
+        <a href="/the-way/music/#nathans-song">The Way You See</a> or{" "}
+        <a href="/the-way/music/#zacharys-song">Phi Tâm</a>.
       </p>
     </WritingCollection>
   );

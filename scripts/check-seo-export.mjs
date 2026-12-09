@@ -360,6 +360,7 @@ for (const [slug, tracks, lyricIds] of [
   ["bo-oi", ["/audio/Song-bo-oi.mp3", "/audio/Song-my-father-english.mp3"], ["bo-oi-lyrics", "i-miss-you-differently-now-lyrics"]],
   ["me-oi", ["/audio/Song-me-oi.mp3", "/audio/Song-Mom-English-sept-2026.mp3"], ["me-oi-lyrics", "mom-i-know-now-lyrics"]],
   ["the-way-was-us", ["/audio/Song-The-Way-Was-Us-v2-pop-opera.mp3", "/audio/Song-You-Are-My-Way1.mp3"], []],
+  ["to-zachary-phi-tam", ["/audio/Song-Phi-Tam-v5-v6.mp3"], ["lyrics"]],
   ["to-nathan-the-way-you-see", ["/audio/Song-The-Way-You-See-Nathan.mp3"], ["lyrics"]],
   ["the-watch-goes-on", ["/audio/Song-The-Watch-Goes-On-RADM-Nowakowski.mp3"], []],
 ]) {
@@ -400,10 +401,10 @@ assert.equal(songs.length, 11, "Preserve the eleven original cultural expression
 const languageNav = musicMain.match(/<nav\b[^>]*class="music-language-strip"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
 assert.deepEqual([...languageNav.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), songs.map(tag => "#" + attribute(tag, "id")), "Every original song is reachable by language");
 assert.equal([...musicMain.matchAll(/<section\b[^>]*class="section music-movement"[^>]*>/g)].length, 4, "Retain the four approved musical movements");
-assert.equal([...musicMain.matchAll(/<audio\b[^>]*>/g)].length, 13, "Retain origin, eleven cultural songs and Nathan's song");
+assert.equal([...musicMain.matchAll(/<audio\b[^>]*>/g)].length, 14, "Retain origin, eleven cultural songs and both sons' songs");
 const familyLinks = musicMain.match(/<nav\b[^>]*class="music-family-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
 assert.deepEqual([...familyLinks.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), [
-  "/letters/bo-oi/#songs-for-bo", "/letters/me-oi/#songs-for-me", "/letters/the-way-was-us/", "#nathans-song", "/letters/the-watch-goes-on/"
+  "/letters/bo-oi/#songs-for-bo", "/letters/me-oi/#songs-for-me", "/letters/the-way-was-us/", "#zacharys-song", "#nathans-song", "/letters/the-watch-goes-on/"
 ], "Connect the personal music to its approved letters without duplicating players");
 for (const tag of [...musicMain.matchAll(/<details\b[^>]*\bdata-music-context[^>]*>/g)].map(x => x[0])) assert(!/\sopen(?:\s|=|>)/.test(tag), "Background reading stays optional");
 const recording = await readFile("out/audio/Song-The-Way-You-See-Nathan.mp3");
@@ -520,6 +521,11 @@ assert(zacharyArticle.includes("We gave you a name.") && zacharyArticle.includes
 assert(zachary.includes("December 2026") && !/December\s+(?:[1-9]|[12][0-9]|3[01])\b/.test(zachary), "Show month and year only");
 assert(!/\b(?:19|20)\d{2}-12-\d{2}\b/.test(zachary), "Do not expose a full calendar date on the family letter");
 assert(zacharyArticle.includes('src="/images/2003-me-and-baby-phi-tam.webp"'), "Reuse the approved public grandmother photograph");
-assert(!/<audio\b/i.test(zachary), "Do not substitute an unverified recording");
+assert(zachary.includes('src="/audio/Song-Phi-Tam-v5-v6.mp3"') && !/<audio\b[^>]*\bautoplay\b/i.test(zachary), "Use the selected audio with user-initiated playback");
+assert(zachary.includes("Read the approved written lyrics") && zachary.includes("words and phrasing may differ"), "Separate approved written lyrics from a verified performance transcript");
+const phiTamBytes=await readFile("out/audio/Song-Phi-Tam-v5-v6.mp3");
+assert.equal(createHash("sha256").update(phiTamBytes).digest("hex"), "d969e03aa39d2ac3573c7f92807a7bc6978c0a56d88bb2664a4ac1f618a78c9d", "Preserve exact selected MPEG audio payload");
+const zacharyMusic = music.match(/<section\b[^>]*id="zacharys-song"[^>]*>([\s\S]*?)<\/section>/)?.[1]??"";
+assert(zacharyMusic.includes('src="/audio/Song-Phi-Tam-v5-v6.mp3"') && zacharyMusic.includes('href="/letters/to-zachary-phi-tam/"'), "Connect the same selected audio to the existing family music collection");
 assert(!/data-writing-close[^>]*>[\s\S]*?<p\b[^>]*class="[^"]*thought[^"]*"/.test(zachary), "No appended editorial moral");
 assert(libraryLinks.has("/letters/to-zachary-phi-tam/"), "Add the public letter to the common catalog");
