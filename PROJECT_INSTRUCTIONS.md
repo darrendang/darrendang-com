@@ -16,9 +16,9 @@ It is a **public projection**, not the private canonical source of truth for The
 
 Protect the approved reader journey:
 
-> **Lived experience → stories and books → recurring patterns become visible → The Way emerges → Your Way / The Way Forward → deeper ecosystem**
+> **Begin with the person and the works. Let the reader choose what to explore next.**
 
-The public experience begins with Darren and two reader journeys. The deeper system should be discoverable without becoming the first burden placed on a new reader.
+The public experience begins with Darren and two voluntary reader journeys. The deeper system should be discoverable without becoming the first burden placed on a new reader. The December 8 stable editorial baseline is the default; the earlier books-first sequence is historical where it differs.
 
 # 2. AUTHORITY MODEL
 
@@ -63,7 +63,7 @@ For deployment/current public implementation, current website `main` matters. Fo
 
 The approved public structure follows [the December reader-discovery decision](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md). Lead with Darren's human story. Give readers clear entry points for leadership and business or personal discovery. Readers can go directly to Books, the writing library, and the wider thought behind the work. Keep public feedback and intake off until Darren explicitly instructs otherwise.
 
-Routine maintenance may proceed without reopening the architecture when it preserves the reader journey.
+Darren adopted the [stable editorial baseline](00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md#adopted-stable-editorial-baseline--december-8-2026) after Phase 10. The site should grow richer, not more complicated. Default to content stewardship and maintenance: preserve the existing navigation, visual identity, six optional themes, direct discovery, natural Connected Reading and protected authored works. Routine maintenance and authorized new content may proceed without reopening the architecture when they preserve the reader journey. No further redesign phase is implied.
 
 Material restructuring requires Darren's explicit approval before implementation.
 

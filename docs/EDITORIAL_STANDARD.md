@@ -14,6 +14,14 @@ December 8, 2026. Phase 9 follows Darren's request to address the critical edito
 
 The consolidation direction is to make the site feel like a conversation with Darren rather than a presentation about him. Remove duplicated explanation and legacy navigation before adding anything. Let the existing stories carry the philosophy. Keep one prominent optional Connected Reading invitation and a short grounded explanation; avoid automatic continuation, extra recommendation systems and a required curriculum. Preserve authored endings and protected works. The [Phase 10A inventory](EDITORIAL_CONSOLIDATION_INVENTORY.md) routes the staged work; it is not a new voice canon.
 
+## Stable operating mode
+
+Darren approved the Phase 10 reader-first design as the stable editorial baseline on December 8. Grow the site through new authorized books, letters, music, papers and ideas, not ongoing architectural expansion. Preserve direct discovery and optional maps; prefer emotional continuity for personal works, grounded relevance for professional works, and optional cross-domain connections. Keep the existing visual identity and accessible mobile reading experience. Routine maintenance remains appropriate. Material redesign follows the existing approval guardrail, routed through the [stable baseline decision](../00_Canon_Control/WEBSITE_READER_DISCOVERY_2026-12-07.md#adopted-stable-editorial-baseline--december-8-2026).
+
+### Integrated human identity
+
+Treat Darren's roles as father, author, technology leader and lifelong learner as dimensions of one person, not competing identities. Let books, letters, music and professional work express The Way through lived experience. Do not introduce another slogan, mandatory philosophical explanation, persona, navigation category or framework. Preserve each work's independent purpose, reader choice and existing institutional and privacy boundaries.
+
 ## Connected Reading
 
 Use the single shared closing invitation labeled Connected Reading. Give one work and a sentence explaining its actual relationship. Additional useful references may appear in one collapsed More related reading disclosure, not another grid or mandatory lesson. Do not repeat the current work, the primary destination or another optional link in that disclosure. Keep a complete authored work complete; the reading invitation belongs outside its text. Preserve existing approved conclusions and do not append a moral to a letter. The old Connected Dots component and repeated For Your Way instruction are retired. The reader can continue or stop without losing anything.
