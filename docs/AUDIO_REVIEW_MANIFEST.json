@@ -205,6 +205,15 @@
       "review_basis": "Darren supplied the full lyrics and explicitly approved website integration. Reviewed against Book 2's teachability thesis and its guardrails that expertise, evidence, responsibility, and role still matter even when rank does not determine wisdom. Embedded on /books/wisdom-has-no-rank/; not part of the route-based ListeningLayer."
     },
     {
+      "path": "public/audio/Song-Phi-Tam-v5-v6.mp3",
+      "git_blob_sha1": "a27e710f72cb8349149ecda315c428c69526f9a5",
+      "size_bytes": 5996736,
+      "public_role": "To Zachary: Phi Tâm, selected family companion song",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-12-08",
+      "review_basis": "Darren identified the selected v5/v6 recording and approved the consolidated written lyric. The public delivery file contains the original MPEG payload without embedded metadata, verified against the extracted SHA-256. No transcoding. The source MP3 remains privately preserved. Written lyrics are author-approved, not a certified performance transcript."
+    },
+    {
       "path": "public/audio/Song-Spain-Queda-Mucho-por-Decir.mp3",
       "git_blob_sha1": "de0b042cd3ddaeb86d8b4b9054a2e8e282dd284e",
       "size_bytes": 4472205,
@@ -250,6 +259,15 @@
       "review_basis": "Darren supplied the exact Suno settings and lyrics, uploaded the matching MP3 to the public repository, said he strongly preferred this arrangement, and explicitly directed that it be featured first on /letters/the-way-was-us/ while preserving the original recording and exposing both lyric sets. The uploaded task file was analyzed as a 6:53 baritone-led cinematic pop-opera / Mediterranean classical-crossover arrangement co-led by Spanish nylon-string guitar and cello, with female answering voices and restrained late percussion. It remains an artistic family expression, not philosophical authority or a replacement of the original publication history."
     },
     {
+      "path": "public/audio/Song-The-Way-You-See-Nathan.mp3",
+      "git_blob_sha1": "b1c1aa25ef31a6ac66a3203f38423d96074c0b13",
+      "size_bytes": 5258860,
+      "public_role": "The Way in Music — separate family companion — The Way You See, for Nathan",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-10-23",
+      "review_basis": "Darren explicitly approved the uploaded Nathan song to be added and canonized on 2026-10-23. This exact MP3, titled The Way You See (v 2.2) in its embedded metadata, decodes successfully and is preserved unchanged. Approval adopts the selected recording as a bounded family musical expression and authorizes its website player; it does not publish the private birthday letter or other song treatments, establish Nathan's beliefs, or change philosophical canon. The performed lyric was not independently transcribed. Scoped control: 00_Canon_Control/NATHAN_SONG_PUBLICATION_2026-10-23.md."
+    },
+    {
       "path": "public/audio/Song-Traditional-Chinese-Taiwan-Leave-a-Little-Blank-Space.mp3",
       "git_blob_sha1": "6c6607b4c3b951298f06515e916fe645586d3272",
       "size_bytes": 5081653,
@@ -284,15 +302,6 @@
       "review_state": "accepted_current",
       "last_reviewed_on": "2026-09-22",
       "review_basis": "The original birthday recording remains intentionally preserved on /letters/the-way-was-us/ beneath the featured pop-opera arrangement. Darren explicitly directed that it not be replaced and noted that the audio cuts off before the complete written ending. The full original written lyric remains available beside the preserved audio."
-    },
-    {
-      "path": "public/audio/Song-The-Way-You-See-Nathan.mp3",
-      "git_blob_sha1": "b1c1aa25ef31a6ac66a3203f38423d96074c0b13",
-      "size_bytes": 5258860,
-      "public_role": "The Way in Music — separate family companion — The Way You See, for Nathan",
-      "review_state": "accepted_current",
-      "last_reviewed_on": "2026-10-23",
-      "review_basis": "Darren explicitly approved the uploaded Nathan song to be added and canonized on 2026-10-23. This exact MP3, titled The Way You See (v 2.2) in its embedded metadata, decodes successfully and is preserved unchanged. Approval adopts the selected recording as a bounded family musical expression and authorizes its website player; it does not publish the private birthday letter or other song treatments, establish Nathan's beliefs, or change philosophical canon. The performed lyric was not independently transcribed. Scoped control: 00_Canon_Control/NATHAN_SONG_PUBLICATION_2026-10-23.md."
     },
     {
       "path": "public/audio/the-way-a-stronger-starting-point-v2.mp3",

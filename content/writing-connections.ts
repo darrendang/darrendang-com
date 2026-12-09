@@ -30,6 +30,10 @@ const connections: Record<string, { to: string; connection: string }> = {
     to: "/ideas/living-legacy/",
     connection: "When three children watch their parents renew their vows, what might each carry into a life of their own from that same promise?",
   },
+  "/letters/to-zachary-phi-tam/": {
+    to: "/letters/me-oi/",
+    connection: "The name Phi Tâm carries the memory of both grandparents. The letter to my mother tells how that name came to be.",
+  },
   "/letters/to-nathan-the-way-you-see/": {
     to: "/books/for-those-who-come-after-us/integrity-when-it-costs-something/",
     connection: "The chapter tells the story behind the letter’s quiet act of integrity, including why Nathan wanted his teacher to take back quiz points he could have kept.",

@@ -259,9 +259,23 @@ export default function TheWayMusicPage() {
               <Link href="/letters/bo-oi/#songs-for-bo">For my father</Link>
               <Link href="/letters/me-oi/#songs-for-me">For my mother</Link>
               <Link href="/letters/the-way-was-us/">For Chrystina</Link>
+              <a href="#zacharys-song">For Zachary</a>
               <a href="#nathans-song">For Nathan</a>
               <Link href="/letters/the-watch-goes-on/">A tribute to Admiral Nowakowski</Link>
             </nav>
+          </div>
+        </section>
+
+        <section className="section" id="zacharys-song">
+          <div className="container">
+            <MusicCompanion
+              eyebrow="Family · In music"
+              title="A song for Zachary"
+              description="A name that carries two generations, and a life that belongs to him."
+              tracks={[{ title: "Phi Tâm", src: "/audio/Song-Phi-Tam-v5-v6.mp3", description: "For Zachary, from Dad." }]}
+              note="Selected v5/v6 recording, created with Suno. Listening is always optional."
+            />
+            <p style={{ marginTop: "22px" }}><Link className="text-link" href="/letters/to-zachary-phi-tam/">Read the companion letter and approved written lyrics</Link></p>
           </div>
         </section>
 

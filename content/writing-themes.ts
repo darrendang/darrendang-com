@@ -61,6 +61,7 @@ export const writingThemes: WritingTheme[] = [
       },
     ],
     furtherWorks: [
+      work("/letters/to-zachary-phi-tam/"),
       work("/letters/bo-oi/"),
       work("/letters/bo-me/"),
       work("/letters/the-way-was-us/"),
