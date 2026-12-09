@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MusicCompanion } from "@/components/MusicCompanion";
+import { PhiTamFamilyPhoto } from "@/components/PhiTamFamilyPhoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -274,7 +275,9 @@ export default function TheWayMusicPage() {
               description="A name that carries two generations, and a life that belongs to him."
               tracks={[{ title: "Phi Tâm", src: "/audio/Song-Phi-Tam-v5-v6.mp3", description: "For Zachary, from Dad." }]}
               note="Selected v5/v6 recording, created with Suno. Listening is always optional."
-            />
+            >
+              <PhiTamFamilyPhoto />
+            </MusicCompanion>
             <p style={{ marginTop: "22px" }}><Link className="text-link" href="/letters/to-zachary-phi-tam/">Read the companion letter and approved written lyrics</Link></p>
           </div>
         </section>
