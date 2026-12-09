@@ -388,7 +388,7 @@ for (const [slug, tracks, lyricIds] of [
   }
   if (slug === "the-watch-goes-on") assert(main.includes('src="/videos/The-Watch-Goes-On-RADM-Nowakowski-Web_24mb.mp4"'), "Keep the tribute video");
 }
-for (const slug of ["bo-oi", "me-oi", "bo-me", "the-way-was-us", "to-nathan-the-way-you-see", "the-watch-goes-on", "the-way-is-not-my-way", "know-where-you-came-from-then-keep-going", "why-these-letters"]) {
+for (const slug of ["to-zachary-phi-tam", "bo-oi", "me-oi", "bo-me", "the-way-was-us", "to-nathan-the-way-you-see", "the-watch-goes-on", "the-way-is-not-my-way", "know-where-you-came-from-then-keep-going", "why-these-letters"]) {
   const html = await readFile("out/letters/" + slug + "/index.html", "utf8");
   const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
   assert(closing && !/<p\b[^>]*class="[^"]*thought[^"]*"/.test(closing), "Let the letter's ending stand: " + slug);
@@ -511,3 +511,15 @@ const speakingRefresh = await readFile("out/speaking/index.html", "utf8");
 for (const text of ["December 3, 2026", "September 24, 2026", "September 2, 2026", "https://www.ncpers.org/2026-public-pension-hr-summit", "https://www.calstrs.com/files/ff4a69492/TRB%2B2026-09%2BItem%2B11.00.pdf", "The published program lists this session", "do not necessarily represent OCERS"]) assert(speakingRefresh.includes(text), "Preserve evidence-qualified speaking history: " + text);
 const aboutRefresh = await readFile("out/about/index.html", "utf8");
 assert(aboutRefresh.includes("2024 conversation about court modernization") && aboutRefresh.includes("Official OCERS biography"), "Keep the concrete professional example connected to public evidence");
+
+
+// Preserve the approved public adaptation and its month-only privacy boundary.
+const zachary = await readFile("out/letters/to-zachary-phi-tam/index.html","utf8");
+const zacharyArticle = zachary.match(/<article\b[^>]*\bdata-zachary-letter[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? "";
+assert(zacharyArticle.includes("We gave you a name.") && zacharyArticle.includes("You are giving it a life."), "Retain the letter's central thought");
+assert(zachary.includes("December 2026") && !/December\s+(?:[1-9]|[12][0-9]|3[01])\b/.test(zachary), "Show month and year only");
+assert(!/\b(?:19|20)\d{2}-12-\d{2}\b/.test(zachary), "Do not expose a full calendar date on the family letter");
+assert(zacharyArticle.includes('src="/images/2003-me-and-baby-phi-tam.webp"'), "Reuse the approved public grandmother photograph");
+assert(!/<audio\b/i.test(zachary), "Do not substitute an unverified recording");
+assert(!/data-writing-close[^>]*>[\s\S]*?<p\b[^>]*class="[^"]*thought[^"]*"/.test(zachary), "No appended editorial moral");
+assert(libraryLinks.has("/letters/to-zachary-phi-tam/"), "Add the public letter to the common catalog");

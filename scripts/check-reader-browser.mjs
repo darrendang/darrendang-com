@@ -245,8 +245,9 @@ try {
   await record("Direct publication discovery and music access", async () => {
     await open(page, "/letters/");
     const titles = page.locator("#catalog ul li a");
-    assert.equal(await titles.count(),9,"All nine letters directly visible in the default catalog");
+    assert.equal(await titles.count(),10,"All ten letters directly visible in the default catalog");
     for (const title of await titles.all()) assert(await title.isVisible(),"Letter title must not require disclosure");
+    assert(await page.locator('#catalog a[href="/letters/to-zachary-phi-tam/"]').isVisible(),"New letter reachable directly from the catalog");
     assert(await page.locator('#catalog').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Letters catalog before optional guide");
     await open(page, "/papers/");
     assert(await page.locator('#short-essays').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Short essays before longer papers");

@@ -75,6 +75,15 @@ const papers: WorkListing[] = [
 
 const letters: WorkListing[] = [
   {
+    href: "/letters/to-zachary-phi-tam/",
+    title: "To Zachary: Phi Tâm",
+    publishedOn: "2026-12",
+    readingMinutes: 3,
+    summary: "A father writes to his firstborn son about a name that honors two generations and a life that belongs to him.",
+    takeaway: "A name carries an inheritance; the life lived in that name belongs to the person who received it.",
+    detail: "Family letter",
+  },
+  {
     href: "/letters/know-where-you-came-from-then-keep-going/",
     publishedOn: "2026-11-12",
     readingMinutes: 4,
@@ -185,5 +194,7 @@ export function newestDatedWorks(works: readonly WritingWork[]) {
   return works.filter(work => work.publishedOn).sort((a, b) => (b.publishedOn ?? "").localeCompare(a.publishedOn ?? "") || a.title.localeCompare(b.title, "en"));
 }
 export function publicationDateLabel(date: string) {
+  // Family letters may intentionally disclose only the publication month.
+  if (/^\d{4}-\d{2}$/.test(date)) return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(date + "-01T00:00:00Z"));
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(date + "T00:00:00Z"));
 }
