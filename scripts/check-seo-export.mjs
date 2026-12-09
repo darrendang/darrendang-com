@@ -371,7 +371,7 @@ for (const [slug, tracks, lyricIds] of [
     const index = main.indexOf('src="' + track + '"');
     assert(index > last, "Keep approved recordings and their order: " + slug);
     last = index;
-    await access("out" + track);
+    await access("out" + decodeURIComponent(track));
   }
   assert(!/<(?:audio|video)\b[^>]*\bautoplay\b/i.test(main), "Media must be reader-initiated: " + slug);
   for (const id of lyricIds) {
