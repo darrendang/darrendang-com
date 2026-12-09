@@ -12,6 +12,7 @@ const route = "/letters/to-zachary-phi-tam/";
 const title = "To Zachary: Phi Tâm";
 const subtitle = "A letter to my son about the name we gave him, the people it carries, and the life he is making his own.";
 const photo = "/images/2003-me-and-baby-phi-tam.webp";
+const graduationPhoto = "/images/2026.5.20.zack_usna_graduation.webp";
 const description = "A father's letter and song for Zachary about the name Phi Tâm, the grandparents it honors, and a son's own life of learning and service.";
 
 export const metadata: Metadata = pageMetadata(route, {
@@ -128,6 +129,10 @@ export default function ToZacharyPage() {
               <Image src={photo} width={1536} height={2048} alt="My mother holding baby Phi Tâm." unoptimized />
               <figcaption>My mother with her grandson, Phi Tâm.</figcaption>
             </figure>}
+            {index === 14 && <figure className={local.graduationPhoto}>
+              <Image src={graduationPhoto} width={1536} height={2048} alt="Zachary in his Naval Academy dress whites with his family at graduation." unoptimized />
+              <figcaption>Zachary with his family at his Naval Academy graduation.</figcaption>
+            </figure>}
           </Fragment>
         ))}
       </article>
@@ -136,10 +141,10 @@ export default function ToZacharyPage() {
         <h2 id="song-heading">Phi Tâm</h2>
         <p className={styles.songLead}>For Zachary, from Dad. A name given with love, and a life that belongs to him.</p>
         <audio controls preload="metadata" aria-label="Listen to Phi Tâm, a song for Zachary">
-          <source src="/audio/Song-Phi-Tam-v5-v6.mp3" type="audio/mpeg" />
+          <source src="/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3" type="audio/mpeg" />
           Your browser does not support audio playback.
         </audio>
-        <p className={styles.lyricsNote}>Selected v5/v6 recording, created with Suno. The audio is unchanged; embedded file metadata is omitted in this delivery copy.</p>
+        <p className={styles.lyricsNote}>Original v5/v6 recording, created with Suno. Listening is always optional.</p>
         <details className={styles.lyrics} id="lyrics">
           <summary>Read the approved written lyrics</summary>
           <div className={styles.lyricsBody}>

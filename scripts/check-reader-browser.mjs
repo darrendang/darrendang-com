@@ -228,6 +228,7 @@ try {
         ["/writing/","section[aria-labelledby=recent-writing]","recent-writing"],
         ["/the-way/music/","#journey","music-languages"],
         ["/letters/bo-oi/","#connected-reading","father-letter-continuation"],
+        ["/letters/to-zachary-phi-tam/","article[data-zachary-letter] figure:nth-of-type(2)","zachary-graduation-photo"],
       ]) {
         await record(viewport.width+"px review section "+name,()=>captureReviewSection(page,path,selector,name,viewport));
       }
@@ -255,6 +256,17 @@ try {
     assert(await page.locator('#recent-writing').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("themes")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Recent writing before the thematic maps");
     assert(await page.getByRole("navigation",{name:"Browse by format",exact:true}).locator('a[href="/the-way/music/"]').isVisible(),"Direct music entry in Writing");
     assert(await page.locator('footer nav[aria-label="Publications"] a[href="/the-way/music/"]').isVisible(),"Music available in the shared footer");
+  });
+  await record("Zachary letter graduation photograph and original song", async () => {
+    await open(page, "/letters/to-zachary-phi-tam/");
+    const article = page.locator('article[data-zachary-letter]');
+    const figures = article.locator("figure");
+    assert.equal(await figures.count(), 2, "Show the grandmother and graduation photographs");
+    assert.equal(await figures.nth(1).locator("img").getAttribute("alt"), "Zachary in his Naval Academy dress whites with his family at graduation.");
+    assert(await figures.nth(1).locator("figcaption").innerText().then(value => value.includes("Naval Academy graduation")), "Caption the family graduation photograph");
+    const player = page.locator("#phi-tam-song audio");
+    assert.equal(await player.locator("source").getAttribute("src"), "/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3");
+    assert.equal(await player.getAttribute("autoplay"), null, "Never autoplay a family song");
   });
   await record("Natural default family-letter continuation", async () => {
     for (const [from,to,optional] of [
