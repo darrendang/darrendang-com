@@ -522,10 +522,12 @@ assert(zachary.includes("December 2026") && !/December\s+(?:[1-9]|[12][0-9]|3[01
 assert(!/\b(?:19|20)\d{2}-12-\d{2}\b/.test(zachary), "Do not expose a full calendar date on the family letter");
 assert(zacharyArticle.includes('src="/images/2003-me-and-baby-phi-tam.webp"'), "Reuse the approved public grandmother photograph");
 assert(zacharyArticle.includes('src="/images/2026.5.20.zack_usna_graduation.webp"') && zacharyArticle.includes('alt="Zachary in his Naval Academy dress whites with his family at graduation."'), "Include the approved graduation photograph after the graduation passage");
+assert(zacharyArticle.indexOf("Watching you graduate from the United States Naval Academy") < zacharyArticle.indexOf('src="/images/2026.5.20.zack_usna_graduation.webp"'), "Place the graduation photograph with the graduation reflection");
 assert(zachary.includes('src="/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"') && !/<audio\b[^>]*\bautoplay\b/i.test(zachary), "Use Darren's original uploaded audio with user-initiated playback");
 assert(zachary.includes("Read the approved written lyrics") && zachary.includes("words and phrasing may differ"), "Separate approved written lyrics from a verified performance transcript");
 const phiTamBytes=await readFile("out/audio/Song Phi Tam (v 5,0 v6).mp3");
-const phiTamBlobSha1=createHash("sha1").update(Buffer.from(`blob ${phiTamBytes.length}\\0`)).update(phiTamBytes).digest("hex");
+const phiTamBlobHeader=Buffer.concat([Buffer.from(`blob ${phiTamBytes.length}`),Buffer.from([0])]);
+const phiTamBlobSha1=createHash("sha1").update(phiTamBlobHeader).update(phiTamBytes).digest("hex");
 assert.equal(phiTamBytes.length,9348686,"Preserve the exact original uploaded MP3 size");
 assert.equal(phiTamBlobSha1,"89db15d1ed8f27820bfb16e2064099e34c4b56a4","Preserve the exact original uploaded MP3 fingerprint");
 // The companion component is a nested section; the outer section also contains
