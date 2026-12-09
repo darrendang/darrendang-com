@@ -360,7 +360,7 @@ for (const [slug, tracks, lyricIds] of [
   ["bo-oi", ["/audio/Song-bo-oi.mp3", "/audio/Song-my-father-english.mp3"], ["bo-oi-lyrics", "i-miss-you-differently-now-lyrics"]],
   ["me-oi", ["/audio/Song-me-oi.mp3", "/audio/Song-Mom-English-sept-2026.mp3"], ["me-oi-lyrics", "mom-i-know-now-lyrics"]],
   ["the-way-was-us", ["/audio/Song-The-Way-Was-Us-v2-pop-opera.mp3", "/audio/Song-You-Are-My-Way1.mp3"], []],
-  ["to-zachary-phi-tam", ["/audio/Song-Phi-Tam-v5-v6.mp3"], ["lyrics"]],
+  ["to-zachary-phi-tam", ["/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"], ["lyrics"]],
   ["to-nathan-the-way-you-see", ["/audio/Song-The-Way-You-See-Nathan.mp3"], ["lyrics"]],
   ["the-watch-goes-on", ["/audio/Song-The-Watch-Goes-On-RADM-Nowakowski.mp3"], []],
 ]) {
