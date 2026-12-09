@@ -88,6 +88,24 @@
       "review_basis": "approved Letters introduction and current LFD positioning"
     },
     {
+      "path": "public/audio/Song Phi Tam (v 5,0 v6).mp3",
+      "git_blob_sha1": "89db15d1ed8f27820bfb16e2064099e34c4b56a4",
+      "size_bytes": 9348686,
+      "public_role": "Letters from Darren — To Zachary: Phi Tâm companion song",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-12-09",
+      "review_basis": "Darren uploaded this exact original v5/v6 MP3 to the public website repository and directed its use with the public letter. ID3v2.4 metadata was inspected: title, artist alias dangphibang, Suno source URL/ID, September 2026 creation timestamps, embedded artwork, truncated lyric metadata and C2PA provenance. No birthday or age appears in the inspected metadata. The website separately presents Darren's approved written lyrics and does not claim a verbatim performance transcript. The original uploaded file is intentionally served as supplied."
+    },
+    {
+      "path": "public/audio/Song_Madison_The Light You Bring_Piano Soul.mp3",
+      "git_blob_sha1": "531139e866d99cced1194fb92a4f5a0216fb6ab0",
+      "size_bytes": 5586037,
+      "public_role": "Unrouted public family-song upload for Madison; no page assigned in this release",
+      "review_state": "pending_review",
+      "last_reviewed_on": "2026-12-09",
+      "review_basis": "The file appeared in public/audio on current main and is registered here so the audio integrity gate accounts for every public MP3. Its ID3 metadata identifies The Light You Bring — Piano Soul and a Suno source ID. This Zachary release does not add a route, player, lyric display or editorial claims for this separate asset. It remains an unlinked public static file pending a separate routing decision."
+    },
+    {
       "path": "public/audio/Song-bo-oi.mp3",
       "git_blob_sha1": "ce1766cf9763e1a34e6fe9375eecc834ef0ba854",
       "size_bytes": 8286699,
@@ -203,15 +221,6 @@
       "review_state": "accepted_current",
       "last_reviewed_on": "2026-09-15",
       "review_basis": "Darren supplied the full lyrics and explicitly approved website integration. Reviewed against Book 2's teachability thesis and its guardrails that expertise, evidence, responsibility, and role still matter even when rank does not determine wisdom. Embedded on /books/wisdom-has-no-rank/; not part of the route-based ListeningLayer."
-    },
-    {
-      "path": "public/audio/Song-Phi-Tam-v5-v6.mp3",
-      "git_blob_sha1": "a27e710f72cb8349149ecda315c428c69526f9a5",
-      "size_bytes": 5996736,
-      "public_role": "To Zachary: Phi Tâm, selected family companion song",
-      "review_state": "accepted_current",
-      "last_reviewed_on": "2026-12-08",
-      "review_basis": "Darren identified the selected v5/v6 recording and approved the consolidated written lyric. The public delivery file contains the original MPEG payload without embedded metadata, verified against the extracted SHA-256. No transcoding. The source MP3 remains privately preserved. Written lyrics are author-approved, not a certified performance transcript."
     },
     {
       "path": "public/audio/Song-Spain-Queda-Mucho-por-Decir.mp3",

@@ -1,4 +1,3 @@
-import "./prepare-phi-tam-audio.mjs";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";

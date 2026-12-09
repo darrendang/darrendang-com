@@ -360,7 +360,7 @@ for (const [slug, tracks, lyricIds] of [
   ["bo-oi", ["/audio/Song-bo-oi.mp3", "/audio/Song-my-father-english.mp3"], ["bo-oi-lyrics", "i-miss-you-differently-now-lyrics"]],
   ["me-oi", ["/audio/Song-me-oi.mp3", "/audio/Song-Mom-English-sept-2026.mp3"], ["me-oi-lyrics", "mom-i-know-now-lyrics"]],
   ["the-way-was-us", ["/audio/Song-The-Way-Was-Us-v2-pop-opera.mp3", "/audio/Song-You-Are-My-Way1.mp3"], []],
-  ["to-zachary-phi-tam", ["/audio/Song-Phi-Tam-v5-v6.mp3"], ["lyrics"]],
+  ["to-zachary-phi-tam", ["/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"], ["lyrics"]],
   ["to-nathan-the-way-you-see", ["/audio/Song-The-Way-You-See-Nathan.mp3"], ["lyrics"]],
   ["the-watch-goes-on", ["/audio/Song-The-Watch-Goes-On-RADM-Nowakowski.mp3"], []],
 ]) {
@@ -371,7 +371,7 @@ for (const [slug, tracks, lyricIds] of [
     const index = main.indexOf('src="' + track + '"');
     assert(index > last, "Keep approved recordings and their order: " + slug);
     last = index;
-    await access("out" + track);
+    await access("out" + decodeURIComponent(track));
   }
   assert(!/<(?:audio|video)\b[^>]*\bautoplay\b/i.test(main), "Media must be reader-initiated: " + slug);
   for (const id of lyricIds) {
@@ -521,16 +521,21 @@ assert(zacharyArticle.includes("We gave you a name.") && zacharyArticle.includes
 assert(zachary.includes("December 2026") && !/December\s+(?:[1-9]|[12][0-9]|3[01])\b/.test(zachary), "Show month and year only");
 assert(!/\b(?:19|20)\d{2}-12-\d{2}\b/.test(zachary), "Do not expose a full calendar date on the family letter");
 assert(zacharyArticle.includes('src="/images/2003-me-and-baby-phi-tam.webp"'), "Reuse the approved public grandmother photograph");
-assert(zachary.includes('src="/audio/Song-Phi-Tam-v5-v6.mp3"') && !/<audio\b[^>]*\bautoplay\b/i.test(zachary), "Use the selected audio with user-initiated playback");
+assert(zacharyArticle.includes('src="/images/2026.5.20.zack_usna_graduation.webp"') && zacharyArticle.includes('alt="Zachary in his Naval Academy dress whites with his family at graduation."'), "Include the approved graduation photograph after the graduation passage");
+assert(zacharyArticle.indexOf("Watching you graduate from the United States Naval Academy") < zacharyArticle.indexOf('src="/images/2026.5.20.zack_usna_graduation.webp"'), "Place the graduation photograph with the graduation reflection");
+assert(zachary.includes('src="/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"') && !/<audio\b[^>]*\bautoplay\b/i.test(zachary), "Use Darren's original uploaded audio with user-initiated playback");
 assert(zachary.includes("Read the approved written lyrics") && zachary.includes("words and phrasing may differ"), "Separate approved written lyrics from a verified performance transcript");
-const phiTamBytes=await readFile("out/audio/Song-Phi-Tam-v5-v6.mp3");
-assert.equal(createHash("sha256").update(phiTamBytes).digest("hex"), "d969e03aa39d2ac3573c7f92807a7bc6978c0a56d88bb2664a4ac1f618a78c9d", "Preserve exact selected MPEG audio payload");
+const phiTamBytes=await readFile("out/audio/Song Phi Tam (v 5,0 v6).mp3");
+const phiTamBlobHeader=Buffer.concat([Buffer.from(`blob ${phiTamBytes.length}`),Buffer.from([0])]);
+const phiTamBlobSha1=createHash("sha1").update(phiTamBlobHeader).update(phiTamBytes).digest("hex");
+assert.equal(phiTamBytes.length,9348686,"Preserve the exact original uploaded MP3 size");
+assert.equal(phiTamBlobSha1,"89db15d1ed8f27820bfb16e2064099e34c4b56a4","Preserve the exact original uploaded MP3 fingerprint");
 // The companion component is a nested section; the outer section also contains
 // the letter link. Bound this check by the following sibling, not its first closing tag.
 const zacharyMusicStart = musicMain.search(/<section\b[^>]*id="zacharys-song"[^>]*>/);
 const nathanMusicStart = musicMain.search(/<section\b[^>]*id="nathans-song"[^>]*>/);
 assert(zacharyMusicStart >= 0 && nathanMusicStart > zacharyMusicStart, "Keep both family song sections in their approved order");
 const zacharyMusic = musicMain.slice(zacharyMusicStart,nathanMusicStart);
-assert(zacharyMusic.includes('src="/audio/Song-Phi-Tam-v5-v6.mp3"') && zacharyMusic.includes('href="/letters/to-zachary-phi-tam/"'), "Connect the same selected audio to the existing family music collection");
+assert(zacharyMusic.includes('src="/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"') && zacharyMusic.includes('href="/letters/to-zachary-phi-tam/"'), "Connect the same selected audio to the existing family music collection");
 assert(!/data-writing-close[^>]*>[\s\S]*?<p\b[^>]*class="[^"]*thought[^"]*"/.test(zachary), "No appended editorial moral");
 assert(libraryLinks.has("/letters/to-zachary-phi-tam/"), "Add the public letter to the common catalog");

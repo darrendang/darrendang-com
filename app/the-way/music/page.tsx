@@ -272,7 +272,7 @@ export default function TheWayMusicPage() {
               eyebrow="Family · In music"
               title="A song for Zachary"
               description="A name that carries two generations, and a life that belongs to him."
-              tracks={[{ title: "Phi Tâm", src: "/audio/Song-Phi-Tam-v5-v6.mp3", description: "For Zachary, from Dad." }]}
+              tracks={[{ title: "Phi Tâm", src: "/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3", description: "For Zachary, from Dad." }]}
               note="Selected v5/v6 recording, created with Suno. Listening is always optional."
             />
             <p style={{ marginTop: "22px" }}><Link className="text-link" href="/letters/to-zachary-phi-tam/">Read the companion letter and approved written lyrics</Link></p>
