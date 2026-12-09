@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type MusicTrack = {
   title: string;
   src: string;
@@ -11,9 +13,10 @@ type MusicCompanionProps = {
   description: string;
   tracks: MusicTrack[];
   note?: string;
+  children?: ReactNode;
 };
 
-export function MusicCompanion({ eyebrow, title, description, tracks, note }: MusicCompanionProps) {
+export function MusicCompanion({ eyebrow, title, description, tracks, note, children }: MusicCompanionProps) {
   return (
     <section className="music-companion" aria-label={title}>
       <div className="music-companion-head">
@@ -21,6 +24,8 @@ export function MusicCompanion({ eyebrow, title, description, tracks, note }: Mu
         <h2>{title}</h2>
         <p>{description}</p>
       </div>
+
+      {children}
 
       <div className={`music-track-grid ${tracks.length > 1 ? "music-track-grid-multi" : ""}`}>
         {tracks.map((track) => (

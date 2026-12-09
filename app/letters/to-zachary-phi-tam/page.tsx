@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { InteriorPage } from "@/components/InteriorPage";
 import { RelatedReading } from "@/components/RelatedReading";
+import { PhiTamFamilyPhoto } from "@/components/PhiTamFamilyPhoto";
 import { WorkStructuredData } from "@/components/WorkStructuredData";
 import styles from "../to-nathan-the-way-you-see/page.module.css";
 import local from "./page.module.css";
@@ -135,6 +136,7 @@ export default function ToZacharyPage() {
         <div className="eyebrow bronze">Companion song</div>
         <h2 id="song-heading">Phi Tâm</h2>
         <p className={styles.songLead}>For Zachary, from Dad. A name given with love, and a life that belongs to him.</p>
+        <PhiTamFamilyPhoto />
         <audio controls preload="metadata" aria-label="Listen to Phi Tâm, a song for Zachary">
           <source src="/audio/Song-Phi-Tam-v5-v6.mp3" type="audio/mpeg" />
           Your browser does not support audio playback.
