@@ -22,6 +22,8 @@ export const metadata: Metadata = pageMetadata("/letters/me-oi/", {
   },
 });
 
+const mrsEverythingImage = "/images/1970.3.28.Le%20Thi%20Chat_Pleiku_Mrs.Everything.webp";
+
 const songSections = [
   {
     title: "Verse 1",
@@ -496,6 +498,7 @@ export default function MeOiPage() {
       <LetterJumpLinks items={[
         { href: "#letter", label: "Read the letter" },
         { href: "#songs-for-me", label: "Listen to the songs" },
+        { href: "#mrs-everything", label: "Mrs. Everything (1970)" },
         { href: "#original-letter", label: "Read the 2004 letter" },
         { href: "#song-lyrics", label: "Song lyrics" },
       ]} />
@@ -708,6 +711,33 @@ export default function MeOiPage() {
           <p>Phi Bằng<br />Darren</p>
         </div>
       </article>
+
+      <section className={styles.archive} id="mrs-everything" aria-labelledby="mrs-everything-title">
+        <div className="eyebrow bronze">Then · March 28, 1970</div>
+        <h2 id="mrs-everything-title">Before I knew her as Mẹ</h2>
+        <p className={styles.archiveIntro}>
+          Nearly three years before I was born, others already knew my mother as “Mrs. Everything.”
+        </p>
+        <p className={styles.archiveIntro}>
+          I knew her as Mẹ. This article allows me to see a little more of the woman she was before I came into her life.
+        </p>
+        <p className={styles.archiveIntro}>
+          Writing from Pleiku in 1970, <em>The Communicator</em> described her work as an accountant and assistant club manager and the many ways she helped Vietnamese and American colleagues understand one another.
+        </p>
+        <figure className={styles.photoInset}>
+          <Image
+            src={mrsEverythingImage}
+            width={1999}
+            height={2834}
+            alt="Lê Thị Chất at her desk in the March 28, 1970 issue of The Communicator, under the headline ‘Mrs Everything’ Helps With Management Tasks."
+            unoptimized
+          />
+          <figcaption>
+            <em>‘Mrs Everything’ Helps With Management Tasks</em>, by SP4 James Newton. <em>The Communicator</em>, March 28, 1970, page 3. From our family archive.
+            {" "}<a className="text-link" href={mrsEverythingImage} target="_blank" rel="noopener noreferrer">View full-size newspaper page (opens in a new tab)</a>.
+          </figcaption>
+        </figure>
+      </section>
 
       <section className={styles.archive} id="original-letter">
         <div className="eyebrow bronze">Then · 2004</div>
