@@ -1,7 +1,7 @@
 # Permanent Web Artifacts — Family Letters
 
 Status: CANONICAL + PUBLISHED + PERMANENT RETENTION  
-Approved by Darren Dang: 2026-09-16; expanded 2026-09-20 and 2026-09-22
+Approved by Darren Dang: 2026-09-16; expanded 2026-09-20, 2026-09-22 and 2026-12-16
 
 ## Purpose
 This record establishes a permanent-retention rule for DarrenDang.com family-letter artifacts that Darren has explicitly approved for public publication and preservation.
@@ -34,6 +34,8 @@ A website redesign or reorganization is not, by itself, permission to remove, ar
   - **Mẹ Ơi** — Vietnamese original; `/public/audio/Song-me-oi.mp3`
   - **Mom, I Know Now** — English original; `/public/audio/Song-Mom-English-sept-2026.mp3`
 - Meaning: a 2026 letter to Lê Thị Chất grounded in Darren's 2004 `Kỷ Niệm Về Mẹ` funeral letter, preserving childhood care, the marriage Darren witnessed, `Lễ · Nghĩa · Nhân · Tín · Chí`, the Phi Tâm generational connection, and a later English reflection on recognizing a mother's quiet sacrifice after becoming a parent.
+
+- **December 16, 2026 addition (explicitly approved by Darren):** “Before I knew her as Mẹ,” at `/letters/me-oi/#mrs-everything`, features the original full-page March 28, 1970 *The Communicator*, page 3, “'Mrs Everything' Helps With Management Tasks” by SP4 James Newton, as an attributed contemporary account of Lê Thị Chất. Exact selected delivery image: `/public/images/1970.3.28.Le Thi Chat_Pleiku_Mrs.Everything.webp` (1999 × 2834; Git blob `d1db079086077d8c2872e81fd824d513f947377a`). Preserve the complete image, full-size reading link, source attribution, and its position after the signed 2026 letter and before the 2004 letter. The signed letters, songs, lyrics, and photographs remain unchanged. Bố Mẹ retains its joint-marriage focus and links readers to Mẹ Ơi rather than duplicating the clipping.
 
 ### 4. Bố Mẹ — What You Built Together
 - Current route: `/letters/bo-me/`
