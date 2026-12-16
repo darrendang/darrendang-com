@@ -380,9 +380,20 @@ for (const [slug, tracks, lyricIds] of [
   }
   if (slug === "bo-oi" || slug === "me-oi") {
     const jump = main.match(/<nav\b[^>]*\bdata-letter-jumps[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
-    const expected = ["#letter", slug === "bo-oi" ? "#songs-for-bo" : "#songs-for-me", "#original-letter", "#song-lyrics"];
+    const expected = ["#letter", slug === "bo-oi" ? "#songs-for-bo" : "#songs-for-me", ...(slug === "me-oi" ? ["#mrs-everything"] : []), "#original-letter", "#song-lyrics"];
     assert.deepEqual([...jump.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), expected, "Direct access to the full letter and its companions: " + slug);
     assert(main.includes("Provenance note:"), "Retain the historical source qualification: " + slug);
+  }
+  if (slug === "me-oi") {
+    const clipping = "/images/1970.3.28.Le%20Thi%20Chat_Pleiku_Mrs.Everything.webp";
+    const sectionStart = main.indexOf('id="mrs-everything"');
+    const originalLetterStart = main.indexOf('id="original-letter"');
+    assert(sectionStart > main.indexOf('id="letter"') && originalLetterStart > sectionStart, "Keep the 1970 tribute between the 2026 letter and the 2004 source letter");
+    const archive = main.slice(sectionStart, originalLetterStart);
+    assert(archive.includes('src="' + clipping + '"') && archive.includes('href="' + clipping + '"'), "Display the approved clipping and a full-size reading link");
+    assert(archive.includes("March 28, 1970") && archive.includes("SP4 James Newton"), "Preserve the clipping date and attribution");
+    const clippingBytes = await readFile("out" + decodeURIComponent(clipping));
+    assert.equal(createHash("sha1").update("blob " + clippingBytes.length + "\0").update(clippingBytes).digest("hex"), "d1db079086077d8c2872e81fd824d513f947377a", "Preserve the exact author-uploaded newspaper image");
   }
   if (slug === "the-way-was-us") {
     assert(main.includes("This recording ends before the complete written outro.") && main.includes("Read the original lyrics") && main.includes("Read the pop-opera lyrics"), "Preserve both Chrystina arrangements and their independent lyrics");
