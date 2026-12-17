@@ -28,6 +28,8 @@ A website redesign or reorganization is not, by itself, permission to remove, ar
 - Current audio: `/public/audio/Song-bo-oi.mp3`
 - Meaning: a 25-year accountability letter to Đặng Văn Phi, paired with the Vietnamese memorial song, family photographs, and the preserved 2001 `Con Nhớ Bố` source letter.
 
+- **December 16, 2026 addition (explicitly approved by Darren):** “The hands on my shoulders,” at `/letters/bo-oi/#hands-on-my-shoulders`, honors Bố through the rare father-son photograph in the June 12, 1990 *Los Angeles Times* feature “Success Was Ocean Away” by Tony Marcano; photo credit Kari Rene Hall / Los Angeles Times. Darren confirmed reuse permission for the photograph/clipping. Selected delivery image: `/public/images/1990.6.12.LA Times_Bang_Graduation_2_of_3.webp` (1824 × 2734; Git blob `6b6853b9cc8d4c121d24f42a1e163400a3377585`). Preserve the unaltered clipping, attribution, full-size view, [original publisher article](https://www.latimes.com/archives/la-xpm-1990-06-12-me-344-story.html), and location after the signed letter and existing photograph before the 2001 letter. Preserve both signed/source letters, original photographs, songs and lyrics. Bố Mẹ links to Bố Ơi rather than duplicating the article. No other newspaper images added to the letter.
+
 ### 3. Mẹ Ơi — Twenty-Two Years Later
 - Current route: `/letters/me-oi/`
 - Companion songs:

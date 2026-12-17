@@ -22,6 +22,8 @@ export const metadata: Metadata = pageMetadata("/letters/bo-oi/", {
   },
 });
 
+const fatherSonClipping = "/images/1990.6.12.LA%20Times_Bang_Graduation_2_of_3.webp";
+
 const songSections = [
   {
     title: "Intro",
@@ -267,6 +269,7 @@ export default function BoOiPage() {
       <LetterJumpLinks items={[
         { href: "#letter", label: "Read the letter" },
         { href: "#songs-for-bo", label: "Listen to the songs" },
+        { href: "#hands-on-my-shoulders", label: "The hands on my shoulders (1990)" },
         { href: "#original-letter", label: "Read the 2001 letter" },
         { href: "#song-lyrics", label: "Song lyrics" },
       ]} />
@@ -526,6 +529,31 @@ export default function BoOiPage() {
         />
         <figcaption>Bố as chair of Khoa IV Thủ Đức.</figcaption>
       </figure>
+
+      <section className={styles.archive} id="hands-on-my-shoulders" aria-labelledby="hands-on-my-shoulders-title">
+        <div className="eyebrow bronze">Then · June 12, 1990</div>
+        <h2 id="hands-on-my-shoulders-title">The hands on my shoulders</h2>
+        <p className={styles.archiveIntro}>
+          Before my valedictory address at Saddleback High School, the <em>Los Angeles Times</em> published an article about my journey. In it is one of the few photographs I have with Bố. He is standing behind me, his hands on my shoulders.
+        </p>
+        <p className={styles.archiveIntro}>
+          In the interview, I spoke about the support of my family and the encouragement of my teachers. Today, when I look at that photograph, I am reminded of everything Bố and Mẹ gave me so that I could have an opportunity to learn.
+        </p>
+        <figure className={styles.photoPortrait}>
+          <Image
+            src={fatherSonClipping}
+            width={1824}
+            height={2734}
+            alt="Đặng Văn Phi stands behind his son, Saddleback High School valedictorian Bang Phi Dang, with his hands on his shoulders, in the June 12, 1990 Los Angeles Times article."
+            unoptimized
+          />
+          <figcaption>
+            Bố and me in 1990. Photograph by Kari Rene Hall / Los Angeles Times. From Tony Marcano&apos;s article <em>Success Was Ocean Away</em>, June 12, 1990. From our family archive, reproduced with permission.
+            {" "}<a className="text-link" href={fatherSonClipping} target="_blank" rel="noopener noreferrer">View full-size clipping (opens in a new tab)</a>.
+            {" "}<a className="text-link" href="https://www.latimes.com/archives/la-xpm-1990-06-12-me-344-story.html">Read the original Los Angeles Times article</a>.
+          </figcaption>
+        </figure>
+      </section>
 
       <section className={styles.archive} id="original-letter">
         <div className="eyebrow bronze">Then · 2001</div>

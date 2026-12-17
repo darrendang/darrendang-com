@@ -380,9 +380,22 @@ for (const [slug, tracks, lyricIds] of [
   }
   if (slug === "bo-oi" || slug === "me-oi") {
     const jump = main.match(/<nav\b[^>]*\bdata-letter-jumps[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
-    const expected = ["#letter", slug === "bo-oi" ? "#songs-for-bo" : "#songs-for-me", ...(slug === "me-oi" ? ["#mrs-everything"] : []), "#original-letter", "#song-lyrics"];
+    const expected = ["#letter", slug === "bo-oi" ? "#songs-for-bo" : "#songs-for-me", ...(slug === "me-oi" ? ["#mrs-everything"] : ["#hands-on-my-shoulders"]), "#original-letter", "#song-lyrics"];
     assert.deepEqual([...jump.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), expected, "Direct access to the full letter and its companions: " + slug);
     assert(main.includes("Provenance note:"), "Retain the historical source qualification: " + slug);
+  }
+  if (slug === "bo-oi") {
+    const clipping = "/images/1990.6.12.LA%20Times_Bang_Graduation_2_of_3.webp";
+    const sectionStart = main.indexOf('id="hands-on-my-shoulders"');
+    const originalLetterStart = main.indexOf('id="original-letter"');
+    assert(sectionStart > main.indexOf('id="letter"') && originalLetterStart > sectionStart, "Keep the 1990 tribute between the signed letter and the 2001 source letter");
+    assert(sectionStart > main.indexOf("/images/bo-chair-khoa-iv-thu-duc.JPG"), "Retain the existing father photograph before the newspaper tribute");
+    const archive = main.slice(sectionStart, originalLetterStart);
+    assert(archive.includes('src="' + clipping + '"') && archive.includes('href="' + clipping + '"'), "Display the permitted father-son clipping and full-size reading link");
+    assert(archive.includes("June 12, 1990") && archive.includes("Tony Marcano") && archive.includes("Kari Rene Hall"), "Preserve date, reporter and photographer attribution");
+    assert(archive.includes('href="https://www.latimes.com/archives/la-xpm-1990-06-12-me-344-story.html"'), "Preserve the original publisher article link");
+    const clippingBytes = await readFile("out" + decodeURIComponent(clipping));
+    assert.equal(createHash("sha1").update("blob " + clippingBytes.length + "\0").update(clippingBytes).digest("hex"), "6b6853b9cc8d4c121d24f42a1e163400a3377585", "Preserve the exact author-uploaded clipping");
   }
   if (slug === "me-oi") {
     const clipping = "/images/1970.3.28.Le%20Thi%20Chat_Pleiku_Mrs.Everything.webp";
