@@ -269,7 +269,7 @@ export default function BoMePage() {
       </article>
 
       <RelatedReading sourcePath="/letters/bo-me/" works={[
-        { title: "Bố Ơi", href: "/letters/bo-oi/", copy: "A twenty-five-year accounting of a promise made after my father died." },
+        { title: "Bố Ơi", href: "/letters/bo-oi/", copy: "A promise made after my father died, and a photograph of his hands on my shoulders in 1990." },
         { title: "Mẹ Ơi", href: "/letters/me-oi/", copy: "The woman others called “Mrs. Everything” in 1970, and the memories and five words I wrote after she died in 2004." },
       ]} />
     </InteriorPage>
