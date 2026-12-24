@@ -35,8 +35,7 @@ test("Wisdom Has No Rank resolves all three formats to their own Amazon products
     assert.equal(edition.formats[format][0].retailer, format === "ebook" ? "Kindle" : "Amazon");
   }
   assert.deepEqual(edition.formats.ebook, [{
-    retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", orderAction: "Order",
-    fulfillment: "See Kindle for the current release and delivery details.", verifiedOn: "2026-12-06",
+    retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", verifiedOn: "2026-12-09",
   }]);
   assert.deepEqual(resolveSelection({ book: "book2", language: "en", format: "audiobook" }), { book: "book2", language: "en", format: "hardcover" });
 });

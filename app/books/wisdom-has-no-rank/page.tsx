@@ -10,7 +10,7 @@ import { noRankLyrics } from "@/lib/songLyrics";
 
 export const metadata = pageMetadata("/books/wisdom-has-no-rank/", {
   title: "Wisdom Has No Rank",
-  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover and paperback. See the purchase guide for current Kindle ordering information.",
+  description: "Wisdom Has No Rank by Darren Dang explores who we can learn from and how we stay teachable. Available in English hardcover, paperback and Kindle eBook.",
 });
 
 const parts = [
@@ -61,7 +61,7 @@ export default function WisdomHasNoRank() {
           <DevelopmentBookCover src="/images/wisdom-has-no-rank-cover.webp" alt="Current cover for Wisdom Has No Rank by Darren Dang." />
         </div>
         <div className="development-copy">
-          <div className="book-status">Hardcover and paperback available · Kindle ordering information below</div>
+          <div className="book-status">Hardcover, paperback and Kindle eBook available</div>
           <p className="book-hook">Who or what might I still learn from?</p>
           <p className="lead">When my daughter corrected a story I was telling about our family dinners, I had a choice. I could keep the version that made me look better, or I could listen.</p>
           <p>This book is about those moments. Children teach parents. People we once mentored help us see our own limitations. Another culture or language gives us a way to understand something we had missed.</p>

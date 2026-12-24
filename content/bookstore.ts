@@ -163,7 +163,7 @@ export const bookstore: StoreBook[] = [
             { retailer: "Amazon", url: "https://www.amazon.com/dp/B0HNM2K68L", verifiedOn: "2026-12-05" },
           ],
           ebook: [
-            { retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", orderAction: "Order", fulfillment: "See Kindle for the current release and delivery details.", verifiedOn: "2026-12-06" },
+            { retailer: "Kindle", url: "https://www.amazon.com/dp/B0HCJ6B26P", verifiedOn: "2026-12-09" },
           ],
         },
       },
