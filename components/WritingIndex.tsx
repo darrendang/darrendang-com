@@ -7,6 +7,8 @@ import styles from "./Discovery.module.css";
 
 const changeEvent = "writing-filter-change";
 const visibleCount = 10;
+// Keep the small dedicated letter/paper title indexes directly browsable as they grow.
+const directTitleLimit = 12;
 
 function subscribe(handler: () => void) {
   window.addEventListener("popstate", handler);
@@ -80,7 +82,7 @@ export function WritingIndex({ works, format, compact = false }: { works: Catalo
   else if (!selectedFormat || (compact && !hasFilters)) matches.sort((a, b) => a.title.localeCompare(b.title, "en"));
   const remaining = matches.slice(visibleCount);
 
-  const smallCollection = compact && Boolean(format) && works.length <= visibleCount;
+  const smallCollection = compact && Boolean(format) && works.length <= directTitleLimit;
   const titles = (
     <ul className={styles.titleIndex}>
         {matches.map((work) => (
