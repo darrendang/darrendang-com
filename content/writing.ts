@@ -75,6 +75,15 @@ const papers: WorkListing[] = [
 
 const letters: WorkListing[] = [
   {
+    href: "/letters/to-madison-the-light-you-bring/",
+    title: "To Madison: The Light You Bring",
+    publishedOn: "2026-12",
+    readingMinutes: 4,
+    summary: "A birthday letter celebrating a daughter's faith, courage and kindness, with a slideshow and three musical interpretations.",
+    takeaway: "The love a daughter gives to others is also love she deserves to receive.",
+    detail: "Family letter, video and songs",
+  },
+  {
     href: "/letters/to-zachary-phi-tam/",
     title: "To Zachary: Phi Tâm",
     publishedOn: "2026-12",

@@ -3,7 +3,7 @@
   "policy": "Do not re-review an unchanged audio file. Re-review is required only when the file fingerprint changes, the relevant public canon baseline changes materially, or a prior review is explicitly reopened.",
   "canon_baseline": "DarrenDang.com books-first reader experience and selected spoken-audio routes synchronized through 2026-09-26; protected family Letters and The Way in Music retain their scoped controls.",
   "fingerprint_type": "git_blob_sha1",
-  "baseline_recorded_on": "2026-09-26",
+  "baseline_recorded_on": "2026-12-26",
   "review_notes": "This manifest fingerprints exact public MP3 bytes. Git blob SHA-1 establishes byte identity, while the review basis states the actual semantic evidence and route status. The four 2026-09-26 recordings were supplied and authorized by Darren for integration, decoded successfully, and matched to the approved page roles; their spoken transcripts were not independently verified here. Superseded files remain preserved for provenance without active Listening Layer routes. Inline companion songs remain distinct from route-based Darren-voice audio.",
   "files": [
     {
@@ -98,12 +98,30 @@
     },
     {
       "path": "public/audio/Song_Madison_The Light You Bring_Piano Soul.mp3",
-      "git_blob_sha1": "531139e866d99cced1194fb92a4f5a0216fb6ab0",
+      "git_blob_sha1": "59dc5112ff66712e6c9b0af1b75c3d90069ef927",
       "size_bytes": 5586037,
-      "public_role": "Unrouted public family-song upload for Madison; no page assigned in this release",
-      "review_state": "pending_review",
-      "last_reviewed_on": "2026-12-09",
-      "review_basis": "The file appeared in public/audio on current main and is registered here so the audio integrity gate accounts for every public MP3. Its ID3 metadata identifies The Light You Bring — Piano Soul and a Suno source ID. This Zachary release does not add a route, player, lyric display or editorial claims for this separate asset. It remains an unlinked public static file pending a separate routing decision."
+      "public_role": "Letters from Darren: The Light You Bring, Piano Soul companion recording",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-12-26",
+      "review_basis": "Darren explicitly identified the three versions, uploaded these exact files to website main and approved their publication with the Madison letter and shared written lyrics. Exact Git identity and size confirmed; playback, metadata, performance transcript and slideshow synchronization not independently inspected. The previous Piano Soul fingerprint is superseded by this author-approved selection."
+    },
+    {
+      "path": "public/audio/Song_Madison_The Light You Bring_R&B.mp3",
+      "git_blob_sha1": "12bb439a279644f439508551a010830bf07b5105",
+      "size_bytes": 5374669,
+      "public_role": "Letters from Darren: The Light You Bring, R&B companion recording",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-12-26",
+      "review_basis": "Darren explicitly identified the three versions, uploaded these exact files to website main and approved their publication with the Madison letter and shared written lyrics. Exact Git identity and size confirmed; playback, metadata, performance transcript and slideshow synchronization not independently inspected. The previous Piano Soul fingerprint is superseded by this author-approved selection."
+    },
+    {
+      "path": "public/audio/Song_Madison_The Light You Bring_Country.mp3",
+      "git_blob_sha1": "a02fe3ed44c69bd7eb89376f2b5567c14f9356cf",
+      "size_bytes": 5808115,
+      "public_role": "Letters from Darren: The Light You Bring, Country companion recording",
+      "review_state": "accepted_current",
+      "last_reviewed_on": "2026-12-26",
+      "review_basis": "Darren explicitly identified the three versions, uploaded these exact files to website main and approved their publication with the Madison letter and shared written lyrics. Exact Git identity and size confirmed; playback, metadata, performance transcript and slideshow synchronization not independently inspected. The previous Piano Soul fingerprint is superseded by this author-approved selection."
     },
     {
       "path": "public/audio/Song-bo-oi.mp3",

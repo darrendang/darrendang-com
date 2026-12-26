@@ -32,7 +32,8 @@ export default function LettersPage() {
         <a href="/letters/bo-oi/#songs-for-bo">songs for my father</a>, the{" "}
         <a href="/letters/me-oi/#songs-for-me">songs for my mother</a>, or explore{" "}
         <a href="/the-way/music/#nathans-song">The Way You See</a> or{" "}
-        <a href="/the-way/music/#zacharys-song">Phi Tâm</a>.
+        <a href="/the-way/music/#zacharys-song">Phi Tâm</a>, or{" "}
+        <a href="/letters/to-madison-the-light-you-bring/#madisons-song">The Light You Bring</a>.
       </p>
     </WritingCollection>
   );

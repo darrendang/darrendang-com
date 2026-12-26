@@ -261,6 +261,7 @@ export default function TheWayMusicPage() {
               <Link href="/letters/the-way-was-us/">For Chrystina</Link>
               <a href="#zacharys-song">For Zachary</a>
               <a href="#nathans-song">For Nathan</a>
+              <Link href="/letters/to-madison-the-light-you-bring/#madisons-song">For Madison</Link>
               <Link href="/letters/the-watch-goes-on/">A tribute to Admiral Nowakowski</Link>
             </nav>
           </div>
