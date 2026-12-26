@@ -361,6 +361,7 @@ for (const [slug, tracks, lyricIds] of [
   ["me-oi", ["/audio/Song-me-oi.mp3", "/audio/Song-Mom-English-sept-2026.mp3"], ["me-oi-lyrics", "mom-i-know-now-lyrics"]],
   ["the-way-was-us", ["/audio/Song-The-Way-Was-Us-v2-pop-opera.mp3", "/audio/Song-You-Are-My-Way1.mp3"], []],
   ["to-zachary-phi-tam", ["/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"], ["lyrics"]],
+  ["to-madison-the-light-you-bring", ["/audio/Song_Madison_The%20Light%20You%20Bring_Piano%20Soul.mp3","/audio/Song_Madison_The%20Light%20You%20Bring_R%26B.mp3","/audio/Song_Madison_The%20Light%20You%20Bring_Country.mp3"], ["lyrics"]],
   ["to-nathan-the-way-you-see", ["/audio/Song-The-Way-You-See-Nathan.mp3"], ["lyrics"]],
   ["the-watch-goes-on", ["/audio/Song-The-Watch-Goes-On-RADM-Nowakowski.mp3"], []],
 ]) {
@@ -413,7 +414,7 @@ for (const [slug, tracks, lyricIds] of [
   }
   if (slug === "the-watch-goes-on") assert(main.includes('src="/videos/The-Watch-Goes-On-RADM-Nowakowski-Web_24mb.mp4"'), "Keep the tribute video");
 }
-for (const slug of ["to-zachary-phi-tam", "bo-oi", "me-oi", "bo-me", "the-way-was-us", "to-nathan-the-way-you-see", "the-watch-goes-on", "the-way-is-not-my-way", "know-where-you-came-from-then-keep-going", "why-these-letters"]) {
+for (const slug of ["to-madison-the-light-you-bring", "to-zachary-phi-tam", "bo-oi", "me-oi", "bo-me", "the-way-was-us", "to-nathan-the-way-you-see", "the-watch-goes-on", "the-way-is-not-my-way", "know-where-you-came-from-then-keep-going", "why-these-letters"]) {
   const html = await readFile("out/letters/" + slug + "/index.html", "utf8");
   const closing = html.match(/<aside\b[^>]*\bdata-writing-close[^>]*>([\s\S]*?)<\/aside>/)?.[1];
   assert(closing && !/<p\b[^>]*class="[^"]*thought[^"]*"/.test(closing), "Let the letter's ending stand: " + slug);
@@ -428,7 +429,7 @@ assert.equal([...musicMain.matchAll(/<section\b[^>]*class="section music-movemen
 assert.equal([...musicMain.matchAll(/<audio\b[^>]*>/g)].length, 14, "Retain origin, eleven cultural songs and both sons' songs");
 const familyLinks = musicMain.match(/<nav\b[^>]*class="music-family-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
 assert.deepEqual([...familyLinks.matchAll(/<a\b[^>]*>/g)].map(x => attribute(x[0], "href")), [
-  "/letters/bo-oi/#songs-for-bo", "/letters/me-oi/#songs-for-me", "/letters/the-way-was-us/", "#zacharys-song", "#nathans-song", "/letters/the-watch-goes-on/"
+  "/letters/bo-oi/#songs-for-bo", "/letters/me-oi/#songs-for-me", "/letters/the-way-was-us/", "#zacharys-song", "#nathans-song", "/letters/to-madison-the-light-you-bring/#madisons-song", "/letters/the-watch-goes-on/"
 ], "Connect the personal music to its approved letters without duplicating players");
 for (const tag of [...musicMain.matchAll(/<details\b[^>]*\bdata-music-context[^>]*>/g)].map(x => x[0])) assert(!/\sopen(?:\s|=|>)/.test(tag), "Background reading stays optional");
 const recording = await readFile("out/audio/Song-The-Way-You-See-Nathan.mp3");
@@ -563,3 +564,40 @@ const zacharyMusic = musicMain.slice(zacharyMusicStart,nathanMusicStart);
 assert(zacharyMusic.includes('src="/audio/Song%20Phi%20Tam%20%28v%205%2C0%20v6%29.mp3"') && zacharyMusic.includes('href="/letters/to-zachary-phi-tam/"'), "Connect the same selected audio to the existing family music collection");
 assert(!/data-writing-close[^>]*>[\s\S]*?<p\b[^>]*class="[^"]*thought[^"]*"/.test(zachary), "No appended editorial moral");
 assert(libraryLinks.has("/letters/to-zachary-phi-tam/"), "Add the public letter to the common catalog");
+
+// Madison's approved birthday tribute: exact media, reader-initiated player, signed letter, shared lyrics and disclosure boundary.
+const madison = (await readFile("out/letters/to-madison-the-light-you-bring/index.html", "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+assert(madison.includes('src="/videos/The%20Light%20You%20Bring_Madison_Github.mp4"') && /<video\b[^>]*\bcontrols\b/.test(madison), "Display Madison's exact slideshow with controls");
+assert(madison.indexOf('src="/videos/The%20Light%20You%20Bring_Madison_Github.mp4"') < madison.indexOf('data-madison-letter'), "Video precedes the birthday letter");
+assert.equal([...madison.matchAll(/<audio\b[^>]*\bcontrols\b/g)].length, 3, "Exactly three independent audio players");
+assert(!/<(?:audio|video)\b[^>]*\bautoplay\b/i.test(madison), "No autoplay");
+assert(madison.includes("Mom and Dad") && madison.includes("May the light you bring into the world always find its way back to you."), "Preserve approved joint closing");
+assert(madison.includes("December 2026") && !/December\s+(?:[1-9]|[12][0-9]|3[01])\b/.test(madison), "Month-only public date");
+assert(madison.includes("Read the approved written lyrics") && madison.includes("words and phrasing may differ"), "One shared written-lyrics disclosure");
+assert(libraryLinks.has("/letters/to-madison-the-light-you-bring/"), "Add Madison to the catalog");
+for (const asset of [
+  {
+    "path": "public/audio/Song_Madison_The Light You Bring_Piano Soul.mp3",
+    "sha": "59dc5112ff66712e6c9b0af1b75c3d90069ef927",
+    "size": 5586037
+  },
+  {
+    "path": "public/audio/Song_Madison_The Light You Bring_R&B.mp3",
+    "sha": "12bb439a279644f439508551a010830bf07b5105",
+    "size": 5374669
+  },
+  {
+    "path": "public/audio/Song_Madison_The Light You Bring_Country.mp3",
+    "sha": "a02fe3ed44c69bd7eb89376f2b5567c14f9356cf",
+    "size": 5808115
+  },
+  {
+    "path": "public/videos/The Light You Bring_Madison_Github.mp4",
+    "sha": "909190169a05aa240d970e5d5c8931a3ef5a8bcd",
+    "size": 23309256
+  }
+]) {
+  const bytes = await readFile(asset.path.replace(/^public\//, "out/"));
+  assert.equal(bytes.length, asset.size, "Approved media size: " + asset.path);
+  assert.equal(createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex"), asset.sha, "Approved media fingerprint: " + asset.path);
+}

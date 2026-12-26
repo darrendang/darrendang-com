@@ -246,9 +246,10 @@ try {
   await record("Direct publication discovery and music access", async () => {
     await open(page, "/letters/");
     const titles = page.locator("#catalog ul li a");
-    assert.equal(await titles.count(),10,"All ten letters directly visible in the default catalog");
+    assert.equal(await titles.count(),11,"All eleven letters directly visible in the default catalog");
     for (const title of await titles.all()) assert(await title.isVisible(),"Letter title must not require disclosure");
-    assert(await page.locator('#catalog a[href="/letters/to-zachary-phi-tam/"]').isVisible(),"New letter reachable directly from the catalog");
+    assert(await page.locator('#catalog a[href="/letters/to-zachary-phi-tam/"]').isVisible(),"Zachary letter reachable directly from the catalog");
+    assert(await page.locator('#catalog a[href="/letters/to-madison-the-light-you-bring/"]').isVisible(),"Madison letter reachable directly from the catalog");
     assert(await page.locator('#catalog').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Letters catalog before optional guide");
     await open(page, "/papers/");
     assert(await page.locator('#short-essays').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("reading-guide")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Short essays before longer papers");
@@ -256,6 +257,19 @@ try {
     assert(await page.locator('#recent-writing').evaluate(el => Boolean(el.compareDocumentPosition(document.getElementById("themes")) & Node.DOCUMENT_POSITION_FOLLOWING)), "Recent writing before the thematic maps");
     assert(await page.getByRole("navigation",{name:"Browse by format",exact:true}).locator('a[href="/the-way/music/"]').isVisible(),"Direct music entry in Writing");
     assert(await page.locator('footer nav[aria-label="Publications"] a[href="/the-way/music/"]').isVisible(),"Music available in the shared footer");
+  });
+  await record("Madison birthday slideshow and three song versions", async () => {
+    await open(page, "/letters/to-madison-the-light-you-bring/");
+    const video = page.locator("#birthday-video video");
+    assert.equal(await video.count(), 1);
+    assert(await video.isVisible());
+    assert.equal(await video.locator("source").getAttribute("src"), "/videos/The%20Light%20You%20Bring_Madison_Github.mp4");
+    assert.equal(await video.getAttribute("autoplay"), null);
+    const audio = page.locator("#madisons-song audio");
+    assert.equal(await audio.count(), 3);
+    const details = page.locator("#lyrics");
+    assert.equal(await details.getAttribute("open"), null);
+    assert((await page.locator("article[data-madison-letter]").innerText()).includes("Mom and Dad"));
   });
   await record("Zachary letter graduation photograph and original song", async () => {
     await open(page, "/letters/to-zachary-phi-tam/");
